@@ -135,7 +135,9 @@ class ShowcaseTests(unittest.TestCase):
         page.feed((ROOT / "index.html").read_text())
         self.assertTrue({"assets/compare.js", "assets/compare.css"} <= page.assets)
         self.assertTrue({"bench", "again", "watch", "test-both", "replay-log", "device-size", "add-row", "panel-width", "test-brief"} <= set(page.ids))
-        self.assertEqual(len(page.frames), 4)
+        self.assertEqual(len(page.frames), 2)
+        self.assertTrue({"assets/keypad.webp", "assets/studio.css", "assets/keypad.js"} <= page.assets)
+        self.assertTrue({"walkthrough","tour-next","tour-close","role-example"} <= set(page.ids))
         for frame in page.frames:
             self.assertEqual(frame["sandbox"], "allow-scripts")
             self.assertTrue(frame["title"])

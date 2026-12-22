@@ -5,6 +5,11 @@
   const members = [...document.querySelectorAll(".layer-item")];
   const roles = ["Explore", "Review", "Verify"];
   const missions = [["병렬 조사 사례","R11"],["결제 오류 사례","R26"],["브라우저 검증 사례","R25"]];
+  const requests = [
+    "결제 기능을 바꾸기 전에 explorer-fast로 주문 API와 프런트엔드의 호출 경로를 각각 추적해줘. 파일은 수정하지 말고 연결 지점만 알려줘.",
+    "이 변경을 reviewer-deep으로 검토해줘. 중복 결제나 권한 누락이 생길 수 있는 경로를 재현 조건과 함께 우선순위순으로 정리해줘.",
+    "방금 수정한 가입 화면을 verifier로 확인해줘. 작은 화면과 키보드만 쓰는 경우를 테스트하고 실패한 단계와 재현 방법을 알려줘."
+  ];
   const mission = get("#mission-route");
   const file = get(".team-art svg");
   const poster = get(".team-art");
@@ -47,6 +52,7 @@
       members[i].hidden = i !== active;
     });
     drawLines(active);
+    get("#role-example").textContent = requests[active];
     const [label, id] = missions[active];
     const tag = document.createElement("span");
     tag.textContent = id+" ↗";

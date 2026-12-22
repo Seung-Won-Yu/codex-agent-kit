@@ -507,7 +507,6 @@ nav.addEventListener("click", event => {
     menu.focus({preventScroll: true});
   }
 });
-const cover = document.querySelector(".flight");
 function rememberPage(hash, caseId) {
   const url = new URL(location.href);
   if (caseId) url.searchParams.set("case", caseId);
@@ -532,9 +531,6 @@ function fromLocation() {
 }
 function trackSection() {
   const onCover = window.scrollY < 12;
-  if (window.scrollY < cover.offsetHeight) {
-    cover.style.setProperty("--lag", (reduceMotion.matches ? 0 : window.scrollY*.21) + "px");
-  }
   document.body.classList.toggle("at-cover",onCover);
   const current = !onCover && navTargets.filter(section => section.getClientRects().length &&
     section.getBoundingClientRect().top <= Math.max(120,window.innerHeight*.34)).at(-1);

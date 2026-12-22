@@ -1,12 +1,10 @@
 /* Profile comparison. Keep the measurements legible in either theme. */
-.flight a.edition { width:fit-content; color:inherit; text-decoration:none }
-.flight a.edition:hover { text-decoration:underline; text-underline-offset:4px }
 #models {
-  --mint:#a7ffd7; --apricot:#ffb494; --rule:#494657;
-  background:radial-gradient(ellipse at 93% 0%,#382e67,transparent 49%),#16151f;
+  --mint:#acffda; --apricot:#ffb494; --rule:#494657;
+  background:radial-gradient(ellipse at 93% 0%,#122881,transparent 49%),#101223;
   border-radius:32px; padding:clamp(28px,4vw,68px); color:#faf8ff; word-break:keep-all;
 }
-#models .duo-label { color:#c6baff; font:700 13px/1.45 var(--mono); letter-spacing:.02em; margin:0 0 12px }
+#models .duo-label { color:#c7d5ff; font:700 13px/1.45 var(--mono); letter-spacing:.02em; margin:0 0 12px }
 .duo-head,.duo-grid { display:grid; grid-template-columns:1.12fr 1fr; align-items:center; gap:5% }
 #model-title { font:830 clamp(48px,7vw,116px)/1 var(--display); letter-spacing:-.065em; margin:0 }
 #model-title i { font-style:normal; color:var(--mint) }
@@ -17,11 +15,11 @@
 @keyframes transfer { from {stroke-dashoffset:9} to {stroke-dashoffset:-100} }
 .duo-controls { display:grid; grid-template-columns:repeat(6,1fr); margin:clamp(24px,3vw,50px) 0 0; gap:6px }
 .duo-controls button,#models [data-copy-target] {
-  background:#353243; color:#f5f2ff; font-size:16px; line-height:1.25; font-weight:700;
+  background:#283050; color:#f5f2ff; font-size:16px; line-height:1.25; font-weight:700;
   min-height:48px; border:0; border-radius:12px; padding:10px 6px;
   transition:background .16s,color .16s; cursor:pointer
 }
-.duo-controls button:hover { background:#565069 }
+.duo-controls button:hover { background:#424f7a }
 .duo-controls button[aria-pressed=true],#models [data-copy-target] { color:#14121e; background:var(--mint) }
 #models :focus-visible { outline:3px solid var(--apricot); outline-offset:2px }
 .duo-grid { align-items:start; padding:36px 0 20px; grid-template-columns:minmax(0,1.12fr) minmax(0,1fr) }

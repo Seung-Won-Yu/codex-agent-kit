@@ -51,32 +51,6 @@
     report:examples.festival.report
   };
 
-  const hero=$(".exhibit"), stack=$(".proof-stack");
-  const sides=all("[data-side]");
-  function chooseSide(side){
-    if(+hero.dataset.front===side)return;
-    if(!reduceMotion.matches){
-      stack.querySelectorAll(".print").forEach((card,i)=>{
-        card.getAnimations().filter(a=>a.id==="swap").forEach(a=>a.cancel());
-        card.animate([{translate:"0"},{translate:(i?"18%":"-18%")+" -3%",offset:.34},{translate:"0"}],
-          {duration:500,easing:"cubic-bezier(.2,.65,.28,1)",id:"swap"});
-      });
-    }
-    hero.dataset.front=side;
-    sides.forEach((b,i)=>b.setAttribute("aria-pressed",i===side));
-  }
-  sides.forEach((b,i)=>b.onclick=()=>chooseSide(i));
-  $("#flip").onclick=()=>chooseSide(1-Number(hero.dataset.front));
-  const resizeStack=()=>stack.style.setProperty("--zoom", $(".print").clientWidth/390);
-  new ResizeObserver(resizeStack).observe($(".print"));
-  resizeStack();
-  stack.onpointermove=e=>{
-    if(e.pointerType!=="mouse" || reduceMotion.matches)return;
-    const box=stack.getBoundingClientRect();
-    stack.style.setProperty("--tilt",(e.clientX-box.left-box.width/2)*.018+"deg");
-  };
-  stack.onpointerleave=()=>stack.style.setProperty("--tilt","0deg");
-
   const bench=$("#bench"), pair=$(".pair"), frames=all(".screen iframe");
   const tabs=all("[data-example]"), modes=all(".modes button");
   const split=$(".pull input"), width=$("#panel-width"), add=$("#add-row");
@@ -315,11 +289,13 @@
   tabs.forEach(b=>b.onclick=()=>{if(key!==b.dataset.example) display(b.dataset.example);});
   document.addEventListener("keydown",e=>{
     if(e.defaultPrevented||e.isComposing||e.altKey||e.metaKey||e.ctrlKey||e.target.closest("dialog,input,textarea,select,[contenteditable]")||$("dialog[open],.topnav.expanded"))return;
-    if(cover.getBoundingClientRect().bottom>innerHeight*.5 && e.key==="Enter" && !e.target.closest("a,button,summary")){
-      $(".launch").click();
+    if($(".flight").getBoundingClientRect().bottom>innerHeight*.5 && e.key==="Enter" && !e.target.closest("a,button,summary")){
+      e.preventDefault();
+      if (!e.repeat) ($("#walkthrough").hidden ? $(".launch") : $("#tour-next")).click();
     }else if(/^[1234]$/.test(e.key)&&$("#showroom").getBoundingClientRect().top<innerHeight && bench.getBoundingClientRect().bottom>0){
       tabs[+e.key-1].click();
     }
   });
   display(key);
+  setupKeypad(examples, display);
 })();

@@ -21,3 +21,6 @@ shell_snapshots/
 ambient-suggestions/
 plugins/cache/
 vendor_imports/
+__pycache__/
+*.pyc
+.design/landing-v*/

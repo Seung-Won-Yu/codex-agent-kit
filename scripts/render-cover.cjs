@@ -27,51 +27,27 @@ const rings = Array.from({length: total}, (_, i) => {
   const stroke = 'rgb('+color.join(',')+')';
   return {z, svg:'<ellipse cx="0" cy="0" rx="'+r.toFixed(2)+'" ry="'+Math.max(1,Math.abs(r*Math.sin(pitch))).toFixed(2)+'" transform="translate('+cx+' '+cy+') rotate('+angle.toFixed(2)+')" stroke="'+stroke+'" fill="#09131e" fill-opacity=".62" stroke-width="2.4" stroke-opacity="'+(0.8+z*.2).toFixed(2)+'"/>'};
 }).sort((a,b)=>a.z-b.z).map(r=>r.svg).join('\n');
-// Match the site masthead at GitHub's 2:1 social preview ratio.
+// The README and sharing preview use the same controller as the interactive page.
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640">
   <defs>
-    <linearGradient id="sky" x2="68%" y2="100%">
-      <stop stop-color="#f7f7ff"/>
-      <stop offset=".65" stop-color="#dbdfff"/>
-      <stop offset="1" stop-color="#b2c1ff"/>
-    </linearGradient>
-    <radialGradient id="opal" cx="72%" cy="62%" r="54%">
-      <stop stop-color="#ffedf9"/>
-      <stop offset=".63" stop-color="#c9b7fd" stop-opacity=".62"/>
-      <stop offset="1" stop-color="#c3b1ff" stop-opacity="0"/>
-    </radialGradient>
+    <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#cdd2e6"/></pattern>
+    <radialGradient id="shadow"><stop stop-color="#0e2077" stop-opacity=".22"/><stop offset="1" stop-color="#0e2077" stop-opacity="0"/></radialGradient>
   </defs>
-  <rect width="1280" height="640" fill="url(#sky)"/>
-  <rect width="1280" height="640" fill="url(#opal)"/>
-  <g fill="#101116" font-family="Arial,sans-serif">
-    <text x="64" y="84" font-size="25" font-weight="800">✳  GPT-6.3 Astra  ×  GPT-6.2 Sol</text>
-    <g font-family="Arial Black,Arial,sans-serif" font-size="126" font-weight="900" letter-spacing="-5">
-      <text x="55" y="214">Codex</text>
-      <text x="55" y="332">Agent Kit</text>
+  <rect width="1280" height="640" fill="#f8f8f6"/>
+  <rect x="640" y="0" width="640" height="555" fill="url(#dots)"/>
+  <ellipse cx="974" cy="478" rx="238" ry="66" transform="rotate(-10 974 478)" fill="url(#shadow)"/>
+  <g fill="#101012" font-family="Arial,sans-serif" font-weight="bold">
+    <circle cx="78" cy="78" r="8" fill="#173ef5"/>
+    <text x="102" y="86" font-size="24">GPT-6.3 Astra  ×  GPT-6.2 Sol</text>
+    <g font-family="Arial Black,Arial,sans-serif" font-size="126" letter-spacing="-7" font-weight="900">
+      <text x="59" y="234">Codex</text>
+      <text x="59" y="361">Agent Kit<tspan fill="#ff550d">.</tspan></text>
     </g>
-    <g font-family="Apple SD Gothic Neo,sans-serif" font-size="41" font-weight="800" letter-spacing="-1.5">
-      <text x="63" y="428">요청에 맞는 스킬,</text>
-      <text x="63" y="480">결과로 보는 차이.</text>
-    </g>
-    <text x="65" y="569" font-size="19" font-weight="bold">79 Skills　　 3 Agents　　 ${total} Cases</text>
-  </g>
-  <g transform="translate(698 121) rotate(-11 130 205)">
-    <rect width="282" height="405" rx="20" fill="#111431"/>
-    <text x="24" y="44" fill="#b6c2ff" font-family="Arial,sans-serif" font-weight="700" font-size="19">01　 SOLO</text>
-    <circle cx="136" cy="190" r="107" fill="#fee35a"/>
-    <path d="M0 174l55 60 57-39 60 37 40-62 70 31V375H0Z" fill="#111431"/>
-    ${Array.from({length:9},(_,i)=>'<path d="M18 '+(250+i*14)+'q30 -25 60 0t60 0 60 0 60 0" stroke="#a5baff" stroke-width="5" fill="none"/>').join("")}
-  </g>
-  <g transform="translate(905 89) rotate(10 143 214)">
-    <rect width="292" height="430" rx="20" fill="#fffbed"/>
-    <text x="24" y="45" fill="#153dbd" font-family="Arial,sans-serif" font-weight="800" font-size="19">02　 AGENT KIT</text>
-    <g stroke="#ff5125" stroke-width="15" transform="translate(146 198)">
-      ${Array.from({length:16},(_,i)=>'<path d="M-125 0H125" transform="rotate('+i*11.25+')"/>').join("")}
-    </g>
-    <path d="M0 212Q45 183 96 212T193 212T292 212V410Q292 430 272 430H20Q0 430 0 410Z" fill="#173ebd"/>
-    <g fill="#fffbed" font-family="Apple SD Gothic Neo,sans-serif" font-size="74" font-weight="900" letter-spacing="-4">
-      <text x="22" y="305">밤섬</text>
-      <text x="22" y="382">사운드</text>
+    <text x="69" y="462" font-family="Apple SD Gothic Neo,sans-serif" font-size="32" letter-spacing="-1">요청부터 검증까지, 네 개의 키로 체험하세요.</text>
+    <rect y="555" width="1280" height="85" fill="#173ef5"/>
+    <g fill="white" font-size="26" text-anchor="middle">
+      <text x="160" y="607">79 Skills</text><text x="480" y="607">3 Agents</text>
+      <text x="800" y="607">${total} Routes</text><text x="1120" y="607">20 Skill Reads</text>
     </g>
   </g>
 </svg>`;
@@ -109,7 +85,8 @@ async function render() {
   if (!process.argv.includes("--cover-only")) fs.writeFileSync("assets/routes-light.svg", daylight());
   if (process.argv.includes("--light-only")) return;
   const sharp = require("sharp");
-  await sharp(Buffer.from(svg)).png().toFile("assets/cover.png");
+  const pad = await sharp("assets/keypad.webp").resize(458).png().toBuffer();
+  await sharp(Buffer.from(svg)).composite([{input:pad,left:733,top:46}]).png().toFile("assets/cover.png");
   if (process.argv.includes("--cover-only")) return;
   const knot = '<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="-300 -300 600 600">'+rings+'</svg>';
   await sharp(Buffer.from(knot),{density:144}).webp({lossless:true}).toFile("assets/routes.webp");
