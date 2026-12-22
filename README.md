@@ -6,6 +6,8 @@
 
 [설정 둘러보기](https://seung-won-yu.github.io/codex-agent-kit/) · [설치](#설치) · [전문 스킬과 Emil 23종](docs/specialists.md) · [실측 보고서](docs/evaluations/2026-12-22-final.md)
 
+[문의함과 버튼 체험](https://seung-won-yu.github.io/codex-agent-kit/#showroom) · [과제별 토큰 비교](https://seung-won-yu.github.io/codex-agent-kit/#work-results) · [105건 라우팅 탐색](https://seung-won-yu.github.io/codex-agent-kit/?case=R81#routing)
+
 ## 실제 작업 10건으로 확인한 결과
 
 GPT-6.3 Astra xhigh로 구현, 리뷰, 진단, UI, 기획, 문서 등 10개 과제를 설정별로 실행했습니다. 9건에서 스킬을 읽었고 단일 출처 요약은 직접 처리했습니다. 전체 실행의 입력·출력 합계는 901,933개에서 811,923개로 9.98% 줄었습니다. 캐시 제외 입력은 8.11% 늘었습니다. [실제 결과물 검증과 후속 검사 2건](docs/evaluations/2026-12-22-work.md) · [측정 데이터](docs/evaluations/work-2026-12-22.json)

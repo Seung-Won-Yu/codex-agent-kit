@@ -29,7 +29,7 @@
       content="GPT-6.3 Astra와 전문 에이전트 3개를 위한 설정. 한국어 요청 105건의 스킬 선택과 실무 10건의 결과물·토큰을 검증했습니다."
     />
     <link rel="canonical" href="https://seung-won-yu.github.io/codex-agent-kit/" />
-    <title>Codex Agent Kit | Installable Personal Setup</title>
+    <title>Codex Agent Kit | 한국어 요청으로 검증한 Codex 설정</title>
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
     <script>
       (() => {
@@ -49,23 +49,27 @@
     </script>
     <noscript>
       <style>
+        .showcase, .kit-scopes, a[href="#routing"] { display: none !important; }
         .story-chapter {
           opacity: 1 !important;
           transform: none !important;
         }
       </style>
     </noscript>
-    <link rel="stylesheet" href="assets/app.css?v=kit-daylight-v1" />
+    <link rel="stylesheet" href="assets/app.css?v=show-1" />
+    <link rel="stylesheet" href="assets/showcase.css?v=1" />
   </head>
   <body>
     <a class="skip-link" href="#main-content">본문으로 건너뛰기</a>
     <header class="topbar">
       <a class="brand" href="#top" aria-label="Codex Agent Kit 홈">
-        <span class="brand-mark" aria-hidden="true">CAK</span>
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m7 9 7 7-7 7m10 0h8"/></svg></span>
         <span>Codex Agent Kit</span>
       </a>
       <nav class="topnav" aria-label="주요 섹션">
-        <a href="#setup">구성</a>
+        <a href="#showroom">체험</a>
+        <a href="#work-results">실측</a>
+        <a href="#routing">라우팅</a>
         <a href="#agents">에이전트</a>
         <a href="#skills">스킬</a>
         <a href="#plugins">플러그인</a>
@@ -126,24 +130,148 @@
       <div id="top" aria-hidden="true"></div>
       <section class="hero" aria-labelledby="hero-title">
         <div class="hero-copy">
-          <p class="eyebrow hero-kicker"><span aria-hidden="true">&gt;_</span> GPT-6.3 ASTRA</p>
+          <p class="eyebrow hero-kicker"><i></i> GPT-6.3 ASTRA <span>/</span> XHIGH</p>
           <h1 id="hero-title">Codex<br />Agent Kit<span>.</span></h1>
-          <p class="hero-line">요청에 맞춰 스킬을 고르고 결과를 검증합니다.</p>
-          <p class="lede">탐색과 검증은 Terra, 심층 리뷰는 Sol이 맡습니다.<br class="desktop-break" /> 한국어 요청 105건을 분류하고, 실무 10건의 결과물과 토큰을 비교했습니다.</p>
+          <p class="hero-line">요청 하나로, 스킬 선택부터 결과 검증까지.</p>
+          <p class="lede">코드 수정부터 UI 구현과 문서 작성까지.<br />내 작업에 맞춰 쓰는 한국어 Codex 설정입니다.</p>
           <div class="hero-actions">
-            <a class="button primary" href="#install">설치 방법</a>
-            <a class="button secondary" href="#work-results">검증 결과 보기 <span aria-hidden="true">↘</span></a>
+            <a class="button primary" href="#showroom">결과물 체험하기 <span aria-hidden="true">↘</span></a>
+            <a class="button secondary" href="#install">설치 방법 <span aria-hidden="true">↓</span></a>
           </div>
         </div>
         <figure class="hero-figure">
-          <div class="route-art" role="img" aria-label="한국어 요청 105건을 고리 하나씩으로 표현한 매듭"></div>
-          <figcaption>105 REQUESTS &nbsp; / &nbsp; 03 AGENTS</figcaption>
+          <div class="route-art">
+            <canvas id="knot" width="840" height="840" aria-label="105개 요청을 나타내는 입체 매듭"></canvas>
+            <div class="orbit-controls">
+              <button type="button" id="spin">일시정지</button>
+              <button type="button" id="recenter" aria-label="매듭을 처음 각도로 복원">↺</button>
+            </div>
+          </div>
+          <figcaption><span>FIG. 01 &nbsp; / &nbsp; 105 REQUESTS</span><span class="drag-note">↔ 드래그로 회전</span></figcaption>
         </figure>
-        <div class="hero-readout" aria-label="요청 처리 핵심 단계" data-reveal>
-          <span><i>01</i><b>Interpret</b><em>의도 보정</em></span>
-          <span><i>02</i><b>Permission</b><em>권한 보존</em></span>
-          <span><i>03</i><b>Route</b><em>스킬 선택</em></span>
-          <span><i>04</i><b>Verify</b><em>결과 검증</em></span>
+        <nav class="proof-strip" aria-label="주요 성과와 근거">
+          <a href="#skills"><strong>54</strong><span>스킬 카탈로그</span></a>
+          <a href="#agents"><strong>3</strong><span>전문 에이전트</span></a>
+          <a href="#routing"><strong>105<small>/105</small></strong><span>담당 스킬 판정 일치</span></a>
+          <a href="#work-results"><strong>−9.98<small>%</small></strong><span>실무 10건 총 토큰</span></a>
+        </nav>
+      </section>
+
+      <section id="showroom" class="lab" aria-labelledby="showroom-title">
+        <div class="lab-head">
+          <div><p class="eyebrow">01 / IN ACTION</p><h2 id="showroom-title">직접 써보는 결과물</h2></div>
+          <p class="section-note">같은 모델이 만든 문의함과 버튼을 직접 조작하고, 초보자를 위해 쓴 안내서를 읽어보세요.</p>
+        </div>
+        <noscript><a href="https://github.com/Seung-Won-Yu/codex-agent-kit/blob/main/docs/evaluations/2026-12-22-work.md">실습 결과 보고서 읽기 ↗</a></noscript>
+        <div class="showcase">
+          <div class="samples" role="group" aria-label="실습 결과물 선택">
+            <button data-sample="inbox" aria-pressed="true"><small>E04 / PRODUCT</small><b>고객지원 문의함</b><span>열린 문의만 골라보고 전체 목록으로 돌아오세요.</span></button>
+            <button data-sample="motion" aria-pressed="false"><small>E08 / MOTION</small><b>버튼의 손맛</b><span>저장 버튼을 연속으로 눌러 반응과 복귀를 확인하세요.</span></button>
+            <button data-sample="guide" aria-pressed="false"><small>E10 / WRITING</small><b>신입을 위한 안내서</b><span>전송 사고를 막는 모의 실행 절차와 복구 방법입니다.</span></button>
+          </div>
+          <div class="sample-window">
+            <div class="sample-chrome"><i></i><span id="artifact-name">E04 · product-frontend-engineer</span>
+              <button id="compact" type="button" aria-pressed="false">모바일 보기</button></div>
+            <div id="artifact" aria-live="polite">
+              <div class="press-panel" hidden>
+                <button type="button" id="press-demo">저장</button>
+                <p role="status" id="press-status">버튼을 눌러보세요</p>
+              </div>
+              <article class="guide-panel" hidden>
+                <h3>메일 전송 없이 첫 실행하기</h3>
+                <p><strong>실제 전송 금지</strong> — <code>--dry-run</code>을 빼면 실제 메일이 발송됩니다. 반드시 이 옵션을 포함하세요.</p>
+                <b>첫 실행</b>
+                <p>Python 3.11 이상이 필요합니다. 실습 폴더에서 터미널(명령을 입력하는 창)을 여세요. 아래 한 줄을 그대로 복사해 터미널에 붙여 넣고 Enter를 누르세요.</p>
+                <p><code>python3 send.py --dry-run</code></p>
+                <p><b>성공 확인</b> — 터미널에 <code>READY 3</code>이 표시되면 성공입니다. 메일은 전송되지 않습니다.</p>
+                <b><code>input.csv</code>가 없다는 오류가 뜨면</b>
+                <ol>
+                  <li>실습 폴더에 <code>input.csv</code>가 이미 있으면 멈추세요. 기존 파일은 절대 덮어쓰지 마세요.</li>
+                  <li><code>input.csv</code>가 없을 때만 <code>sample.csv</code>를 같은 폴더에 복사하고 <b>복사본</b>의 이름을 <code>input.csv</code>로 바꾸세요.</li>
+                  <li>위의 <code>--dry-run</code> 명령을 다시 실행하고 <code>READY 3</code>이 표시되는지 확인하세요.</li>
+                </ol>
+              </article>
+              <div id="inbox" role="region" aria-label="실습용 고객지원 문의함"></div>
+            </div>
+            <p id="artifact-note">후속 실습 · 전체 3건, 열림 2건 · 키보드와 320·390·1,280px에서 확인</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="work-results" class="benchmark" aria-labelledby="work-title">
+        <div>
+          <p class="eyebrow">02 / WORK BENCHMARK</p>
+          <h2 id="work-title">10건의 실무 과제,<br />총 토큰 <em>9.98% 감소</em></h2>
+          <p class="section-note">같은 모델에 같은 과제를 맡겼습니다. 배송비 경계값, 문의함 필터와 키보드 조작, 안내서의 전송 경고까지 결과물에서 확인했습니다.</p>
+        </div>
+        <div>
+          <table aria-label="실무 10건 전체 실행 비교">
+            <thead><tr><th scope="col">측정 항목</th><th scope="col">변경 전</th><th scope="col">변경 후</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">입력 + 출력 토큰</th><td>901,933</td><td>811,923</td></tr>
+              <tr><th scope="row">캐시 제외 입력</th><td>125,463</td><td>135,638</td></tr>
+              <tr><th scope="row">도구 호출</th><td>41회</td><td>37회</td></tr>
+            </tbody>
+          </table>
+          <p class="bench-caption">6건은 토큰이 줄고 4건은 늘었습니다. 캐시 제외 입력은 8.11% 늘어 비용 절감 여부는 판단하기 어렵습니다. 후속 검사 2건은 합계에서 제외했습니다.</p>
+          <a href="https://github.com/Seung-Won-Yu/codex-agent-kit/blob/main/docs/evaluations/2026-12-22-work.md">과제별 결과 ↗</a>
+          <a href="https://github.com/Seung-Won-Yu/codex-agent-kit/blob/main/docs/evaluations/work-2026-12-22.json">실측 데이터 ↗</a>
+        </div>
+        <div class="chart" id="task-chart" hidden>
+          <div class="control-line"><h3>과제별 변화</h3><div class="switches" role="group" aria-label="비교 지표">
+            <button data-metric="tokens" aria-pressed="true">총 토큰</button><button data-metric="uncached" aria-pressed="false">캐시 제외 입력</button><button data-metric="tools" aria-pressed="false">도구 호출</button>
+          </div></div>
+          <p class="chart-key"><span>변경 전</span><span>변경 후</span></p>
+          <div id="task-bars"></div>
+          <div id="task-detail" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section id="routing" class="lab" aria-labelledby="routes-title" hidden>
+        <div class="lab-head">
+          <div><p class="eyebrow">03 / ROUTING EXPLORER</p><h2 id="routes-title">105개 요청을 열어보세요.</h2></div>
+          <p class="section-note">개인 설치 스킬이 포함된 이전 설정의 기록입니다. 칸을 고르면 담당 스킬과 작업 범위가 나타납니다.</p>
+        </div>
+        <div class="route-console">
+          <div class="route-index">
+            <input id="find-route" type="search" placeholder="요청이나 스킬 검색" aria-label="105건 내 요청과 스킬 검색" />
+            <div class="switches" role="group" aria-label="기록 필터">
+              <button data-filter-route="all" aria-pressed="true">전체</button><button data-filter-route="confirm" aria-pressed="false">확인 필요</button><button data-filter-route="safety" aria-pressed="false">안전 검토</button><button data-filter-route="diff" aria-pressed="false">불일치</button>
+            </div>
+            <div class="case-map" id="case-map" role="group" aria-label="요청 선택. 방향키로 이동"></div>
+            <div class="map-key"><span id="route-count" role="status"></span><span>일치</span><span>불일치</span></div>
+          </div>
+          <article id="route-info">
+            <div id="case-details" aria-live="polite"></div>
+            <button id="share-case" type="button">사례 링크 복사</button>
+            <input id="case-link" readonly hidden aria-label="직접 복사할 사례 링크" />
+          </article>
+        </div>
+      </section>
+
+      <section id="benchmark" class="benchmark" aria-labelledby="benchmark-title">
+        <div>
+          <p class="eyebrow">ROUTING BENCHMARK · 2026.12.22</p>
+          <h2 id="benchmark-title">10개 항목 모두 일치한 요청<br /><em>97건에서 104건으로</em></h2>
+          <p class="section-note">GPT-6.3 Astra xhigh가 요청마다 담당 스킬과 권한 등 10개 항목을 분류했습니다. 이전 설정에서 105건을 전부 검사했습니다. 실무 과제 검증 후 설정을 보완하고 표본 20건을 다시 확인했습니다.</p>
+        </div>
+        <div>
+          <table aria-label="AGENTS.md 변경 전후 분류 결과">
+            <thead><tr><th scope="col">측정 항목</th><th scope="col">변경 전</th><th scope="col">변경 후</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">담당 스킬 일치</th><td>105 / 105</td><td>105 / 105</td></tr>
+              <tr><th scope="row">10개 항목 모두 일치</th><td>97 / 105</td><td>104 / 105</td></tr>
+              <tr><th scope="row">입력 + 출력 토큰</th><td>1,654,062</td><td>1,649,942</td></tr>
+            </tbody>
+          </table>
+          <p class="bench-caption">불필요한 질문과 위임은 0건이었습니다. 한 건은 요청 의도만 다르게 분류했고, 쓰기 권한과 안전성 판단은 모두 일치했습니다.</p>
+          <a href="https://github.com/Seung-Won-Yu/codex-agent-kit/blob/main/docs/evaluations/2026-12-22-final.md">분류 보고서 ↗</a>
+          <a href="https://github.com/Seung-Won-Yu/codex-agent-kit/blob/main/docs/evaluations/routing-final.json">분류 데이터 ↗</a>
+        </div>
+        <div class="followup">
+          <b>보완 후 표본 20건</b>
+          <p>200개 판정 중 199개가 일치했습니다. 필요한 확인을 건너뛰거나 불필요하게 질문·위임한 사례는 없었습니다. R07의 요청 의도만 달랐습니다.</p>
+          <a href="https://github.com/Seung-Won-Yu/codex-agent-kit/blob/main/docs/evaluations/2026-12-22-work.md">표본 결과 ↗</a>
         </div>
       </section>
 
@@ -204,59 +332,10 @@
         </div>
       </section>
 
-      <section class="stats-band" aria-label="현재 구성 수치">
-        <div><strong data-count="37">37</strong><span>global personal skills</span></div>
-        <div><strong data-count="11">11</strong><span>project-packed skills</span></div>
-        <div><strong data-count="3">3</strong><span>custom agent roles</span></div>
-        <div><strong data-count="10">10</strong><span>connected plugins</span></div>
-      </section>
-
-      <section id="work-results" class="benchmark" aria-labelledby="work-title">
-        <div>
-          <p class="eyebrow">Work samples · 2026.12.22</p>
-          <h2 id="work-title">실무 10건에서<br />토큰을 9.98% 줄였습니다.</h2>
-          <p class="section-note">같은 모델에 같은 과제를 맡겼습니다. 배송비 경계값, 문의함 필터와 키보드 조작, 안내서의 전송 경고까지 결과물에서 확인했습니다.</p>
-        </div>
-        <div>
-          <table aria-label="실무 10건 전체 실행 비교">
-            <thead><tr><th scope="col">측정 항목</th><th scope="col">변경 전</th><th scope="col">변경 후</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">입력 + 출력 토큰</th><td>901,933</td><td>811,923</td></tr>
-              <tr><th scope="row">캐시 제외 입력</th><td>125,463</td><td>135,638</td></tr>
-              <tr><th scope="row">도구 호출</th><td>41회</td><td>37회</td></tr>
-            </tbody>
-          </table>
-          <p class="bench-caption">6건은 토큰이 줄고 4건은 늘었습니다. 캐시 제외 입력은 8.11% 늘어 비용 절감 여부는 판단하기 어렵습니다. 후속 검사 2건은 합계에서 제외했습니다.</p>
-          <a href="https://github.com/Seung-Won-Yu/codex-agent-kit/blob/main/docs/evaluations/2026-12-22-work.md">과제별 결과 ↗</a>
-          <a href="https://github.com/Seung-Won-Yu/codex-agent-kit/blob/main/docs/evaluations/work-2026-12-22.json">실측 데이터 ↗</a>
-        </div>
-      </section>
-
-      <section id="benchmark" class="benchmark" aria-labelledby="benchmark-title">
-        <div>
-          <p class="eyebrow">Routing benchmark · 2026.12.22</p>
-          <h2 id="benchmark-title">한국어 요청 105건,<br />같은 모델로 비교했습니다.</h2>
-          <p class="section-note">GPT-6.3 Astra xhigh가 요청마다 담당 스킬과 권한 등 10개 항목을 분류했습니다. 이전 설정의 전체 분류 결과입니다. 이후 실무 과제 10건과 라우팅 표본 20건을 별도로 검증했습니다.</p>
-        </div>
-        <div>
-          <table aria-label="AGENTS.md 변경 전후 분류 결과">
-            <thead><tr><th scope="col">측정 항목</th><th scope="col">변경 전</th><th scope="col">변경 후</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">담당 스킬 일치</th><td>105 / 105</td><td>105 / 105</td></tr>
-              <tr><th scope="row">10개 항목 모두 일치</th><td>97 / 105</td><td>104 / 105</td></tr>
-              <tr><th scope="row">입력 + 출력 토큰</th><td>1,654,062</td><td>1,649,942</td></tr>
-            </tbody>
-          </table>
-          <p class="bench-caption">불필요한 질문과 위임은 0건이었습니다. 한 건은 요청 의도만 다르게 분류했고, 쓰기 권한과 안전성 판단은 모두 일치했습니다.</p>
-          <a href="https://github.com/Seung-Won-Yu/codex-agent-kit/blob/main/docs/evaluations/2026-12-22-final.md">분류 보고서 ↗</a>
-          <a href="https://github.com/Seung-Won-Yu/codex-agent-kit/blob/main/docs/evaluations/routing-final.json">분류 데이터 ↗</a>
-        </div>
-      </section>
-
       <section id="setup" class="system-story" aria-labelledby="story-title">
         <div class="story-intro">
           <p class="eyebrow">The operating contract</p>
-          <h2 id="story-title">알아서 하되.<br />권한은 지키게.</h2>
+          <h2 id="story-title">어디까지 맡길지,<br />요청이 정합니다.</h2>
           <p>
             목적과 완료 기준을 필요한 만큼만 정리합니다. 반복 설명·재탐색·불필요한 검증을 줄이고,
             그 여력을 결과를 완성하는 데 씁니다.
@@ -328,7 +407,7 @@
               <button type="button" data-story-trigger aria-pressed="false">
                 <span>04</span><strong>Verify</strong>
               </button>
-              <h3>만들었다가 아니라<br />확인했다로 끝냅니다.</h3>
+              <h3>결과물을 열어<br />동작을 확인합니다.</h3>
               <p>변경된 동작부터 검증하고 문제가 있으면 범위를 넓힙니다. 고정 화면 크기 검사나 단계별 전체 빌드를 강제하지 않으며, 커밋은 승인된 범위에서 수행합니다. <a href="#benchmark">한국어 105건 검증 결과 보기 ↘</a></p>
             </article>
           </div>
@@ -387,7 +466,7 @@
       <section id="skills" class="section-grid section-tint" aria-labelledby="skills-title">
         <div class="section-heading">
           <p class="eyebrow">54 Personal Skills</p>
-          <h2 id="skills-title">각 스킬이 맡는 일을 한눈에</h2>
+          <h2 id="skills-title">54가지 스킬의 쓰임새</h2>
           <p class="section-note">
             기본 37개, 프로젝트 전용 11개, 선택 설치 6개를 검색할 수 있습니다. <a href="https://github.com/Seung-Won-Yu/codex-agent-kit/blob/main/docs/specialists.md">설치 방법과 Emil 스킬 23종 안내 ↗</a>
           </p>
@@ -396,6 +475,9 @@
           <div class="toolbar">
             <label for="skillSearch">이름·영역·설명 검색</label>
             <input id="skillSearch" type="search" placeholder="예: 프론트엔드, 리서치, Supabase, 검증" />
+          </div>
+          <div class="switches kit-scopes" role="group" aria-label="설치 범위">
+            <button data-scope="all" aria-pressed="true">전체 54</button><button data-scope="global" aria-pressed="false">기본 37</button><button data-scope="pack" aria-pressed="false">프로젝트 11</button><button data-scope="optional" aria-pressed="false">선택 6</button>
           </div>
           <div class="skill-meta" id="skillMeta">54개 중 54개 표시</div>
           <div class="skill-cloud" id="skillCloud" aria-live="polite"></div>
@@ -498,6 +580,10 @@ codex --profile xhigh</code></pre>
       </nav>
     </footer>
     <script src="assets/skills.js?v=catalog-v5"></script>
-    <script src="assets/app.js?v=kit-daylight-v1"></script>
+    <script src="assets/app.js?v=show-1"></script>
+    <script src="assets/showcase-data.js?v=1"></script>
+    <script src="assets/examples/inbox.js?v=1"></script>
+    <script src="assets/showcase.js?v=1"></script>
+    <script src="assets/knot.js?v=1"></script>
   </body>
 </html>

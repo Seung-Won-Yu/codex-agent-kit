@@ -51,6 +51,7 @@ if (skillCloud) {
     card.className = "skill-card";
     card.id = `skill-${toSlug(skill.name)}`;
     card.dataset.skillName = skill.name;
+    card.dataset.scope = skill.scope.endsWith(" pack") ? "pack" : skill.scope;
 
     const header = document.createElement("div");
     header.className = "skill-card-head";
@@ -77,24 +78,38 @@ if (skillCloud) {
 
 const skillCards = Array.from(document.querySelectorAll("#skillCloud .skill-card"));
 
+const scopes = document.querySelectorAll("button[data-scope]");
+let activeScope = "all";
+function setScope(scope) {
+  activeScope = scope;
+  scopes.forEach((item) => item.setAttribute("aria-pressed", String(item.dataset.scope === scope)));
+  updateSkillFilter();
+}
+scopes.forEach((item) => item.addEventListener("click", () => setScope(item.dataset.scope)));
+
 function updateSkillFilter() {
   const query = skillSearch ? skillSearch.value.trim().toLowerCase() : "";
-  const matchingCards = skillCards.filter((card) => !query || card.textContent.toLowerCase().includes(query));
-  const shownCards = query || isSkillCatalogExpanded ? matchingCards : matchingCards.slice(0, previewLimit);
+  const filtering = Boolean(query) || activeScope !== "all";
+  const matchingCards = skillCards.filter((card) =>
+    (activeScope === "all" || card.dataset.scope === activeScope) &&
+    (!query || card.textContent.toLowerCase().includes(query))
+  );
+  const shownCards = filtering || isSkillCatalogExpanded ? matchingCards : matchingCards.slice(0, previewLimit);
 
   skillCards.forEach((card) => {
     card.classList.toggle("is-hidden", !shownCards.includes(card));
+    if (filtering && shownCards.includes(card)) card.classList.add("is-visible");
   });
 
   if (skillMeta) {
     skillMeta.textContent =
-      !query && !isSkillCatalogExpanded
+      !filtering && !isSkillCatalogExpanded
         ? `${skillCards.length}개 중 ${shownCards.length}개 미리보기`
         : `${skillCards.length}개 중 ${matchingCards.length}개 표시`;
   }
 
   if (skillToggle) {
-    skillToggle.hidden = Boolean(query);
+    skillToggle.hidden = filtering;
     skillToggle.setAttribute("aria-expanded", String(isSkillCatalogExpanded));
     skillToggle.innerHTML = isSkillCatalogExpanded
       ? '간략히 보기 <span aria-hidden="true">−</span>'
@@ -500,12 +515,12 @@ function renderSiteSearchResults() {
       if (item.skill && skillSearch) {
         isSkillCatalogExpanded = true;
         skillSearch.value = item.skill;
-        updateSkillFilter();
+        setScope("all");
       }
 
       searchDialog?.close();
       window.setTimeout(() => {
-        document.querySelector(item.target)?.scrollIntoView({ behavior: "smooth", block: "start" });
+        document.querySelector(item.target)?.scrollIntoView({ behavior: reduceMotion ? "instant" : "smooth", block: "start" });
       }, 20);
     });
     siteSearchResults.append(button);
@@ -558,7 +573,12 @@ if ("IntersectionObserver" in window && navTargets.length) {
       const current = entries
         .filter((entry) => entry.isIntersecting)
         .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-      if (!current) return;
+      if (!current) {
+        if (window.scrollY < navTargets[0].offsetTop - window.innerHeight * .5) {
+          navLinks.forEach(link => link.removeAttribute("aria-current"));
+        }
+        return;
+      }
 
       navLinks.forEach((link) => {
         if (link.getAttribute("href") === `#${current.target.id}`) {
@@ -587,17 +607,15 @@ window.addEventListener("resize", updateReadingProgress);
 document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
   anchor.addEventListener("click", (event) => {
     const target = document.querySelector(anchor.getAttribute("href"));
-    if (!target) return;
+    if (!target || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
-    target.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (location.hash !== anchor.hash) history.pushState(null, "", anchor.hash);
+    target.scrollIntoView({ behavior: reduceMotion ? "instant" : "smooth", block: "start" });
   });
 });
 
 const revealGroups = [
-  ".hero-copy > *",
-  ".hero-readout",
   ".product-stage",
-  ".stats-band > div",
   ".story-intro > *",
   ".story-canvas",
   ".section-heading",
