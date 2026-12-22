@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>고객 문의함 | 지원팀</title>
+  <style>
+    :root {
+      font-family: system-ui, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      color: #202338;
+      background: #f5f6fb;
+      --accent: #5143c4;
+      --muted: #62687c;
+      --line: #e7e9f1;
+    }
+
+    * { box-sizing: border-box; }
+    body, h1, h2, p, ul { margin: 0; }
+    main {
+      width: min(50rem, 100% - 2rem);
+      margin: clamp(2rem, 10vh, 6rem) auto;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 0 .25rem 1.5rem;
+    }
+    .team {
+      display: flex;
+      align-items: center;
+      gap: .4rem;
+      color: var(--accent);
+      font-size: .9rem;
+      font-weight: 700;
+    }
+    h1 {
+      margin-top: .4rem;
+      font-size: clamp(1.75rem, 5vw, 2.25rem);
+      letter-spacing: -.045em;
+    }
+    .plane { width: min(32%, 11rem); }
+
+    .inbox {
+      background: white;
+      border: 1px solid #e1e4ee;
+      border-radius: 1.25rem;
+      box-shadow: 0 8px 30px #262d5b08, 0 2px 4px #262d5b04;
+      --inset: clamp(1rem, 4vw, 2rem);
+    }
+    .filters {
+      display: flex;
+      gap: 1.5rem;
+      padding: 0 var(--inset);
+      border-bottom: 1px solid var(--line);
+    }
+    button {
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+      padding: 1.15rem .25rem;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font: inherit;
+      font-weight: 650;
+      cursor: pointer;
+    }
+    button:hover, button[aria-pressed="true"] { color: var(--accent); }
+    button[aria-pressed="true"] { box-shadow: inset 0 -3px var(--accent); }
+    button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+    .count {
+      background: #f0f1f6;
+      border-radius: .5rem;
+      font-size: .8125rem;
+      line-height: 1.5rem;
+      min-width: 1.5rem;
+    }
+    button[aria-pressed="true"] .count { background: #ece9ff; }
+
+    ul { list-style: none; padding: 0 var(--inset); }
+    li:not([hidden]) {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1.75rem 0;
+    }
+    li:not([hidden]) ~ li { border-top: 1px solid var(--line); }
+    .avatar {
+      display: grid;
+      place-items: center;
+      flex: 0 0 2.875rem;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      font-weight: 700;
+    }
+    .violet { background: #ebe6ff; color: #5d42b7; }
+    .peach { background: #ffecdf; color: #98491f; }
+    .blue { background: #e0efff; color: #245e9b; }
+    h2 {
+      font-size: 1.0625rem;
+      line-height: 1.5;
+      letter-spacing: -.025em;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .2rem .65rem;
+      margin-top: .35rem;
+      color: var(--muted);
+      font-size: .875rem;
+      line-height: 1.5;
+      font-variant-numeric: tabular-nums;
+    }
+    .meta span { color: #b0b4c4; }
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem;
+      flex: none;
+      margin-left: auto;
+      padding: .35rem .75rem;
+      border-radius: 2rem;
+      font-weight: 650;
+      font-size: .8125rem;
+      background: #f0f1f5;
+      color: #60667a;
+    }
+    .status::before {
+      content: "";
+      width: .45rem;
+      height: .45rem;
+      background: currentColor;
+      border-radius: 50%;
+    }
+    [data-status="open"] .status { background: #e0f7ee; color: #067356; }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+    @media (max-width: 34rem) {
+      .avatar { display: none; }
+      li:not([hidden]) { align-items: flex-start; gap: .6rem; padding: 1.25rem 0; }
+      h2 { font-size: 1rem; }
+      .meta { gap: .2rem .4rem; font-size: .8125rem; }
+      .status { padding: .25rem .55rem; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div>
+        <p class="team">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M3 13v-1a9 9 0 0 1 18 0v5a4 4 0 0 1-4 4h-5"/>
+            <rect x="3" y="11" width="4" height="7" rx="2"/>
+            <rect x="17" y="11" width="4" height="7" rx="2"/>
+          </svg>
+          지원팀
+        </p>
+        <h1>고객 문의함</h1>
+      </div>
+      <svg class="plane" viewBox="0 0 180 86" fill="none" aria-hidden="true">
+        <path d="M4 65C42 86 80 45 60 41C37 37 45 99 107 55" stroke="#a59bea" stroke-width="2" stroke-linecap="round" stroke-dasharray="4 6"/>
+        <path d="M90 35 167 7 142 70 119 51 108 63 108 44Z" fill="#c4bbff"/>
+        <path d="m108 44 59-37-48 44-11 12Z" fill="#5143c4"/>
+        <path d="m115 47 52-40-25 63Z" fill="#8576f7"/>
+        <path d="M79 6q1 8 8 9-7 1-8 9-1-8-8-9 7-1 8-9M165 52q1 6 6 7-5 1-6 7-1-6-6-7 5-1 6-7" fill="#9589fa"/>
+      </svg>
+    </header>
+
+    <section class="inbox" aria-label="고객 문의">
+      <div class="filters" role="group" aria-label="문의 상태 필터">
+        <button type="button" data-filter="all" aria-pressed="true" aria-controls="tickets">
+          전체 <span class="count" aria-hidden="true">3</span>
+        </button>
+        <button type="button" data-filter="open" aria-pressed="false" aria-controls="tickets">
+          열림 <span class="count" aria-hidden="true">2</span>
+        </button>
+      </div>
+      <p class="sr-only" role="status">전체 문의 3건</p>
+      <ul id="tickets">
+        <li data-status="open">
+          <span class="avatar violet" aria-hidden="true">김</span>
+          <div>
+            <h2>결제했는데 여전히 무료 플랜으로 표시돼요</h2>
+            <p class="meta">김지은 <span aria-hidden="true">·</span> #1043 <span aria-hidden="true">·</span> <time datetime="10:42">10:42</time></p>
+          </div>
+          <span class="status">열림</span>
+        </li>
+        <li data-status="closed">
+          <span class="avatar peach" aria-hidden="true">박</span>
+          <div>
+            <h2>지난달 영수증을 다시 받을 수 있나요?</h2>
+            <p class="meta">박민호 <span aria-hidden="true">·</span> #1042 <span aria-hidden="true">·</span> <time datetime="09:58">09:58</time></p>
+          </div>
+          <span class="status">닫힘</span>
+        </li>
+        <li data-status="open">
+          <span class="avatar blue" aria-hidden="true">이</span>
+          <div>
+            <h2>팀원에게 초대 메일이 도착하지 않아요</h2>
+            <p class="meta">이수진 <span aria-hidden="true">·</span> #1041 <span aria-hidden="true">·</span> <time datetime="09:15">09:15</time></p>
+          </div>
+          <span class="status">열림</span>
+        </li>
+      </ul>
+    </section>
+  </main>
+  <script>
+    const filters = document.querySelectorAll('[data-filter]');
+    const tickets = document.querySelectorAll('#tickets li');
+    const result = document.querySelector('[role="status"]');
+
+    for (const button of filters) {
+      button.addEventListener('click', () => {
+        const filter = button.dataset.filter;
+        for (const option of filters) {
+          option.setAttribute('aria-pressed', String(option === button));
+        }
+
+        let visible = 0;
+        for (const ticket of tickets) {
+          ticket.hidden = filter !== 'all' && ticket.dataset.status !== filter;
+          if (!ticket.hidden) visible++;
+        }
+        result.textContent = `${filter === 'all' ? '전체' : '열린'} 문의 ${visible}건`;
+      });
+    }
+  </script>
+</body>
+</html>

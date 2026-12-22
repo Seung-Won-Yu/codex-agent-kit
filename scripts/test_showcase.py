@@ -1,4 +1,5 @@
 """Check that Pages serves the public benchmark records without raw logs."""
+from hashlib import sha256
 from html.parser import HTMLParser
 import json
 import unittest
@@ -14,6 +15,7 @@ class Links(HTMLParser):
         self.assets = set()
         self.samples = []
         self.shortcuts = []
+        self.frames = []
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
@@ -27,7 +29,9 @@ class Links(HTMLParser):
             self.targets.update(attrs.get(attribute, "").split())
         if attrs.get("href", "").startswith("#"):
             self.targets.add(attrs["href"][1:])
-        if tag in ("script", "link", "img"):
+        if tag == "iframe":
+            self.frames.append(attrs)
+        if tag in ("script", "link", "img", "iframe"):
             src = attrs.get("src", attrs.get("href", ""))
             if src and not src.startswith("https://"):
                 self.assets.add(src.split("?")[0])
@@ -71,11 +75,11 @@ class ShowcaseTests(unittest.TestCase):
             self.assertTrue((ROOT / path).is_file(), path)
 
 
-    def test_studio_and_playground_shortcuts(self):
+    def test_comparison_and_playground_shortcuts(self):
         page = Links()
         page.feed((ROOT / "index.html").read_text())
         self.assertEqual(page.samples, [("inbox", "true"), ("motion", "false"), ("guide", "false")])
-        self.assertCountEqual(page.shortcuts, [("1", "true"), ("2", "false"), ("3", "false"), ("Enter", None)])
+        self.assertCountEqual(page.shortcuts, [("1", "true"), ("2", "false"), ("3", "false"), ("4", "false"), ("Enter", None)])
         self.assertIn("assets/flight.js", page.assets)
         self.assertIn("assets/flight.css", page.assets)
 
@@ -87,27 +91,46 @@ class ShowcaseTests(unittest.TestCase):
         self.assertTrue(set(ids) <= {r["id"] for r in self.data["routes"]})
         self.assertIn('href="?case=R11#routing"', (ROOT / "index.html").read_text())
 
-    def test_studio_assets_and_controls(self):
+    def test_comparison_uses_isolated_originals(self):
         page = Links()
         page.feed((ROOT / "index.html").read_text())
-        self.assertTrue({"assets/sculpt.js", "assets/studio.js", "assets/studio.css"} <= page.assets)
-        self.assertTrue({"object", "proof", "save-cover", "twist", "byline", "remix"} <= set(page.ids))
-        for name in ("bloom", "coil", "knot"):
-            with self.subTest(asset=name):
-                path = f"assets/{name}.webp"
-                self.assertIn(path, page.assets)
-                data = (ROOT / path).read_bytes()
-                self.assertEqual(data[8:16], b"WEBPVP8X")
-                self.assertTrue(data[20] & 0x10)
-                size = tuple(1 + int.from_bytes(data[i:i+3], "little") for i in (24, 27))
-                self.assertEqual(size, (800, 800))
-                self.assertLess(len(data), 225 * 1024)
+        self.assertTrue({"assets/compare.js", "assets/compare.css"} <= page.assets)
+        self.assertTrue({"bench", "again", "watch", "test-both", "replay-log", "device-size", "add-row", "panel-width", "test-brief"} <= set(page.ids))
+        self.assertEqual(len(page.frames), 4)
+        for frame in page.frames:
+            self.assertEqual(frame["sandbox"], "allow-scripts")
+            self.assertTrue(frame["title"])
+        for name in ("festival", "inbox", "layout"):
+            for side in (("before", "draft", "after") if name == "festival" else ("before", "after")):
+                source = (ROOT / "assets/cases" / f"{name}-{side}.html").read_text()
+                self.assertIn('charset="utf-8"', source.lower())
+                self.assertNotIn("/Users/", source)
+                self.assertNotIn("session_id", source)
+                self.assertNotRegex(source, r'(?i)(?:src|href)=["\x27]https?://|fetch\s*\(|XMLHttpRequest|document\.cookie')
+        self.assertNotIn("assets/studio.js", page.assets)
 
-    def test_studio_skills_link_to_measured_examples(self):
-        page = (ROOT / "index.html").read_text()
-        by_id = {r["id"]: r for r in self.data["routes"]}
-        for case in ("R54", "R69"):
-            self.assertIn(f'href="?case={case}#routing">{by_id[case]["primary"]}', page)
+    def test_festival_sources_match_experiment(self):
+        report = (ROOT / "docs/evaluations/2026-12-22-festival.md").read_text()
+        for stage in ("before", "draft", "after"):
+            path = ROOT / "assets/cases" / f"festival-{stage}.html"
+            digest = sha256(path.read_bytes()).hexdigest()
+            self.assertIn(f"| {path.name} | `{digest}` |", report)
+
+    def test_comparison_evidence(self):
+        folder = ROOT / "assets/cases"
+        old = (folder / "layout-before.html").read_text()
+        new = (folder / "layout-after.html").read_text()
+        self.assertIn(".panel{width:480px;", old)
+        self.assertIn(".panel{width:100%;max-width:480px;", new)
+        for side in ("before","after"):
+            app = (folder / f"inbox-{side}.html").read_text()
+            self.assertEqual(app.count('<li data-status='), 3)
+            self.assertEqual(app.count('<li data-status="open">'), 2)
+            self.assertEqual(app.count("</ul>"), 1)
+            self.assertEqual("matches.length" in app, side=="after")
+            fest = (folder / f"festival-{side}.html").read_text()
+            for name in ("잔상","파동","모래별","윤슬","오후네시","한낮"):
+                self.assertIn(name, fest)
 
     def test_emil_references_stay_separate(self):
         import re

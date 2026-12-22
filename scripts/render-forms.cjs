@@ -1,6 +1,6 @@
 // NODE_PATH must include sharp when it is not installed locally.
 const sharp=require("sharp");
-const render=require("../assets/sculpt.js").create();
+const render=require("./sculpt.cjs").create();
 async function generate(){
   const size=1440;
   for(const [shape,name] of ["bloom","coil","knot"].entries()){

@@ -43,14 +43,36 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640">
   </defs>
   <rect width="1280" height="640" fill="url(#sky)"/>
   <rect width="1280" height="640" fill="url(#opal)"/>
-  <g fill="#111115">
-    <text x="48" y="166" font-family="Arial Black,Arial,sans-serif" font-size="138" letter-spacing="-5.4" font-weight="900">Codex Agent Kit</text>
-    <text x="62" y="290" font-family="Arial,sans-serif" font-size="22" font-weight="800">✳  GPT-6.3 Astra</text>
-    <g font-family="Apple SD Gothic Neo,sans-serif" font-size="54" font-weight="800" letter-spacing="-2">
-      <text x="58" y="368">한국어 한 줄로,</text>
-      <text x="58" y="430">스킬 선택부터 검증까지.</text>
+  <g fill="#101116" font-family="Arial,sans-serif">
+    <text x="64" y="84" font-size="25" font-weight="800">✳  GPT-6.3 Astra</text>
+    <g font-family="Arial Black,Arial,sans-serif" font-size="126" font-weight="900" letter-spacing="-5">
+      <text x="55" y="214">Codex</text>
+      <text x="55" y="332">Agent Kit</text>
     </g>
-    <text x="62" y="558" font-size="21" font-family="Arial,sans-serif" font-weight="bold">54 Skills　　 3 Agents　　 ${total} Cases</text>
+    <g font-family="Apple SD Gothic Neo,sans-serif" font-size="41" font-weight="800" letter-spacing="-1.5">
+      <text x="63" y="428">같은 모델, 같은 요청.</text>
+      <text x="63" y="480">스킬과 검증을 더하면?</text>
+    </g>
+    <text x="65" y="569" font-size="19" font-weight="bold">54 Skills　　 3 Agents　　 ${total} Cases</text>
+  </g>
+  <g transform="translate(698 121) rotate(-11 130 205)">
+    <rect width="282" height="405" rx="20" fill="#111431"/>
+    <text x="24" y="44" fill="#b6c2ff" font-family="Arial,sans-serif" font-weight="700" font-size="19">01　 SOLO</text>
+    <circle cx="136" cy="190" r="107" fill="#fee35a"/>
+    <path d="M0 174l55 60 57-39 60 37 40-62 70 31V375H0Z" fill="#111431"/>
+    ${Array.from({length:9},(_,i)=>'<path d="M18 '+(250+i*14)+'q30 -25 60 0t60 0 60 0 60 0" stroke="#a5baff" stroke-width="5" fill="none"/>').join("")}
+  </g>
+  <g transform="translate(905 89) rotate(10 143 214)">
+    <rect width="292" height="430" rx="20" fill="#fffbed"/>
+    <text x="24" y="45" fill="#153dbd" font-family="Arial,sans-serif" font-weight="800" font-size="19">02　 AGENT KIT</text>
+    <g stroke="#ff5125" stroke-width="15" transform="translate(146 198)">
+      ${Array.from({length:16},(_,i)=>'<path d="M-125 0H125" transform="rotate('+i*11.25+')"/>').join("")}
+    </g>
+    <path d="M0 212Q45 183 96 212T193 212T292 212V410Q292 430 272 430H20Q0 430 0 410Z" fill="#173ebd"/>
+    <g fill="#fffbed" font-family="Apple SD Gothic Neo,sans-serif" font-size="74" font-weight="900" letter-spacing="-4">
+      <text x="22" y="305">밤섬</text>
+      <text x="22" y="382">사운드</text>
+    </g>
   </g>
 </svg>`;
 // The light version uses translucent discs. Paint the far rim first, then the
@@ -87,10 +109,7 @@ async function render() {
   if (!process.argv.includes("--cover-only")) fs.writeFileSync("assets/routes-light.svg", daylight());
   if (process.argv.includes("--light-only")) return;
   const sharp = require("sharp");
-  const form = await sharp("assets/bloom.webp").resize(520).png().toBuffer();
-  await sharp(Buffer.from(svg))
-    .composite([{input:form,left:641,top:111}])
-    .png().toFile("assets/cover.png");
+  await sharp(Buffer.from(svg)).png().toFile("assets/cover.png");
   if (process.argv.includes("--cover-only")) return;
   const knot = '<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="-300 -300 600 600">'+rings+'</svg>';
   await sharp(Buffer.from(knot),{density:144}).webp({lossless:true}).toFile("assets/routes.webp");

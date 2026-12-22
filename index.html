@@ -11,26 +11,26 @@
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Codex Agent Kit" />
     <meta property="og:locale" content="ko_KR" />
-    <meta property="og:title" content="Codex Agent Kit | 한국어 한 줄로 시작하는 에이전트 팀." />
+    <meta property="og:title" content="Codex Agent Kit | 같은 요청, 두 가지 결과." />
     <meta
       property="og:description"
       content="GPT-6.3 Astra와 전문 에이전트 3개를 위한 설정. 한국어 요청 105건의 스킬 선택과 실무 10건의 결과물·토큰을 검증했습니다."
     />
     <meta property="og:url" content="https://seung-won-yu.github.io/codex-agent-kit/" />
-    <meta property="og:image" content="https://seung-won-yu.github.io/codex-agent-kit/assets/cover.png?v=opal7b" />
+    <meta property="og:image" content="https://seung-won-yu.github.io/codex-agent-kit/assets/cover.png?v=compare8" />
     <meta property="og:image:width" content="1280" />
     <meta property="og:image:height" content="640" />
-    <meta property="og:image:alt" content="Codex Agent Kit. GPT-6.3 Astra, 전문 에이전트 3개, 한국어 라우팅 사례 105건" />
+    <meta property="og:image:alt" content="Codex Agent Kit. 같은 모델과 같은 요청으로 만든 밤섬 사운드 두 버전" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:image" content="https://seung-won-yu.github.io/codex-agent-kit/assets/cover.png?v=opal7b" />
-    <meta name="twitter:title" content="Codex Agent Kit | 한국어 한 줄로 시작하는 에이전트 팀." />
+    <meta name="twitter:image" content="https://seung-won-yu.github.io/codex-agent-kit/assets/cover.png?v=compare8" />
+    <meta name="twitter:title" content="Codex Agent Kit | 같은 요청, 두 가지 결과." />
     <meta
       name="twitter:description"
       content="GPT-6.3 Astra와 전문 에이전트 3개를 위한 설정. 한국어 요청 105건의 스킬 선택과 실무 10건의 결과물·토큰을 검증했습니다."
     />
     <link rel="canonical" href="https://seung-won-yu.github.io/codex-agent-kit/" />
-    <title>Codex Agent Kit | 한국어 요청으로 검증한 Codex 설정</title>
-    <link rel="icon" href="assets/favicon.svg?v=opal7b" type="image/svg+xml" />
+    <title>Codex Agent Kit | 스킬과 에이전트 적용 전후 비교</title>
+    <link rel="icon" href="assets/favicon.svg?v=compare8" type="image/svg+xml" />
     <script>
       (() => {
         try {
@@ -44,16 +44,15 @@
     </script>
     <noscript>
       <style>
-        .draw-skill, .showcase, .kit-scopes, a[href="#routing"], #mission-route, .studio, .exhibit, .launch, .team-picker, .catalog-body > :not(noscript), .stage-presets, .stage-chrome, .top-actions button, #nav-toggle, .copy-button { display:none !important; }
+        .draw-skill, .showcase, .kit-scopes, a[href="#routing"], #mission-route, .brief, #bench, .verdict, .compare-tabs, .exhibit, .launch, .team-picker, .catalog-body > :not(noscript), .stage-presets, .stage-chrome, .top-actions button, #nav-toggle, .copy-button { display:none !important; }
       </style>
     </noscript>
-    <link rel="preload" as="image" href="assets/bloom.webp" />
     <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="assets/app.css?v=opal7b" />
-    <link rel="stylesheet" href="assets/showcase.css?v=opal7b" />
-    <link rel="stylesheet" href="assets/brand.css?v=opal7b" />
-    <link rel="stylesheet" href="assets/flight.css?v=opal7b" />
-    <link rel="stylesheet" href="assets/studio.css?v=opal7b" />
+    <link rel="stylesheet" href="assets/app.css?v=compare8" />
+    <link rel="stylesheet" href="assets/showcase.css?v=compare8" />
+    <link rel="stylesheet" href="assets/brand.css?v=compare8" />
+    <link rel="stylesheet" href="assets/flight.css?v=compare8" />
+    <link rel="stylesheet" href="assets/compare.css?v=compare8" />
   </head>
   <body class="at-cover">
     <a class="skip-link" href="#main-content">본문으로 건너뛰기</a>
@@ -76,7 +75,7 @@
         <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 7h18M3 16h18"/></svg>
       </button>
       <nav id="sections" class="topnav" aria-label="주요 섹션">
-        <a href="#showroom">커버 스튜디오</a>
+        <a href="#showroom">결과물 비교</a>
         <a href="#agents">에이전트</a>
         <a href="#skills">스킬 도감</a>
         <a href="#work-results">벤치마크</a>
@@ -143,23 +142,26 @@
         <div class="folio">
           <div class="title-block">
             <p class="edition"><svg aria-hidden="true"><use href="#rosette"/></svg> GPT-6.3 Astra</p>
-            <h1 id="hero-title">Codex Agent Kit</h1>
-            <p class="pitch">한국어 한 줄로,<br>스킬 선택부터 검증까지.</p>
+            <h1 id="hero-title">Codex<br> Agent Kit</h1>
+            <p class="pitch">같은 모델, 같은 요청.<br> 스킬과 검증을 더하면?</p>
             <div class="bookmarks">
-              <a class="launch" href="#showroom" aria-keyshortcuts="Enter">3D 커버 만들기 <svg aria-hidden="true"><use href="#arrow"/></svg></a>
-              <a href="#work-results">실측 결과 보기</a>
+              <a class="launch" href="#showroom" aria-keyshortcuts="Enter">결과물 비교하기 <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+              <button type="button" id="watch">▶ 8초 동시 검증</button>
             </div>
           </div>
-          <div class="exhibit">
-            <div class="sculpture">
-              <canvas id="object" width="900" height="900" tabindex="0" role="img" aria-label="회전하는 3D 조형물. 드래그하거나 방향키로 돌리세요. 1, 2, 3 키로 형태를 선택하세요."></canvas>
-              <span class="drag-hint"><svg viewBox="0 0 40 16" aria-hidden="true"><path d="M8 2L2 8l6 6m24-12 6 6-6 6M2 8h36" fill="none" stroke="currentColor" stroke-width="1.5"/></svg> 드래그로 회전</span>
+          <div class="exhibit" data-front="1">
+            <div class="proof-stack">
+              <div class="print solo" aria-hidden="true" inert>
+                <iframe tabindex="-1" sandbox="allow-scripts" title="단독 제작 미리보기" src="assets/cases/festival-before.html"></iframe>
+              </div>
+              <div class="print team" aria-hidden="true" inert>
+                <iframe tabindex="-1" sandbox="allow-scripts" title="키트 적용 미리보기" src="assets/cases/festival-after.html"></iframe>
+              </div>
+              <button type="button" id="flip" aria-label="다른 공연 시간표를 앞으로 가져오기"></button>
             </div>
-            <div class="switch-art">
-              <button type="button" id="prev-art" aria-label="이전 형태"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
-              <span aria-live="polite" id="sculpt-title">01 / Bloom</span>
-              <button type="button" id="next-art" aria-label="다음 형태"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
-              <button type="button" id="auto-turn" aria-label="자동 회전 정지"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3v14H7zM14 5h3v14h-3z"/></svg></button>
+            <div class="switch-proof" role="group" aria-label="첫 화면 공연 시간표 선택">
+              <button type="button" data-side="0" aria-pressed="false">단독 작업</button>
+              <button type="button" data-side="1" aria-pressed="true">스킬 + 검증 에이전트</button>
             </div>
           </div>
         </div>
@@ -191,49 +193,67 @@
 
       <div class="chapter" data-chapter="play">
       <section id="showroom" class="lab" aria-labelledby="showroom-title">
-        <div class="studio-head">
-          <h2 id="showroom-title">Cover Lab</h2>
-          <p class="section-note">“마우스로 돌리고, 내 이름을 넣어 저장할 수 있는<br class="wide"> 3D 커버를 만들어줘.”</p>
-        </div>
-        <div class="studio">
-          <div class="light-table">
-            <canvas id="proof" tabindex="0" role="img" width="1600" height="900" aria-label="편집 중인 커버. 드래그하거나 방향키로 각도를 바꾸세요."></canvas>
-            <div class="proof-note"><span id="dimensions">1600 × 900</span><span>드래그로 회전</span></div>
-          </div>
-          <div class="tools">
-            <div class="tool-head"><label for="byline">커버 제목</label><button type="button" id="rewind">초기화</button></div>
-            <input id="byline" value="Afterglow" maxlength="24" autocomplete="off" placeholder="제목을 입력하세요">
-            <div class="choices" role="group" aria-label="3D 형태">
-              <button type="button" data-shape="0" aria-keyshortcuts="1" aria-pressed="true"><img src="assets/bloom.webp" alt="">Bloom</button>
-              <button type="button" data-shape="1" aria-keyshortcuts="2" aria-pressed="false"><img src="assets/coil.webp" alt="">Coil</button>
-              <button type="button" data-shape="2" aria-keyshortcuts="3" aria-pressed="false"><img src="assets/knot.webp" alt="">Knot</button>
-            </div>
-            <div class="mixture"><span>재질</span>
-              <div class="finishes" role="group" aria-label="재질 선택">
-                <button type="button" aria-label="오팔" data-tone="0" aria-pressed="true"></button>
-                <button type="button" aria-label="구리" data-tone="1" aria-pressed="false"></button>
-                <button type="button" aria-label="민트" data-tone="2" aria-pressed="false"></button>
-                <button type="button" aria-label="로즈" data-tone="3" aria-pressed="false"></button>
-              </div>
-            </div>
-            <div class="mixture"><label for="twist">볼륨</label><input type="range" min="0" max="100" value="60" id="twist"><output for="twist" id="amount">60</output></div>
-            <div class="formats" role="group" aria-label="커버 비율">
-              <button type="button" data-format="0" aria-pressed="true">와이드</button>
-              <button type="button" data-format="1" aria-pressed="false">정사각</button>
-              <button type="button" data-format="2" aria-pressed="false">모바일</button>
-            </div>
-            <div class="save-row">
-              <button type="button" id="remix" aria-label="랜덤 조합" title="랜덤 조합"><svg aria-hidden="true"><use href="#die"/></svg></button>
-              <button type="button" id="save-cover">PNG 저장 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v14M6 10l6 6 6-6M3 16v5h18v-5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
-            </div>
-            <div role="status" id="save-note"></div>
+        <div class="compare-intro">
+          <h2 id="showroom-title">결과물 비교</h2>
+          <div class="compare-tabs" role="group" aria-label="비교할 과제">
+            <button data-example="festival" aria-keyshortcuts="1" aria-pressed="true">공연 시간표</button>
+            <button data-example="review" aria-keyshortcuts="2" aria-pressed="false">검토 전후</button>
+            <button data-example="inbox" aria-keyshortcuts="3" aria-pressed="false">문의함</button>
+            <button data-example="layout" aria-keyshortcuts="4" aria-pressed="false">화면 폭</button>
           </div>
         </div>
-        <div class="skill-credit">제작에 쓴 스킬의 라우팅 사례
-          <a class="case-ref" href="?case=R54#routing">frontend-design ↗</a>
-          <a class="case-ref" href="?case=R69#routing">choreograph ↗</a>
+        <div class="brief">
+          <div><h3 id="request"></h3><p id="try-it" class="section-note"></p></div>
+          <button type="button" id="read-brief" aria-haspopup="dialog">실험 조건 ↗</button>
         </div>
-        <p class="studio-caption">이 데모는 브라우저에서 작동합니다. 모델을 호출하거나 입력한 제목을 전송하지 않습니다.</p>
+        <div id="bench" data-mode="both" data-test="festival">
+          <div class="bench-controls">
+            <div class="modes" role="group" aria-label="비교 방식">
+              <button data-mode="both" aria-pressed="true">나란히</button>
+              <button data-mode="wipe" aria-pressed="false">겹쳐 보기</button>
+              <button data-mode="before" aria-pressed="false">적용 전</button>
+              <button data-mode="after" aria-pressed="false">적용 후</button>
+            </div>
+            <div class="bench-actions">
+              <span id="device-size" hidden>360 × 480 px</span>
+              <button type="button" id="test-both">▶ 동시 검증</button>
+              <button type="button" id="add-row" aria-pressed="false" hidden>+ 열린 문의 추가</button>
+              <label id="resize-layout" hidden>화면 폭 <input type="range" id="panel-width" min="320" max="600" value="390" step="10"><output for="panel-width" id="px">390px</output></label>
+              <button id="again" aria-label="두 결과물 초기화" title="처음부터 다시 보기"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 10a8.4 8.4 0 1 1 1.6 7M4 4v6h6"/></svg></button>
+            </div>
+          </div>
+          <ol id="replay-log" aria-live="polite" hidden></ol>
+          <div class="pair">
+            <article class="version before">
+              <div class="cap"><strong id="label-before"></strong><a id="source-before" target="_blank" rel="noopener">원본 ↗</a></div>
+              <div class="screen"><iframe title="적용 전 결과물" sandbox="allow-scripts" loading="lazy"></iframe></div>
+            </article>
+            <article class="version after">
+              <div class="cap"><strong id="label-after"></strong><a id="source-after" target="_blank" rel="noopener">원본 ↗</a></div>
+              <div class="screen"><iframe title="적용 후 결과물" sandbox="allow-scripts" loading="lazy"></iframe></div>
+            </article>
+            <div class="wipe-labels"><span></span><span></span></div>
+            <label class="pull"><input type="range" min="0" max="100" value="50" aria-label="적용 전 화면의 비율"><i aria-hidden="true">↔</i></label>
+          </div>
+          <div class="bench-note" role="status"></div>
+        </div>
+        <div class="verdict">
+          <div><p id="credit"></p><h3 id="observation"></h3></div>
+          <div><p id="tradeoff"></p><a id="method" href="docs/evaluations/2026-12-22-festival.md">측정 조건과 근거 ↗</a></div>
+        </div>
+        <p id="trial-cost">이번 시간표 작업의 상위 세션 토큰은 단독 <b>1,154,362</b>개, 키트 <b>1,475,988</b>개였습니다. 기존 실무 10건과 별도로 측정했습니다.</p>
+        <div id="review-diff">
+          <h3>제출 전, 무엇을 고쳤을까?</h3>
+          <div><b>단독 작업 · 자체 검토</b><p>시간표에서 빠진 18시 40분을 복원해 다음 공연이 옆 칸으로 밀리지 않도록 했습니다.</p></div>
+          <div><b>키트 적용 · verifier 검토</b><p>검증 에이전트가 작은 화면에서 사라지는 축제 설명과 내 시간표 고정 문제를 찾아냈습니다.</p></div>
+        </div>
+        <dialog id="test-brief" aria-labelledby="brief-title">
+          <form method="dialog"><button aria-label="닫기">×</button></form>
+          <h3 id="brief-title">제작 요청과 비교 조건</h3>
+          <p id="original-request"></p>
+          <p id="protocol"></p>
+        </dialog>
+        <noscript><a href="assets/cases/festival-before.html">단독 작업</a> · <a href="assets/cases/festival-after.html">키트 적용</a></noscript>
         <details id="samples">
           <summary>실무 검증 예시 3개 <span>문의함 · 버튼 모션 · 안내서</span></summary>
         <noscript><a href="https://github.com/Seung-Won-Yu/codex-agent-kit/blob/main/docs/evaluations/2026-12-22-work.md">실습 결과 보고서 읽기 ↗</a></noscript>
@@ -627,14 +647,13 @@ codex --profile xhigh</code></pre>
       </nav>
     </footer>
     <script src="assets/skills.js?v=catalog-v5"></script>
-    <script src="assets/app.js?v=opal7b"></script>
+    <script src="assets/app.js?v=compare8"></script>
     <script src="assets/showcase-data.js?v=1"></script>
-    <script src="assets/examples/inbox.js?v=opal7b"></script>
-    <script src="assets/showcase.js?v=opal7b"></script>
-    <script src="assets/sculpt.js?v=opal7b"></script>
-    <script src="assets/studio.js?v=opal7b"></script>
-    <script src="assets/flight.js?v=opal7b"></script>
-    <script src="assets/drop.js?v=opal7b"></script>
-    <script src="assets/knot.js?v=opal7b"></script>
+    <script src="assets/examples/inbox.js?v=compare8"></script>
+    <script src="assets/showcase.js?v=compare8"></script>
+    <script src="assets/compare.js?v=compare8"></script>
+    <script src="assets/flight.js?v=compare8"></script>
+    <script src="assets/drop.js?v=compare8"></script>
+    <script src="assets/knot.js?v=compare8"></script>
   </body>
 </html>

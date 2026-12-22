@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>지원팀 문의함</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #f6f8fc;
+      color: #192338;
+      font: 1rem/1.5 system-ui, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+    main {
+      width: min(54rem, 100% - 2rem);
+      margin: clamp(2rem, 10vh, 6rem) auto;
+    }
+    header, h1, .filters, button, .status {
+      display: flex;
+      align-items: center;
+    }
+    header {
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+    h1 {
+      gap: .75rem;
+      margin: 0;
+      font-size: 1.625rem;
+      letter-spacing: -.04em;
+    }
+    svg {
+      background: #3157d5;
+      color: white;
+      border-radius: .75rem;
+      padding: .55rem;
+    }
+    .filters {
+      gap: .25rem;
+      padding: .25rem;
+      background: #e9edf5;
+      border-radius: .875rem;
+    }
+    button {
+      justify-content: center;
+      gap: .5rem;
+      min-height: 2.75rem;
+      padding: .5rem 1rem;
+      background: transparent;
+      border: 0;
+      border-radius: .65rem;
+      font: inherit;
+      font-size: .9375rem;
+      font-weight: 650;
+      color: #4a566e;
+      cursor: pointer;
+    }
+    button:hover { background: #f6f8fc; }
+    button[aria-pressed="true"] {
+      background: #3157d5;
+      color: white;
+      box-shadow: 0 2px 4px #1b369226;
+    }
+    button:focus-visible { outline: 3px solid #162d73; outline-offset: 2px; }
+    .count {
+      min-width: 1.375rem;
+      line-height: 1.375rem;
+      border-radius: .5rem;
+      background: #1c355c0d;
+      font-size: .8125rem;
+    }
+    [aria-pressed="true"] .count { background: #ffffff24; }
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      background: white;
+      border: 1px solid #dfe5ef;
+      border-radius: 1.125rem;
+      box-shadow: 0 4px 16px #1e305307;
+    }
+    li:not([hidden]) {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 1rem;
+      padding: 1.625rem 1.75rem;
+    }
+    li:not([hidden]) ~ li { border-top: 1px solid #e9edf3; }
+    .avatar {
+      display: grid;
+      place-items: center;
+      width: 2.875rem;
+      height: 2.875rem;
+      border-radius: 50%;
+      font-weight: 700;
+      color: #5240a3;
+      background: #eeeaff;
+    }
+    li:nth-child(2) .avatar { color: #944217; background: #ffebdd; }
+    li:nth-child(3) .avatar { color: #22617b; background: #e1f1fa; }
+    h2 { margin: 0; font-size: 1.0625rem; letter-spacing: -.02em; }
+    p {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: .25rem .625rem;
+      margin: .375rem 0 0;
+      font-size: .875rem;
+      color: #59667b;
+    }
+    time { padding-left: .625rem; border-left: 1px solid #d6dce6; line-height: 1.1; }
+    .status {
+      gap: .4rem;
+      padding: .3rem .75rem;
+      border-radius: 2rem;
+      background: #eff2f6;
+      color: #536075;
+      font-size: .875rem;
+      font-weight: 650;
+    }
+    .status::before {
+      content: "";
+      width: .45rem;
+      height: .45rem;
+      border-radius: 50%;
+      background: currentColor;
+    }
+    [data-status="open"] .status { background: #def7ee; color: #08664d; }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+    @media (max-width: 36rem) {
+      .filters { width: 100%; }
+      button { flex: 1; }
+      li:not([hidden]) {
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: start;
+        padding: 1.25rem 1rem;
+        gap: .75rem;
+      }
+      .avatar { display: none; }
+      h2 { font-size: 1rem; }
+      .status { font-size: .8125rem; padding: .2rem .55rem; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>
+        <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="1.9" stroke-linejoin="round" aria-hidden="true">
+          <path d="M2 13 5.5 5h13l3.5 8v5a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z"/>
+          <path d="M2 13h6l1.5 3h5l1.5-3h6"/>
+        </svg>
+        지원팀 문의함
+      </h1>
+      <div class="filters" role="group" aria-label="문의 상태 필터">
+        <button type="button" data-filter="all" aria-controls="inquiries" aria-pressed="true">
+          전체 <span class="count"></span>
+        </button>
+        <button type="button" data-filter="open" aria-controls="inquiries" aria-pressed="false">
+          열림 <span class="count"></span>
+        </button>
+      </div>
+    </header>
+    <div class="sr-only" role="status" id="result"></div>
+    <ul id="inquiries" aria-label="문의 목록">
+      <li data-status="open">
+        <span class="avatar" aria-hidden="true">윤</span>
+        <div>
+          <h2>결제 후에도 무료 요금제로 표시돼요</h2>
+          <p>윤지민 <time datetime="2026-12-22T10:24">12월 22일 10:24</time></p>
+        </div>
+        <span class="status">열림</span>
+      </li>
+      <li data-status="open">
+        <span class="avatar" aria-hidden="true">김</span>
+        <div>
+          <h2>비밀번호 재설정 메일이 오지 않아요</h2>
+          <p>김현우 <time datetime="2026-12-22T09:12">12월 22일 09:12</time></p>
+        </div>
+        <span class="status">열림</span>
+      </li>
+      <li data-status="closed">
+        <span class="avatar" aria-hidden="true">박</span>
+        <div>
+          <h2>지난달 결제 영수증을 다시 받고 싶어요</h2>
+          <p>박서연 <time datetime="2026-12-21T16:38">12월 21일 16:38</time></p>
+        </div>
+        <span class="status">종료</span>
+      </li>
+    </ul>
+  </main>
+  <script>
+    const inquiries = [...document.querySelectorAll('#inquiries > li')];
+    const buttons = document.querySelectorAll('button[data-filter]');
+    const result = document.querySelector('#result');
+
+    for (const button of buttons) {
+      const filter = button.dataset.filter;
+      const matches = inquiries.filter(item => filter === 'all' || item.dataset.status === filter);
+      button.querySelector('.count').textContent = matches.length;
+
+      button.addEventListener('click', () => {
+        for (const item of inquiries) item.hidden = !matches.includes(item);
+        for (const other of buttons) other.setAttribute('aria-pressed', String(other === button));
+        result.textContent = (filter === 'all' ? '전체 문의 ' : '열린 문의 ') + matches.length + '건';
+      });
+    }
+  </script>
+</body>
+</html>

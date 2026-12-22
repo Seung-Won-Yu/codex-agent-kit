@@ -1,12 +1,21 @@
-![Codex Agent Kit · GPT-6.3 Astra · 에이전트 3개 · 기본 37개와 프로젝트 11개, 선택 6개 · 한국어 테스트 105건](assets/cover.png)
+![Codex Agent Kit · 같은 모델과 요청으로 만든 두 시간표 · 스킬 54개, 에이전트 3개, 한국어 테스트 105건](assets/cover.png)
 
 # Codex Agent Kit
 
 한국어로 요청하면 필요한 스킬을 선택하고 결과까지 확인하는 개인 Codex 설정입니다. 단순한 수정은 바로 처리합니다. 권한과 작업 범위가 불명확하면 먼저 확인합니다.
 
-[3D 커버 만들기](https://seung-won-yu.github.io/codex-agent-kit/#showroom) · [에이전트 살펴보기](https://seung-won-yu.github.io/codex-agent-kit/#agents) · [설치](#설치) · [전문 스킬과 Emil 23종](docs/specialists.md) · [실측 보고서](docs/evaluations/2026-12-22-final.md)
+[결과물 전후 비교](https://seung-won-yu.github.io/codex-agent-kit/#showroom) · [에이전트 살펴보기](https://seung-won-yu.github.io/codex-agent-kit/#agents) · [설치](#설치) · [전문 스킬과 Emil 23종](docs/specialists.md) · [실측 보고서](docs/evaluations/2026-12-22-final.md)
 
-[문의함 · 버튼 모션 · 안내서](https://seung-won-yu.github.io/codex-agent-kit/#samples) · [과제별 토큰 비교](https://seung-won-yu.github.io/codex-agent-kit/#work-results) · [105건 라우팅 탐색](https://seung-won-yu.github.io/codex-agent-kit/?case=R81#routing) · [페이지 디자인과 검증 기록](.design/landing-v7/REVIEW.md)
+[문의함 · 버튼 모션 · 안내서](https://seung-won-yu.github.io/codex-agent-kit/#samples) · [과제별 토큰 비교](https://seung-won-yu.github.io/codex-agent-kit/#work-results) · [105건 라우팅 탐색](https://seung-won-yu.github.io/codex-agent-kit/?case=R81#routing) · [페이지 디자인과 검증 기록](.design/landing-v8/REVIEW.md)
+
+## 같은 한국어 요청으로 만든 결과물 비교
+
+[결과물 비교](https://seung-won-yu.github.io/codex-agent-kit/#showroom)에서 두 버전을 나란히 조작하거나 경계선을 움직여 차이를 볼 수 있습니다. **동시 검증**은 양쪽 앱에 같은 입력을 보내고 선택 결과와 5초 뒤의 경고를 읽어 보여 줍니다.
+
+- **공연 시간표** · 같은 모델이 단독으로 만든 버전과 `frontend-design` 지침을 읽고 `verifier`가 검토한 버전입니다. [실험 조건과 관찰](docs/evaluations/2026-12-22-festival.md)
+- **검토 전후** · 키트 작업의 초안과 최종본을 360×480px로 재생합니다. 검증 에이전트가 발견한 축제 설명 누락과 내 시간표 고정 문제를 비교하세요.
+- **지원팀 문의함** · 기존 지침과 보완한 지침에서 만든 E04 결과물입니다. 양쪽에 열린 문의를 한 건 추가해 필터 숫자를 확인할 수 있습니다.
+- **모바일 레이아웃** · E03의 수정 전 입력과 수정 후 결과물입니다. 화면 폭을 320~600px로 바꿔 패널이 잘리는 지점을 비교합니다.
 
 ## 실제 작업 10건으로 확인한 결과
 

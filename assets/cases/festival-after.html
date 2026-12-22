@@ -1,0 +1,768 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>밤섬 사운드 — 9월 18일 토요일 공연 시간표</title>
+<style>
+:root {
+  --paper: #fff9eb;
+  --blue: #153dbd;
+  --ink: #102e83;
+  --sun: #ff5027;
+  --lemon: #ffe374;
+  --pitch: clamp(48px, 6svh, 56px);
+  --gutter: clamp(14px, 4vw, 32px);
+  --axis: 37px;
+  --lane-gap: 8px;
+  --dock: calc(122px + env(safe-area-inset-bottom, 0px));
+  font-family: "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "Noto Sans CJK KR", sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  font-synthesis: weight;
+  -webkit-text-size-adjust: 100%;
+}
+* { box-sizing: border-box }
+body, h1, h2, h3, p, ul { margin: 0 }
+body { position: relative; min-height: 100vh; min-height: 100svh }
+svg { display: block; overflow: visible }
+button {
+  color: inherit; font: inherit; appearance: none; cursor: pointer;
+  border: 0; background: none; padding: 0; touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+button:focus-visible {
+  outline: 3px solid #071747; outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--paper);
+  z-index: 5;
+}
+button, [tabindex] { scroll-margin-block: 12px var(--dock) }
+[hidden] { display: none !important }
+.sr, .library {
+  overflow: hidden; position: absolute; width: 1px; height: 1px;
+  clip-path: inset(50%); white-space: nowrap;
+}
+.print {
+  pointer-events: none; position: absolute; inset: 0; width: 100%; height: 100%;
+  opacity: .115; mix-blend-mode: multiply; z-index: 9; overflow: hidden;
+}
+
+/* Festival print */
+.poster {
+  position: relative; overflow: hidden; isolation: isolate;
+  background: #fff5d9; height: clamp(182px, 52vw, 245px);
+}
+.cover { position: relative; width: min(100%, 1310px); height: 100%; margin: auto }
+.identity { position: absolute; z-index: 2; left: 4%; top: 4%; width: 49%; height: 73% }
+h1 { width: 100%; height: 79%; padding-top: clamp(15px, 4.4vw, 21px); color: var(--blue) }
+h1 svg { width: 100%; height: 100% }
+.wide { display: none }
+.details {
+  display: flex; align-items: center; justify-content: center;
+  gap: .48em; font-size: clamp(15px, 4.35vw, 20px);
+  line-height: 1.3; font-weight: 900; letter-spacing: -.05em;
+  white-space: nowrap; padding-top: 3px;
+}
+.details svg { width: 1em; height: 1em; color: var(--sun) }
+.details .festival {
+  position: absolute; top: 0; left: 0; width: 100%; text-align: center;
+  font-size: clamp(12px, 3.35vw, 16px); letter-spacing: -.025em; font-weight: 750;
+}
+.flight {
+  position: absolute; right: -6%; top: 1.5%; width: 61%; height: 83%; color: var(--blue);
+}
+.river {
+  position: absolute; bottom: -1px; left: -25%; width: 150%; height: 34%;
+  color: var(--blue); z-index: 1;
+}
+.margin-art { display: none }
+
+/* The two stages share a ten-minute baseline. */
+main { max-width: 1216px; margin: auto; position: relative }
+.program { margin-inline: var(--gutter); padding: 9px 0 23px }
+.lanes {
+  display: grid; grid-template-columns: var(--axis) repeat(2, minmax(0, 1fr));
+  column-gap: var(--lane-gap);
+}
+.bank { --solid: #1942be; --line: #2c55cb; --wash: #dceaff; --text: #12389c }
+.wood { --solid: #c33b16; --line: #ec5828; --wash: #ffdfcb; --text: #a12e0e }
+.stages { align-items: center; margin-bottom: 6px }
+.stages h3 {
+  color: var(--solid); letter-spacing: -.06em; font-size: clamp(17px, 4.7vw, 21px);
+  font-weight: 900; display: flex; justify-content: center; align-items: center;
+  gap: .38em; line-height: 1.3; min-height: 36px;
+}
+.stages .bank { grid-column: 2 }
+.stages svg { width: 1.5em; height: 1.35em; color: var(--line) }
+.board {
+  position: relative;
+  grid-template-rows: repeat(18, calc(var(--pitch) / 2));
+  isolation: isolate;
+}
+.hour {
+  position: absolute; top: calc(var(--i) * 100% / 3); width: 100%;
+  display: flex; align-items: center; transform: translateY(-50%);
+  font: 700 12px/1 Arial, sans-serif; letter-spacing: -.035em;
+  color: #445782; font-variant-numeric: tabular-nums;
+}
+.hour::after {
+  content: ""; flex: 1; border-top: 1px dashed #a1acc1; margin-left: 6px;
+}
+.show {
+  min-width: 0; position: relative; display: flex; align-items: center; justify-content: space-between;
+  align-self: stretch; text-align: left; padding: 0 clamp(8px, 2.5vw, 17px);
+  margin-block: 2px; border: 1.5px solid var(--line); border-radius: 10px;
+  background: var(--wash); color: var(--text);
+  transition: background-color .16s, color .16s, transform .16s;
+}
+.show .info { display: grid; gap: 4px }
+.artist {
+  font-size: clamp(19px, 5vw, 24px); line-height: 1.14;
+  font-weight: 900; letter-spacing: -.055em; white-space: nowrap;
+}
+.time {
+  font-family: Arial, sans-serif; white-space: nowrap; line-height: 1.2;
+  font-size: clamp(12px, 3.3vw, 15px); font-weight: 600;
+  font-variant-numeric: tabular-nums; letter-spacing: -.025em;
+}
+.short .info { gap: 1px }
+.short .artist { font-size: 17px }
+.action {
+  display: grid; place-items: center; flex-shrink: 0;
+  width: clamp(24px, 6.5vw, 32px); aspect-ratio: 1;
+  border: 1.6px solid; border-radius: 50%; color: var(--solid);
+  transition: color .16s, background-color .16s;
+}
+.action svg { width: 70%; height: 70%; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round }
+.show[aria-pressed="true"] { background: var(--solid); border-color: var(--solid); color: white }
+.show[aria-pressed="true"] .action { background: white; border-color: white }
+.show.conflict { border-color: #8c2517 }
+.show.conflict:not(:focus-visible) { outline: 2px solid #8c2517; outline-offset: -2px }
+.show.conflict .action { color: white; border-color: #8c2517; background: #8c2517 }
+.coda {
+  grid-area: 13 / 3 / 19 / 4; width: 90%; height: 78%;
+  align-self: center; justify-self: center; color: #4866b3;
+}
+@media (hover: hover) {
+  .show[aria-pressed="false"]:not(.conflict):hover .action { background: var(--solid); color: white; border-color: var(--solid) }
+  .show:hover { transform: translateY(-2px) }
+  .pick:hover .cross { color: white; background: var(--ink) }
+}
+.show:active, .pick:active { transform: scale(.98) }
+
+/* Personal ticket */
+.ticket {
+  z-index: 4; position: sticky; bottom: 0;
+  background: var(--lemon); color: var(--ink);
+  padding: 10px var(--gutter) calc(10px + env(safe-area-inset-bottom, 0px));
+  border-top: 2px solid var(--ink);
+}
+.ticket-top, .ticket h2 { display: flex; align-items: center }
+.ticket-top { justify-content: space-between; gap: 6px; min-height: 34px }
+.ticket h2 { gap: 7px; font-size: 19px; font-weight: 900; letter-spacing: -.055em; white-space: nowrap }
+.ticket-icon { width: 1.24em; height: 1.24em; transform: rotate(-12deg) }
+.count {
+  display: grid; place-items: center; background: var(--ink); color: var(--lemon);
+  width: 1.55em; height: 1.55em; border-radius: 100%; font: bold 14px/1 Arial, sans-serif;
+}
+.hint { font-size: 13px; font-weight: 700; letter-spacing: -.045em; word-break: keep-all; text-align: right }
+.ticket-foot, .empty, .flourish { display: none }
+.picks { display: grid; padding: 0; list-style: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 5px }
+.picks:not(:empty) { padding-top: 5px }
+.pick {
+  width: 100%; min-height: 48px; display: grid;
+  grid-template-columns: max-content max-content; gap: 3px; justify-content: center;
+  align-content: center; align-items: center; border-radius: 7px;
+  background: #fff2b0;
+}
+.pick .artist { font-size: clamp(14px, 3.9vw, 17px) }
+.pick .time { grid-column: 1 / -1; grid-row: 2; font-size: clamp(11.5px, 3.2vw, 14px) }
+.place { display: none }
+.cross { flex-shrink: 0; width: 14px; height: 14px; border-radius: 50%; display: grid; place-items: center }
+.cross svg { width: 100%; height: 100% }
+.notice {
+  background: #882713; color: white; font-size: 14px; text-align: center;
+  font-weight: 700; letter-spacing: -.03em; line-height: 1.45;
+  word-break: keep-all;
+}
+.notice:not(:empty) { padding: 9px 10px; border-radius: 7px }
+@media (max-width: 819px) {
+  body, main { display: flex; flex-direction: column }
+  main { flex: 1; margin: 0 }
+  .ticket { margin-top: auto }
+  .ticket:has(.notice:not(:empty)) .ticket-top { position: absolute; clip-path: inset(50%) }
+  .notice:not(:empty) { padding: 7px 3px; font-size: clamp(12px, 3.6vw, 15px) }
+}
+@media (max-width: 345px) {
+  :root { --axis: 32px; --lane-gap: 6px; --gutter: 10px }
+  .show { padding-inline: 6px }
+  .hour { font-size: 11px }
+  .pick .artist { font-size: 13px }
+  .pick .time { font-size: 11px }
+  .ticket h2 { gap: 5px; font-size: 17px }
+  .hint { font-size: 12px }
+}
+@media (min-width: 540px) {
+  :root { --axis: 45px; --lane-gap: 14px }
+  .poster { height: clamp(184px, 28vw, 265px) }
+  .identity { left: 4.4%; width: 50%; height: 66%; top: 12% }
+  .wide { display: block }
+  .stack { display: none }
+  h1 { height: 74%; padding: 0 }
+  .details { font-size: clamp(14px, 2vw, 22px); gap: .65em; padding-top: 5px }
+  .details .festival { position: static; width: auto; font-size: .89em; font-weight: 850 }
+  .details svg:first-child { display: none }
+  .flight { width: 48%; right: 0; top: 0; height: 99% }
+  .river { left: 0; width: 100%; height: 39% }
+  .hour { font-size: 14px }
+  .program { padding-block: 16px 28px }
+  .stages { margin-bottom: 10px }
+  .pick { gap: 3px 6px }
+  .ticket h2 { font-size: 21px }
+  .hint { font-size: 15px }
+}
+@media (min-width: 820px) {
+  :root { --gutter: clamp(28px, 4.25vw, 56px); --dock: 15px; --pitch: clamp(48px, 5.7svh, 60px) }
+  .poster { height: clamp(213px, min(25vw, 34svh, 100svh - 527px), 331px) }
+  .identity { left: 5.6%; width: 49%; height: 68%; top: 8% }
+  .details { padding-top: 6px; gap: .86em; font-size: clamp(17px, min(1.72vw, 2.6svh), 23px) }
+  .flight { width: 46%; right: 1.5%; height: 100% }
+  .margin-art { display: block; position: absolute; width: 100%; height: 100%; color: var(--blue) }
+  main {
+    display: grid; grid-template-columns: minmax(0, 2.22fr) minmax(266px, 1fr);
+    gap: clamp(24px, 3.8vw, 54px); align-items: start;
+    padding: clamp(22px, 3.6svh, 40px) var(--gutter) 36px;
+  }
+  .program { margin: 0; padding: 0 }
+  .stages { margin-bottom: 14px }
+  .stages h3 { min-height: 42px; font-size: clamp(21px, 1.8vw, 26px) }
+  .show { margin-block: 3px; padding-inline: clamp(14px, 1.65vw, 24px); border-radius: 13px; border-width: 2px }
+  .short { margin-block: 2px }
+  .show .info { gap: 6px }
+  .artist { font-size: clamp(23px, 2vw, 30px) }
+  .time { font-size: clamp(14px, 1.17vw, 17px) }
+  .short .info { gap: 1px }
+  .short .artist { font-size: 17px }
+  .action { border-width: 2px; width: clamp(30px, 2.65vw, 38px) }
+  .coda { width: 77%; height: 78% }
+  .ticket {
+    --pad: clamp(19px, 2vw, 29px);
+    top: 12px; bottom: auto; border: 0; border-radius: 14px;
+    min-height: calc(var(--pitch) * 9 + 56px);
+    padding: 0 var(--pad); display: flex; flex-direction: column;
+    background: var(--lemon);
+    mask: radial-gradient(circle 12px at 0 calc(100% - 84px), transparent 97%, #000 100%) left / 51% 100% no-repeat,
+          radial-gradient(circle 12px at 100% calc(100% - 84px), transparent 97%, #000 100%) right / 51% 100% no-repeat;
+  }
+  .ticket-top { min-height: 78px; border-bottom: 1.5px dashed #a99039 }
+  .ticket h2 { font-size: clamp(22px, 1.8vw, 26px); gap: .36em }
+  .count { font-size: 16px }
+  .flourish { display: block; width: 44px; height: 33px }
+  .hint { display: none }
+  .empty {
+    flex: 1; display: flex; flex-direction: column; gap: 14px;
+    align-items: center; justify-content: center; padding-bottom: 10px;
+  }
+  .empty svg { width: 75%; max-width: 195px; height: auto }
+  .empty p { font-size: clamp(16px, 1.26vw, 18px); font-weight: 750; letter-spacing: -.04em; line-height: 1.48; text-align: center }
+  .ticket-foot {
+    margin-top: auto; height: 84px; display: flex; justify-content: space-between;
+    align-items: center; gap: 8%; color: var(--ink); border-top: 2px dashed #a99039;
+  }
+  .ticket-foot svg { width: 60%; height: 37px }
+  .ticket-foot strong {
+    font: italic 1000 clamp(17px, 1.48vw, 21px)/.84 "Arial Black", Arial, sans-serif;
+    letter-spacing: -.06em; text-align: right;
+  }
+  .ticket-foot strong span { display: block }
+  .picks { grid-auto-flow: row; gap: 0 }
+  .picks:not(:empty) { padding-top: 0 }
+  .picks li + li { border-top: 1px dashed #b59a3a }
+  .pick {
+    background: transparent; min-height: calc(var(--pitch) * 1.5); text-align: left;
+    grid-template-columns: max-content 1fr auto; justify-items: start; gap: 5px 10px;
+  }
+  .pick .artist { font-size: 21px }
+  .pick .time { font-size: 15px; grid-column: 1 / 3 }
+  .place { display: block; font-size: 13px; letter-spacing: -.04em; font-weight: 750 }
+  .place::before { display: inline-block; content: ""; vertical-align: 1px; width: 8px; height: 8px; margin-right: 4px; background: var(--solid); border-radius: 100% }
+  .cross { grid-area: 1 / 3 / 3 / 4; width: 30px; height: 30px; border: 1.5px solid; justify-self: end }
+  .cross svg { width: 68%; height: 68% }
+  .notice:not(:empty) { margin-top: 10px }
+}
+@media (min-width: 960px) {
+  :root { --axis: 52px; --lane-gap: clamp(16px, 1.45vw, 21px) }
+  .hour { font-size: 16px }
+  .hour::after { margin-left: 10px }
+  .short .info { display: flex; align-items: center; gap: 13px }
+  .short .artist { font-size: clamp(21px, 1.85vw, 26px) }
+}
+@media (min-width: 820px) and (max-height: 754px) {
+  main { padding-top: 15px }
+  .stages { margin-bottom: 9px }
+  .stages h3 { min-height: 36px }
+}
+@media (max-width: 539px) and (max-height: 785px) {
+  .poster { height: clamp(162px, min(52vw, 100svh - 574px), 205px) }
+  .program { padding-block: 6px 15px }
+  .stages h3 { min-height: 30px }
+  .details { font-size: clamp(15px, min(4.35vw, 2.2svh), 18px) }
+  .details .festival { font-size: clamp(12px, min(3.35vw, 1.8svh), 14px) }
+  h1 { padding-top: 15px }
+}
+@media (max-width: 539px) and (max-height: 785px), (max-width: 819px) and (max-height: 530px) {
+  .ticket { padding-block: 5px calc(5px + env(safe-area-inset-bottom, 0px)) }
+  .ticket-top { min-height: 24px }
+  .ticket:has(.picks:empty) .ticket-top { min-height: 38px }
+  .ticket h2 { font-size: 17px }
+  .pick { min-height: 44px }
+}
+@media (min-width: 540px) and (max-width: 819px) and (max-height: 530px) {
+  .ticket { display: flex; align-items: center; gap: 15px; min-height: 58px }
+  .ticket-top { flex: 1 }
+  .ticket:has(.pick) .ticket-top { flex: none }
+  .ticket:has(.pick) .hint { display: none }
+  .picks:not(:empty) { flex: 1; padding-top: 0 }
+  .notice:not(:empty) { width: 33%; font-size: 13px }
+  .pick { column-gap: 3px }
+  .pick .artist { font-size: 14px }
+  .pick .time { font-size: 11.5px }
+}
+@media (min-width: 820px) and (max-height: 530px) {
+  .ticket { top: 8px; mask: none; min-height: 0; max-height: calc(100svh - 16px); overflow-y: auto }
+  .ticket-top { min-height: 54px }
+  .pick { min-height: 56px }
+  .picks { padding-bottom: 10px }
+  .empty { padding: 15px 0 25px }
+  .empty svg { max-height: 28svh }
+  .ticket-foot { display: none }
+  .notice:not(:empty) { margin-top: 4px; padding-block: 6px }
+}
+@media (prefers-reduced-motion: reduce) {
+  .show, .action { transition: none }
+  .show:hover, .show:active, .pick:active { transform: none }
+}
+@media (forced-colors: active) {
+  .ticket, .show, .pick { border: 2px solid ButtonText }
+  .show[aria-pressed="true"] { border: 4px double Highlight }
+  button:focus-visible { outline-color: Highlight }
+  .print { display: none }
+}
+</style>
+</head>
+<body>
+<svg class="library" aria-hidden="true">
+  <defs>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+    <pattern id="print-grain" width="155" height="155" patternUnits="userSpaceOnUse">
+      <rect width="155" height="155" filter="url(#grain)"/>
+    </pattern>
+    <pattern id="screen" width="5.5" height="5.5" patternUnits="userSpaceOnUse" patternTransform="rotate(23)">
+      <circle cx="2.75" cy="2.75" r="1.1" fill="#a52e0d"/>
+    </pattern>
+    <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+      <path d="M0 0V5" stroke="#fff5d9" stroke-width="1.8"/>
+    </pattern>
+    <path id="shine" d="M0-22C2-6 4-3 17 0 4 2 2 6 0 22-2 6-4 3-17 0-4-3-2-6 0-22Z"/>
+    <path id="burst" d="m-4-20h8L3-7l9-10 6 6L7-3l13-1v8L7 3l11 9-6 6L3 7l1 13h-8l1-13-9 11-6-6 11-9-13 1v-8l13 1-11-8 6-6 9 10Z"/>
+    <path id="note" d="M0 0v-30c11 1 17 5 13 18-2-6-4-8-8-9V0C5 8-9 13-13 7c-4-6 5-12 13-10Z"/>
+    <path id="gull" d="M-23-6Q-10-10 0-3 8-13 24-10 8-7 1 4-9-4-23-6Z"/>
+    <g id="copse">
+      <path d="M0 0q-4-9 5-9-1-8 8-5 2-13 12-7 2-6 8-3 5-12 12-3 6-1 6 6 11-4 14 4 1-5 6-4-1-11 8-9 5-11 13-4 5-3 7 4 11-2 10 9 10-1 10 6 6-8 14-3 0-9 9-9-2-7 7-6 4-10 11-1 5-2 6 6 9-2 10 9 7-2 9 4 11-2 15 15Z"/>
+    </g>
+    <g id="span" fill="currentColor">
+      <path d="M0 0h160v6H0zM0 6h80C20 6 16 27 11 43H0zm160 0H80c60 0 64 21 69 37h11Z" fill-rule="evenodd"/>
+      <path d="M8 40Q22-23 80 5 138-23 152 40M80 5v5M0-3h160" fill="none" stroke="currentColor" stroke-width="2"/>
+    </g>
+
+    <!-- Hand-cut Hangul lettering -->
+    <g id="bamseom" fill="currentColor" fill-rule="evenodd">
+      <g transform="rotate(-4 50 56)">
+        <path d="M1 0h23v13h14V0h23v57H1Zm23 31v9h14v-9ZM67-2h24v19h15v23H91v19H67ZM5 63h86v49H5Zm25 18v13h36V81Z"/>
+      </g>
+      <g transform="translate(114 0) rotate(3 48 56)">
+        <path d="M21-2h25c0 8-1 13-3 19 5 10 12 17 25 22L55 59Q39 52 32 38 23 53 6 60L-6 41Q21 30 21-2ZM74-3h24v62H74V32H59V11h15ZM9 64h89v48H9Zm25 18v12h38V82Z"/>
+      </g>
+    </g>
+    <g id="sound" fill="currentColor" fill-rule="evenodd">
+      <g transform="rotate(-3 50 56)">
+        <path d="M25 2H53Q53 22 49 40C52 56 58 70 68 82L55 104Q42 90 35 70 26 91 7 106L-8 85C16 65 23 36 25 2ZM73-2h26v39h15v27H99v48H73Z"/>
+      </g>
+      <g transform="translate(124 0) rotate(3 50 56)">
+        <path d="M49-4C80-4 94 6 94 23 94 40 77 49 49 49 23 49 5 41 5 23 5 6 23-4 49-4Zm0 19c-12 0-18 3-18 8s6 8 18 8 19-3 19-8-7-8-19-8ZM-3 54h105v20H66v15H39V74H-3ZM6 79h26v14h64v19H6Z"/>
+      </g>
+      <g transform="translate(236 0) rotate(-4 49 57)">
+        <path d="M4 3h91v24H32v24h65v24H4ZM-4 84h105v25H-4Z"/>
+      </g>
+    </g>
+  </defs>
+</svg>
+
+<header class="poster">
+  <div class="cover">
+    <div class="identity">
+      <h1>
+        <span class="sr">밤섬 사운드</span>
+        <svg class="wide" viewBox="0 0 620 150" aria-hidden="true">
+          <g transform="translate(24 32) skewX(-7) rotate(-3)">
+            <use href="#bamseom"/>
+            <use href="#sound" x="249"/>
+          </g>
+          <use href="#shine" fill="currentColor" transform="translate(254 36) rotate(12) scale(.7)"/>
+          <use href="#shine" fill="currentColor" transform="translate(609 125) scale(.78)"/>
+        </svg>
+        <svg class="stack" viewBox="0 0 362 259" aria-hidden="true">
+          <g transform="translate(31 21) skewX(-6) rotate(-4)">
+            <use href="#bamseom"/>
+            <use href="#sound" y="122"/>
+          </g>
+          <use href="#burst" fill="#ff5027" transform="translate(281 61) rotate(12) scale(1.6)"/>
+          <use href="#shine" fill="currentColor" transform="translate(319 26) scale(.76)"/>
+        </svg>
+      </h1>
+      <p class="details">
+        <svg viewBox="-22 -22 44 44" aria-hidden="true"><use href="#burst" fill="currentColor"/></svg>
+        <span>9월 18일 토요일</span>
+        <svg viewBox="-22 -22 44 44" aria-hidden="true"><use href="#burst" fill="currentColor"/></svg>
+        <span class="festival">서울 인디 음악 페스티벌</span>
+      </p>
+    </div>
+    <svg class="margin-art" viewBox="0 0 1310 320" preserveAspectRatio="none" aria-hidden="true" fill="currentColor">
+      <use href="#shine" transform="translate(50 88) rotate(13) scale(1.2)"/>
+      <use href="#shine" transform="translate(72 62) scale(.52)"/>
+      <use href="#gull" transform="translate(1214 173) rotate(12) scale(.88)"/>
+      <use href="#gull" transform="translate(1254 154) rotate(-4) scale(.64)"/>
+      <use href="#gull" transform="translate(1268 188) rotate(8) scale(.43)"/>
+      <path d="M-80 185q39-1 61-5 10-11 25-1 18-6 30 3l32 3z"/>
+    </svg>
+
+    <!-- Singing black-tailed gull over the Han River -->
+    <svg class="flight" viewBox="0 0 560 312" fill="currentColor" aria-hidden="true">
+      <circle cx="264" cy="168" r="141" fill="#ff5027"/>
+      <path d="M123 166a141 141 0 0 0 282 0Z" fill="url(#screen)" opacity=".34"/>
+      <path d="m94 177 76-3 22 3zm34 22 100-3-48 5zm232-17 104-3-46 5zM264 228l157-5-50 6z" fill="#fff5d9"/>
+      <use href="#shine" transform="translate(102 64) scale(.73)"/>
+      <use href="#shine" transform="translate(432 142) scale(.9)"/>
+      <use href="#shine" transform="translate(451 124) scale(.4)"/>
+      <use href="#shine" transform="translate(161 186) scale(.55)" fill="#fff5d9"/>
+      <use href="#shine" transform="translate(255 58) scale(.5)" fill="#fff5d9"/>
+      <use href="#note" transform="translate(51 115) rotate(-13) scale(1.1)"/>
+      <path d="m131 52 5-32 33-8-6 37q-1 8-10 9c-12 1-9-10-2-12q4-2 7-1l3-21-21 5-4 27q-1 8-11 8c-13 0-9-14 6-12Z"/>
+      <use href="#note" transform="translate(469 86) rotate(18) scale(.84)"/>
+      <use href="#shine" transform="translate(72 159) scale(.48)"/>
+      <g stroke="currentColor" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+        <!-- far wing, feet and tail -->
+        <path d="M218 133Q235 91 315 24C337 7 350 5 346 19L317 64Q345 38 346 49L325 93 254 153Z" fill="#fffdf1"/>
+        <path d="M259 102Q293 55 346 15 329 44 304 75l28-16-24 43" stroke="none"/>
+        <path d="M305 200q32 15 47 14l17 14-3-13 12-1q-3-9-24-11l-35-15Z" fill="#ffb632"/>
+        <path d="M355 173Q406 196 472 197L443 212Q463 220 475 233 395 232 334 206" fill="#fffdf1"/>
+        <path d="M426 195q3 8-10 13l27 4 29-15Zm-9 24 22 13 36 1-26-17Z" stroke="none"/>
+        <!-- chest and head -->
+        <path d="M133 133C127 91 159 68 193 74 225 79 234 113 255 131 275 146 317 152 356 165 377 172 391 192 415 203 388 201 372 202 346 207 285 221 220 226 181 202 156 188 156 171 132 157Z" fill="#fffdf1"/>
+        <path d="M169 188Q210 226 328 188l66 14-90 13q-95 15-135-27Z" fill="#d1e1fa" stroke="none"/>
+        <path d="M212 208q24 9 80 3-38 10-65 4Z" stroke="none"/>
+        <!-- outstretched wing -->
+        <path d="M251 145C273 113 311 99 334 84 370 61 403 26 423 28 438 29 410 61 382 84 416 63 430 57 432 66 435 75 411 95 386 108 415 97 427 99 422 109 419 117 401 130 377 135 399 132 407 135 401 144 392 155 372 158 354 158 367 160 373 164 367 170 360 178 337 178 325 176 335 181 332 188 320 189 296 191 276 184 258 177" fill="#fffdf1"/>
+        <path d="M354 70Q412 21 424 29 430 37 380 85 356 98 332 104q34-20 22-34Zm26 16q50-32 52-20-4 22-76 51 34-21 24-31Zm4 23q47-19 37 2-8 14-68 28 31-16 31-30ZM372 136q33-7 29 7-12 16-64 14 35-6 35-21Z" stroke="none"/>
+        <path d="M282 151q13-4 33-21-2 9-12 17 10-3 24-11-2 7-15 14m-41 15q7-1 14-6" stroke-width="3" fill="none"/>
+        <!-- beak, smile and cheek -->
+        <path d="M138 128Q117 115 87 122 104 138 127 143L102 152Q115 170 148 153 139 141 138 128Z" fill="#ffbe37"/>
+        <path d="m112 148 18-5-23-10q11 3 24 2l6 9Z" stroke="none"/>
+        <path d="M148 124q7-15 20-6" fill="none" stroke-width="5.5"/>
+        <ellipse cx="170" cy="142" rx="12" ry="6.5" transform="rotate(-14 170 142)" fill="#ff6c46" stroke="none"/>
+        <path d="M149 81q-3-8-12-10 14-4 24 4l-2-12q13 2 17 11" fill="#fffdf1" stroke-width="4"/>
+        <!-- headphones -->
+        <path d="M134 108C143 67 167 58 191 59 228 61 241 92 241 126l-33 3C211 81 185 66 161 78Q144 88 134 108Z" fill="#ffda44"/>
+        <path d="M168 75C201 62 222 87 221 119L209 117C206 87 184 69 168 75Z"/>
+        <g transform="translate(221 130) rotate(-13)">
+          <rect x="-31" y="-34" width="46" height="71" rx="21"/>
+          <ellipse rx="31" ry="35" fill="#ffdb46"/>
+          <ellipse cx="2" rx="20" ry="23" stroke="none"/>
+          <path d="m2-15 4 10 11 1-9 7 2 11-9-6-9 5 3-10-8-8 11-1Z" fill="#fff6d9" stroke="none"/>
+        </g>
+        <path d="M223 165c8 32-25 38-24 57 1 24 35 18 29 0s-46-3-61 17q-13 18-43 19" stroke-width="4" fill="none"/>
+        <path d="M78 128l-14 3m21 12-14 7m333-97q17-15 21-23m-4 61 19-14" stroke-width="3.5" fill="none"/>
+      </g>
+    </svg>
+  </div>
+  <svg class="river" viewBox="0 0 1440 150" preserveAspectRatio="none" aria-hidden="true" fill="currentColor">
+    <!-- Namsan, apartment silhouettes and the bridge -->
+    <path d="M0 63h24V32h5v-6h22v35h8V45h18v28h13V56h18v-6h7v6h7v24h50V60h10v-3h8v4h24v20h8V66h26v16h25V63h18v21h186V72h43v11h6V68h12V54h21v30h36V71h28v19h15V54h12v-7h6v6h11v36h15V65h22v19h12V55h18V42h17v33h20V59h26v29h92V69h8V59h9v-7h14v34h14V48h16v3h8v34h37V57h14v-6h8v37h45V63h24v18h33V40h19v7h6v38h7V31h22v54h15V61h27v12h40V43h10v-4h6v4h7v32h23V60h23V50h6V33h20v34h26V48h9V36h5v11h10v26h13V41h25v11h12V21h28v45h16v44H0Z" opacity=".32"/>
+    <path d="M594 94q61-6 91-17 39-17 59-15 41-36 68-24 28 13 42 13 42 3 66 26l68 20Z" opacity=".62"/>
+    <path d="M780 42h6l2-19h-2l-2-9h5V9h1V0h2v9h2v5h5l-2 9h-2l1 19h6v8h-22Z"/>
+    <path d="M785 17h12" stroke="#fff5d9" stroke-width="1.5"/>
+    <path d="M0 53h9v32h4V43h27v44h11V57h17v36h9V75h10V56h24v31h34V75h27v18h43V74h24v22h55V81h22v-8h16v18h65V81h21v7h26V68h11v-7h10v7h8v26h106V80h20v-9h14v10h12v13h95v-9h19V72h19v14h23v-6h16v19h44V78h8V68h16v14h11V57h16v22h10V67h14v38H0Z" opacity=".72"/>
+    <g transform="translate(915 63)">
+      <use href="#span"/><use href="#span" x="160"/><use href="#span" x="320"/><use href="#span" x="480"/>
+      <path d="M99 0v-16h14m-8 2 1 4h7v-4m145 14v-16h14m-8 2v4h8v-4m146 14v-16h14m-8 2v4h8v-4" stroke="currentColor" stroke-width="2" fill="none"/>
+    </g>
+    <g>
+      <use href="#copse" transform="translate(-20 106) scale(1.1 1.24)"/>
+      <use href="#copse" transform="translate(142 109) scale(.9 .62)"/>
+      <use href="#copse" transform="translate(279 109) scale(1.2 .48)"/>
+      <use href="#copse" transform="translate(436 106) scale(1 .8)"/>
+      <use href="#copse" transform="translate(580 106) scale(1.1 1.12)"/>
+      <use href="#copse" transform="translate(754 109) scale(.85 .63)"/>
+      <use href="#copse" transform="translate(858 105) scale(.8 .5)"/>
+      <use href="#copse" transform="translate(1182 111) scale(.9 .42)"/>
+      <use href="#copse" transform="translate(1324 110) scale(.91 1.35)"/>
+    </g>
+    <path d="M0 102q293 7 520 1 245-3 455 0 180-2 465-1v48H0Z"/>
+    <g fill="#fff5d9">
+      <path d="m0 112 146-3 62 3-131 2zm172 9 223-6-44 5-89-1zm197-10 133-2 44 2-60 3zm142 10 172-4-32 4-80-1zm-432 8 71-2 22 2-104 2zm186 10 192-11-37 5zm296-5 65-4 36 1zm155-22 131-3 59 3-80 1zm-45 13 54-4 40 2 34-2-5 3zm144 9 128-7 19 2zm122-24 84-1-16 3zm139 7 115-2 46 3-77 1zm145 13 101-7-34 5 94-1zm89-19 130-1v3l-54 1zm-288 26 120-8-44 6z"/>
+      <path d="m12 142 83-3-42 3zm187-9 35-1-5 2zm242 6 45-3-6 3zm277 3 62-4-31 4zm547-26 47-1-12 3zm95 23 80-6v4z"/>
+    </g>
+    <path fill="#ff8a42" d="m908 105 239-2-32 5-173 1zm71 10 146-5 54 2-110 4-34 2zm-50 8 175-5 15 4-149 3zm59 8 69-5 43 1zm-32 10 87-7-11 4zm117-2 47-2-12 3Z"/>
+  </svg>
+</header>
+<main>
+  <section class="program" aria-labelledby="program-title" aria-describedby="help">
+    <h2 class="sr" id="program-title">공연 시간표</h2>
+    <p id="help" class="sr">공연을 누르면 내 시간표에 담고 다시 누르면 뺍니다. 시간이 겹치는 공연은 같이 담을 수 없습니다.</p>
+    <div class="lanes stages" aria-hidden="true">
+      <h3 class="bank">
+        <svg viewBox="0 0 40 32" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round">
+          <path d="M2 9q5-6 12-1t12 0q6-5 12-1M2 17q5-6 12-1t12 0q6-5 12-1M2 25q5-6 12-1t12 0q6-5 12-1"/>
+        </svg>
+        강변 무대
+      </h3>
+      <h3 class="wood">
+        <svg viewBox="0 0 40 32" fill="currentColor">
+          <path d="M12 5 4 16h4L1 25h9v5h4v-5h8l-6-9h4ZM27 0l-9 13h4l-3 5 6 8v4h4v-6h10l-7-11h4Z"/>
+        </svg>
+        숲 무대
+      </h3>
+    </div>
+    <div class="board lanes">
+      <span class="hour" style="--i:0" aria-hidden="true">18:00</span>
+      <span class="hour" style="--i:1" aria-hidden="true">19:00</span>
+      <span class="hour" style="--i:2" aria-hidden="true">20:00</span>
+      <span class="hour" style="--i:3" aria-hidden="true">21:00</span>
+      <svg class="coda" viewBox="0 0 262 116" fill="currentColor" aria-hidden="true">
+        <use href="#shine" transform="translate(47 33) scale(.49)"/>
+        <use href="#shine" transform="translate(62 22) scale(.25)"/>
+        <use href="#note" transform="translate(167 27) rotate(-15) scale(.57)"/>
+        <use href="#note" transform="translate(186 15) rotate(16) scale(.42)"/>
+        <path d="M1 62q7-4 26-2l17 2zm21 13 32-3 16 2-18 2zm-3 14 94-3-13 4zm187-38 38-2 15 3zm-84 42 69-5 32 3zm-64 12 72-6-18 4zm124-38 27-3 35 2z"/>
+        <g stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M68 70q21-4 36-14l-2-11 7 7q11-1 17 2 0-21 20-21 15 0 17 15l14 7-15 4q-5 17-31 19L88 76Z" fill="#fff9eb"/>
+          <path d="M68 70q32-6 44-18 13-3 21 9-22 19-65 9Z"/>
+          <path d="M144 50q4-7 8 0m10-2 15 7-14 2M49 80l61 1m36-2 73-2M77 41l-5-7m13 4-2-7" fill="none"/>
+        </g>
+      </svg>
+    </div>
+  </section>
+
+  <aside class="ticket" aria-labelledby="my-title">
+    <div class="ticket-top">
+      <h2 id="my-title">
+        <svg aria-hidden="true" class="ticket-icon" viewBox="0 0 36 32" fill="currentColor">
+          <path d="M2 4h32v8q-7 4 0 8v8H2v-8q7-4 0-8Z"/>
+          <path d="m15 8 2.3 5 5.5.5-4.2 3.7 1.3 5.4-4.9-2.8-4.9 2.8 1.3-5.4-4.2-3.7 5.5-.5Z" fill="#ffe374"/>
+          <path d="M25 5v22" stroke="#ffe374" stroke-width="1.5" stroke-dasharray="3 2"/>
+        </svg>
+        내 시간표 <span class="count" aria-hidden="true">0</span>
+      </h2>
+      <p class="hint" aria-hidden="true">공연을 눌러 담아보세요</p>
+      <svg class="flourish" viewBox="0 0 48 36" aria-hidden="true" fill="currentColor">
+        <use href="#shine" transform="translate(15 20) rotate(10) scale(.77)"/>
+        <use href="#shine" transform="translate(34 9) scale(.47)"/>
+        <use href="#shine" transform="translate(39 27) scale(.27)"/>
+      </svg>
+    </div>
+    <p class="notice" id="collision" role="alert" aria-atomic="true"></p>
+    <div class="empty">
+      <svg viewBox="0 0 224 158" aria-hidden="true" fill="currentColor">
+        <g transform="translate(113 80) rotate(-26)">
+          <circle r="65" fill="#143aae"/>
+          <g fill="none" stroke="#ffea95" stroke-width=".9" opacity=".64">
+            <circle r="59"/><circle r="55"/><circle r="51"/><circle r="45"/><circle r="40"/><circle r="36"/>
+          </g>
+          <path d="M-35-48Q-12-66 12-58L4-26Q-4-28-15-22Zm70 96Q12 66-12 58l8-32q8 2 19-4Z" fill="url(#hatch)" opacity=".75"/>
+          <circle r="26" fill="#ff6332" stroke="#ffed9d" stroke-width="2"/>
+          <circle r="6" fill="#ffe374" stroke="currentColor" stroke-width="3"/>
+          <path d="M-15 4q2 10 13 12M4-15Q14-13 15-4" stroke="#fff5d9" fill="none" stroke-width="3" stroke-linecap="round"/>
+        </g>
+        <g stroke="currentColor" fill="none" stroke-width="3.5" stroke-linecap="round">
+          <path d="M27 42q6-12 19-19M14 39q3-7 11-13m164 89q-3 10-17 21m28-14q-2 5-8 11"/>
+        </g>
+        <use href="#shine" transform="translate(32 106) rotate(12) scale(.85)"/>
+        <use href="#shine" transform="translate(14 84) scale(.43)"/>
+        <use href="#shine" transform="translate(191 37) scale(.8)"/>
+        <use href="#shine" transform="translate(207 54) scale(.42)"/>
+      </svg>
+      <p>보고 싶은 공연을 눌러<br>내 시간표에 담아보세요.</p>
+    </div>
+    <ul class="picks"></ul>
+    <div class="ticket-foot" aria-hidden="true">
+      <svg viewBox="0 0 160 40" preserveAspectRatio="none" fill="none" stroke="currentColor">
+        <path stroke-width="2" d="M1 0v40m8-40v40m5-40v40m11-40v40m8-40v40m9-40v40m12-40v40m3-40v40m9-40v40m5-40v40m16-40v40m7-40v40m5-40v40m12-40v40m9-40v40m10-40v40m8-40v40m6-40v40m15-40v40"/>
+        <path stroke-width="4" d="M5 0v40m14-40v40m10-40v40m9-40v40m10-40v40m14-40v40m15-40v40m5-40v40m22-40v40m12-40v40m10-40v40m8-40v40m16-40v40m5-40v40"/>
+      </svg>
+      <strong>Bamseom<span>Sound</span></strong>
+    </div>
+  </aside>
+</main>
+<div class="sr" role="status" aria-atomic="true"></div>
+<svg class="print" aria-hidden="true"><rect width="100%" height="100%" fill="url(#print-grain)"/></svg>
+
+<script>
+  const stages = [
+    { name: '강변 무대', theme: 'bank' },
+    { name: '숲 무대', theme: 'wood' }
+  ];
+  function minutes(clock) {
+    const [h, m] = clock.split(':').map(Number);
+    return h * 60 + m;
+  }
+  function show(name, stage, from, to) {
+    return { name, stage, time: from + '–' + to, start: minutes(from), end: minutes(to) };
+  }
+  const lineup = [
+    show('잔상', 0, '18:00', '18:40'),
+    show('윤슬', 1, '18:20', '19:00'),
+    show('파동', 0, '19:00', '19:50'),
+    show('오후네시', 1, '19:00', '19:40'),
+    show('한낮', 1, '19:40', '20:00'),
+    show('모래별', 0, '20:00', '21:00')
+  ];
+  const chosen = new Set();
+  const board = document.querySelector('.board');
+  const ticket = document.querySelector('.ticket');
+  const picks = document.querySelector('.picks');
+  const count = document.querySelector('.count');
+  const empty = document.querySelector('.empty');
+  const hint = document.querySelector('.hint');
+  const notice = document.querySelector('.notice');
+  const statusLine = document.querySelector('[role="status"]');
+  const icons = {
+    add: 'M4 12h16M12 4v16',
+    checked: 'm4 12 5 5L20 6',
+    blocked: 'M12 4v10m0 5v.2'
+  };
+  let blocked = null;
+
+  function overlaps(a, b) {
+    return a.start < b.end && b.start < a.end;
+  }
+
+  function setAction(item, icon) {
+    item.button.querySelector('path').setAttribute('d', icons[icon]);
+  }
+
+  function clearConflict() {
+    if (!blocked) return;
+    blocked.button.classList.remove('conflict');
+    blocked.button.removeAttribute('aria-describedby');
+    setAction(blocked, 'add');
+    blocked = null;
+    notice.textContent = '';
+  }
+
+  function toggle(item) {
+    clearConflict();
+    const removing = chosen.has(item);
+    if (removing) {
+      chosen.delete(item);
+    } else {
+      const collisions = lineup.filter(other => chosen.has(other) && overlaps(item, other));
+      if (collisions.length) {
+        blocked = item;
+        item.button.classList.add('conflict');
+        item.button.setAttribute('aria-describedby', 'collision');
+        setAction(item, 'blocked');
+        const names = collisions.map(other => other.name).join(', ');
+        notice.textContent = item.name + ' 선택 불가. ' + names + ' 공연과 시간이 겹쳐요.';
+        return;
+      }
+      chosen.add(item);
+    }
+    item.button.setAttribute('aria-pressed', String(!removing));
+    setAction(item, removing ? 'add' : 'checked');
+    renderTicket();
+    statusLine.textContent = item.name + (removing ? ' 공연을 뺐어요. ' : ' 공연을 담았어요. ')
+      + '내 시간표에 ' + chosen.size + '팀이 있습니다.';
+  }
+
+  function renderTicket() {
+    count.textContent = chosen.size;
+    empty.hidden = chosen.size !== 0;
+    hint.textContent = chosen.size ? '담은 공연을 누르면 빠져요' : '공연을 눌러 담아보세요';
+    picks.replaceChildren();
+    lineup.filter(item => chosen.has(item)).forEach((item, index) => {
+      const stage = stages[item.stage];
+      const li = document.createElement('li');
+      const remove = document.createElement('button');
+      remove.type = 'button';
+      remove.className = 'pick ' + stage.theme;
+      remove.setAttribute('aria-label', item.name + ' ' + stage.name + ' ' + item.time + ' 내 시간표에서 빼기');
+      remove.innerHTML = `
+        <span class="artist">${item.name}</span>
+        <span class="place">${stage.name}</span>
+        <span class="time">${item.time}</span>
+        <span class="cross" aria-hidden="true">
+          <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+            <path d="m6 6 12 12M6 18 18 6"/>
+          </svg>
+        </span>`;
+      remove.addEventListener('click', () => {
+        toggle(item);
+        const remaining = picks.querySelectorAll('button');
+        const next = remaining[index] || remaining[index - 1] || item.button;
+        next.focus();
+      });
+      li.append(remove);
+      picks.append(li);
+    });
+  }
+
+  // Tab navigation and the first selection can move a show behind the bottom ticket.
+  function keepInView(button) {
+    if (!window.matchMedia('(max-width: 819px)').matches) return;
+    requestAnimationFrame(() => {
+      const rect = button.getBoundingClientRect();
+      const edge = ticket.getBoundingClientRect().top;
+      const covered = rect.bottom + 6 - edge;
+      if (covered > 0 && rect.top > 6) {
+        window.scrollBy(0, Math.min(covered, rect.top - 6));
+      }
+    });
+  }
+
+  for (const item of lineup) {
+    const stage = stages[item.stage];
+    const button = document.createElement('button');
+    const duration = item.end - item.start;
+    button.type = 'button';
+    button.className = 'show ' + stage.theme + (duration === 20 ? ' short' : '');
+    button.style.gridColumn = 2 + item.stage;
+    button.style.gridRow = 1 + (item.start - lineup[0].start) / 10 + ' / span ' + duration / 10;
+    button.setAttribute('aria-label', item.name + ' ' + stage.name + ' ' + item.time);
+    button.setAttribute('aria-pressed', 'false');
+    button.innerHTML = `
+      <span class="info">
+        <span class="artist">${item.name}</span>
+        <span class="time">${item.time}</span>
+      </span>
+      <span class="action" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="${icons.add}"/></svg>
+      </span>`;
+    item.button = button;
+    button.addEventListener('focus', () => {
+      if (button.matches(':focus-visible')) keepInView(button);
+    });
+    button.addEventListener('click', () => {
+      toggle(item);
+      keepInView(button);
+    });
+    board.append(button);
+  }
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') clearConflict();
+  });
+</script>
+</body>
+</html>

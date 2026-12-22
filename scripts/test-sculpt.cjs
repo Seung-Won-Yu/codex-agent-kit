@@ -1,6 +1,6 @@
 const assert = require("node:assert/strict");
 const {test} = require("node:test");
-const render = require("../assets/sculpt.js").create();
+const render = require("./sculpt.cjs").create();
 const pose = {shape:0, tone:0, amount:.6, pitch:.45, yaw:-.33, roll:.2};
 const image = opts => Buffer.from(render(180,{...pose,...opts}));
 test("The same pose survives switching forms and materials",()=>{

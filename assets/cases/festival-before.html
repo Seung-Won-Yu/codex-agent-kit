@@ -1,0 +1,870 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>밤섬 사운드 — 9월 18일 공연 시간표</title>
+<style>
+  :root {
+    --night: #0d1029;
+    --ink: #10132c;
+    --paper: #fff9e9;
+    --sun: #ffe45b;
+    --river: #a9b8ff;
+    --forest: #7ce7bc;
+    --max: 1116px;
+    --hero: clamp(166px, min(54vw, 26svh, 100svh - 544px), 252px);
+    --axis: 45px;
+    --gutter: 7px;
+    --gap: 5px;
+    --hour: clamp(102px, calc((100svh - var(--hero) - 238px) / 3), 148px);
+    --punch: 8px;
+    font-family: "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", Arial, sans-serif;
+    color: var(--paper);
+    background: var(--night);
+    -webkit-text-size-adjust: 100%;
+  }
+  * { box-sizing: border-box; }
+  body, h1, h2, h3, ol, p { margin: 0; }
+  body { min-width: 300px; }
+  button {
+    border: 0;
+    padding: 0;
+    color: inherit;
+    background: none;
+    font: inherit;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+  button:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; z-index: 2; }
+  svg { display: block; flex-shrink: 0; }
+  .defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+  }
+  [hidden] { display: none !important; }
+  .numbers { font-family: Arial, "Helvetica Neue", sans-serif; font-variant-numeric: tabular-nums; }
+  .hero {
+    height: var(--hero);
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    background: linear-gradient(176deg, #2024b7 2%, #3046e5 44%, #727aff 72%);
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 4%;
+    background: var(--night);
+    z-index: -1;
+  }
+  .city, .sky, .water, .grain { position: absolute; pointer-events: none; }
+  .sky { width: 100%; height: 100%; inset: 0; z-index: -4; }
+  .city { width: 174%; height: 55%; bottom: 0; left: -35%; z-index: -3; overflow: visible; }
+  .hill { transform: translateX(-418px); }
+  .water { width: 160%; height: 18%; bottom: -1px; left: -35%; z-index: -1; }
+  .grain { inset: 0; width: 100%; height: 100%; mix-blend-mode: soft-light; opacity: .44; }
+  .cover { width: 100%; height: 100%; position: relative; margin: auto; max-width: var(--max); }
+  .artist {
+    position: absolute;
+    width: auto; height: 93.6%; aspect-ratio: 550 / 340; bottom: 1%; left: 78.3%;
+    transform: translateX(-50%);
+    z-index: -2;
+    pointer-events: none;
+  }
+  .identity {
+    position: absolute;
+    width: min(48.5%, calc(var(--hero) * .98));
+    left: 4.5%; top: 46%;
+    transform: translateY(-50%) rotate(-5deg);
+    color: var(--paper);
+  }
+  .kicker {
+    display: flex; align-items: center; white-space: nowrap;
+    gap: .45em; margin: 0 0 4% 3%;
+    font: 900 clamp(8px, min(2.33vw, 1.29svh), 12px)/1 Arial, sans-serif;
+    letter-spacing: .075em;
+    color: var(--sun);
+  }
+  .kicker svg { width: 1.45em; height: 1.45em; }
+  .logo { width: 100%; overflow: visible; }
+  .logo-wide { display: none; }
+  .date {
+    position: absolute; left: 67%; top: 24%;
+    display: flex; align-items: center; gap: .2em;
+    padding: .18em .4em .16em;
+    background: var(--sun); color: var(--ink);
+    font-size: clamp(12px, min(4.1vw, 2.07svh), 20px);
+    line-height: 1; letter-spacing: -.04em;
+    font-weight: 1000;
+    box-shadow: 0 .115em 0 var(--ink);
+    transform: rotate(9deg);
+    border-radius: .18em;
+    white-space: nowrap;
+  }
+  .date .numbers { font-weight: 1000; -webkit-text-stroke: .035em; }
+  .day {
+    font-size: .68em; line-height: 1;
+    display: grid; place-items: center;
+    width: 1.46em; aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--ink); color: var(--sun);
+  }
+  main {
+    width: min(92%, var(--max));
+    margin: 0 auto; padding: 6px 0 max(14px, env(safe-area-inset-bottom));
+    display: grid; gap: 20px;
+  }
+  h2 {
+    display: flex; gap: 8px; align-items: center;
+    font-size: 21px; font-weight: 900; line-height: 1.25; letter-spacing: -.055em;
+  }
+  .lineup h2 svg { width: 1.1em; height: 1.1em; color: var(--sun); }
+  .lineup-head { display: flex; align-items: center; justify-content: space-between; min-height: 30px; }
+  .hint { display: flex; gap: 5px; align-items: center; color: #c4c8e2; font-size: 12px; font-weight: 600; letter-spacing: -.035em; }
+  .hint svg { width: 15px; height: 15px; }
+  .chart {
+    display: grid;
+    grid-template-columns: calc(var(--axis) - var(--gutter)) repeat(2, minmax(0, 1fr));
+    column-gap: var(--gutter);
+    --label: 39px;
+    position: relative;
+  }
+  .clock {
+    height: calc(3 * var(--hour));
+    margin-top: var(--label);
+    display: flex; flex-direction: column; justify-content: space-between;
+    font-size: 11.5px; color: #c1c6e5; font-weight: 700;
+    letter-spacing: -.025em;
+  }
+  .clock span { display: flex; align-items: center; height: 0; }
+  .clock span::after {
+    content: ""; position: absolute; left: var(--axis); right: 0;
+    border-top: 1px dashed #414666; z-index: -1;
+  }
+  .river { --stage: var(--river); }
+  .forest { --stage: var(--forest); }
+  .stage h3 {
+    display: flex; justify-content: center; gap: 6px; align-items: center;
+    height: var(--label);
+    font-size: 15px; font-weight: 800; letter-spacing: -.04em;
+    color: var(--stage);
+  }
+  .stage h3 svg { width: 1.38em; height: 1.38em; }
+  .slots {
+    display: grid;
+    height: calc(3 * var(--hour));
+    grid-template-columns: minmax(0, 1fr);
+    /* Each row spans the interval between consecutive start or end times. */
+    grid-template-rows: repeat(3, minmax(0, 1fr)) calc(var(--hour) - var(--short))
+      calc(var(--short) / 2) calc(var(--short) / 2) minmax(0, 3fr);
+    --short: max(50px, calc(var(--hour) / 3));
+  }
+  .show {
+    position: relative;
+    margin: calc(var(--gap) / 2) 0;
+    padding: 0 clamp(9px, 3vw, 16px);
+    background: var(--stage); color: var(--ink);
+    border-radius: 9px;
+    display: flex; align-items: center; justify-content: space-between;
+    text-align: left;
+    transition: background .15s, box-shadow .15s, transform .15s;
+  }
+  .info { display: grid; gap: 3px; }
+  .name { font-size: 17px; line-height: 1.12; letter-spacing: -.05em; font-weight: 900; }
+  .range { font-size: 11.5px; line-height: 1.16; letter-spacing: -.024em; font-weight: 600; white-space: nowrap; }
+  .mark {
+    display: grid; place-items: center; flex-shrink: 0;
+    width: 23px; height: 23px; color: var(--ink);
+    border: 1.6px solid currentColor; border-radius: 50%;
+    transition: background .15s, transform .15s;
+  }
+  .mark svg { width: 72%; height: 72%; }
+  .check { display: none; }
+  .show[aria-pressed="true"] {
+    box-shadow: inset 0 0 0 2px var(--sun), inset 0 0 0 3px var(--ink);
+    background: var(--paper);
+  }
+  .show[aria-pressed="true"] .mark {
+    color: var(--sun);
+    background: var(--ink); border-color: var(--ink);
+  }
+  .show[aria-pressed="true"] .check { display: block; }
+  .show[aria-pressed="true"] .add { display: none; }
+  .show.refused { box-shadow: inset 0 0 0 2px #ff749d, inset 0 0 0 3px var(--ink); }
+  .show:active, .remove:active { transform: scale(.97); }
+  .quiet {
+    grid-row: 7;
+    display: grid; place-items: center;
+    color: #474f80; pointer-events: none;
+  }
+  .quiet svg { width: 88%; height: 80%; max-width: 265px; }
+  .ticket {
+    position: relative; color: var(--ink);
+    background: var(--paper);
+    border-radius: 13px;
+    display: flex; flex-direction: column;
+  }
+  .ticket-header {
+    background: var(--sun); position: relative;
+    border-radius: 13px 13px 0 0;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 15px;
+    height: 43px;
+    flex: none;
+  }
+  .ticket-header::before, .ticket-foot::before {
+    position: absolute; content: "";
+    left: calc(-1 * var(--punch)); right: calc(-1 * var(--punch));
+    height: calc(2 * var(--punch)); bottom: calc(-1 * var(--punch));
+    background: radial-gradient(circle at var(--punch) center, var(--night) calc(var(--punch) - .5px), transparent var(--punch)),
+      radial-gradient(circle at calc(100% - var(--punch)) center, var(--night) calc(var(--punch) - .5px), transparent var(--punch));
+    pointer-events: none;
+  }
+  .ticket-header::after, .ticket-foot::after {
+    content: ""; position: absolute;
+    left: calc(var(--punch) + 3px); right: calc(var(--punch) + 3px);
+    bottom: -1px;
+    height: 2px;
+    background: repeating-linear-gradient(90deg, var(--ink) 0 6px, transparent 6px 11px);
+    opacity: .48;
+  }
+  .ticket h2 { font-size: 18px; gap: 7px; }
+  .ticket h2 svg { width: 1.24em; height: 1.24em; transform: rotate(-12deg); }
+  .count {
+    display: grid; place-items: center;
+    background: var(--ink); color: var(--sun);
+    font-size: 14px; font-weight: 800;
+    width: 24px; height: 24px; border-radius: 50%;
+  }
+  .empty {
+    display: flex; flex: 1; gap: 8px; justify-content: center; align-items: center;
+    padding: 7px; min-height: 80px;
+    text-align: center;
+    font-size: 13px; line-height: 1.5; font-weight: 700;
+    letter-spacing: -.04em; word-break: keep-all;
+  }
+  .empty svg { width: 60px; height: 48px; }
+  .empty br { display: none; }
+  .picks { list-style: none; min-height: 80px; padding: 3px 8px; display: grid; grid-template-columns: 1fr 1fr; column-gap: 8px; }
+  .pick {
+    min-width: 0;
+    display: flex; align-items: center;
+    min-height: 40px; gap: 5px; padding-left: 3px;
+  }
+  .pick::before { content: ""; background: var(--stage); border-radius: 4px; height: 28px; width: 5px; flex: none; }
+  .pick:nth-child(n+3) { border-top: 1px dashed #c8c5bd; }
+  .pick .name { font-size: 15px; }
+  .pick .info { gap: 2px; }
+  .pick .range { font-size: 11px; }
+  .stage-name { font-size: .94em; margin-left: 5px; font-weight: 600; }
+  .suffix { display: none; }
+  .remove {
+    flex-shrink: 0; margin-left: auto; border-radius: 50%;
+    display: grid; place-items: center; width: 36px; height: 40px;
+  }
+  .remove svg { width: 20px; height: 20px; }
+  .remove:focus-visible { outline-color: #2c33bb; outline-offset: -3px; }
+  .ticket-foot { display: none; }
+  .feedback {
+    position: fixed; top: max(14px, env(safe-area-inset-top)); left: 50%; transform: translateX(-50%);
+    width: max-content; max-width: 92%; z-index: 4;
+    display: flex; align-items: center; gap: 10px;
+    font-weight: 800; font-size: 14px; letter-spacing: -.03em; line-height: 1.45;
+    padding: 12px 16px; border: 2px solid var(--ink); border-radius: 13px;
+    color: var(--ink); background: #ffb1c5;
+    box-shadow: 0 3px 0 var(--ink), 0 8px 24px #0b0d2c44;
+    word-break: keep-all; pointer-events: none;
+  }
+  .feedback:empty { clip-path: inset(50%); width: 1px; height: 1px; padding: 0; }
+  .feedback::before {
+    content: "!"; font: 900 16px/23px Arial, sans-serif;
+    width: 23px; border-radius: 50%; text-align: center;
+    background: var(--ink); color: #ffb1c5; flex: none;
+  }
+  @media (hover: hover) {
+    .show:hover .mark { background: var(--ink); color: var(--paper); border-color: var(--ink); transform: scale(1.09); }
+    .show[aria-pressed="true"]:hover .check { display: none; }
+    .show[aria-pressed="true"]:hover .add { display: block; transform: rotate(45deg); }
+    .remove:hover { background: #10132c12; }
+  }
+  @media (max-width: 599px) {
+    .artist .note { transform: translate(62px, 117px) rotate(-15deg) scale(.65); }
+    .artist .left-spark { display: none; }
+    .short .info { gap: 1px; }
+  }
+  @media (max-width: 349px) {
+    :root { --axis: 37px; --gutter: 5px; }
+    .clock { font-size: 10px; }
+    .range { font-size: 10.5px; }
+    .mark { width: 20px; height: 20px; }
+    .show { padding: 0 8px; }
+    .pick { gap: 4px; padding: 0; }
+    .pick .range { font-size: 10px; }
+    .remove { width: 30px; }
+    .hint { font-size: 11px; }
+  }
+  @media (max-width: 819px) and (max-height: 710px) {
+    :root { --hero: clamp(137px, 23svh, 162px); --hour: clamp(91px, calc((77svh - 216px) / 3), 116px); }
+    main { gap: 16px; padding-top: 2px; padding-bottom: 9px; }
+    .chart { --label: 33px; }
+    .slots { --short: 46px; }
+    .ticket-header { height: 38px; }
+    .empty, .picks { min-height: 70px; }
+    .empty { padding: 3px; }
+    .empty svg { height: 42px; }
+    .kicker { font-size: min(2.33vw, 1.18svh); }
+    .date { font-size: min(4.3vw, 2svh); }
+    .artist { left: 72%; height: 95.5%; }
+    .identity { left: 8%; top: 48%; }
+  }
+  @media (min-width: 480px) {
+    :root { --axis: 59px; --gutter: 12px; --gap: 6px; }
+    .clock { font-size: 14px; }
+    .name { font-size: 20px; }
+    .range { font-size: 14px; }
+    .mark { width: 28px; height: 28px; border-width: 2px; }
+    .stage h3 { font-size: 17px; }
+    .pick { gap: 9px; }
+    .pick .name { font-size: 17px; }
+    .pick .range { font-size: 13px; }
+    .pick::before { height: 32px; }
+    .empty { font-size: 15px; }
+  }
+  @media (max-width: 599px) and (max-height: 710px) {
+    .show .info { gap: 1px; }
+    .show .name { font-size: 16px; }
+    .show .range { font-size: 11px; }
+  }
+  @media (min-width: 600px) {
+    :root { --hero: clamp(185px, 33vw, 270px); }
+    .identity { left: 2%; width: min(49%, calc(var(--hero) * 1.94)); top: 47%; }
+    .kicker { margin: 0 0 2.7% 2%; font-size: clamp(10px, 1.4vw, 16px); letter-spacing: .15em; }
+    .logo-wide { display: block; }
+    .logo-stack { display: none; }
+    .date {
+      position: relative; left: 0; top: auto; width: max-content;
+      margin: 4% 0 0 2%; font-size: clamp(17px, min(2.4vw, 3.35svh), 31px);
+      padding: .18em .51em; gap: .32em; border-radius: .21em; transform: rotate(1deg);
+    }
+    .artist { left: 75%; height: min(100%, 35vw); }
+    .city { width: 100%; left: 0; }
+    .hill { transform: translateX(585px); }
+    .water { width: 100%; left: 0; }
+    .slots .short .info { display: flex; align-items: baseline; gap: 12px; }
+    .hint { font-size: 14px; gap: 6px; }
+    .hint svg { width: 17px; height: 17px; }
+    .lineup-head h2 { font-size: 25px; }
+    .feedback { font-size: 16px; }
+  }
+  @media (min-width: 820px) {
+    :root {
+      --hero: clamp(236px, min(36svh, 29vw, 100svh - 476px), 368px);
+      --hour: clamp(114px, calc((100svh - var(--hero) - 134px) / 3), 158px);
+      --axis: 65px;
+      --gutter: 14px;
+      --gap: 7px;
+      --punch: 11px;
+    }
+    main {
+      width: min(90%, var(--max));
+      grid-template-columns: minmax(0, 1fr) 30%;
+      column-gap: clamp(32px, 4.15vw, 62px);
+      padding: 9px 0 32px;
+    }
+    .cover { width: 90%; }
+    .identity { left: 1%; }
+    .lineup-head { min-height: 40px; margin-bottom: 5px; }
+    .lineup-head h2 { font-size: 28px; gap: 10px; }
+    .chart { --label: 48px; }
+    .stage h3 { gap: 8px; font-size: 19px; }
+    .clock { font-size: 15px; }
+    .slots { --short: calc(var(--hour) / 3); }
+    .show { border-radius: 11px; padding: 0 clamp(14px, 1.54vw, 23px); }
+    .name { font-size: clamp(21px, 1.92vw, 26px); line-height: 1.17; }
+    .range { font-size: clamp(14px, 1.18vw, 16px); }
+    .info { gap: 5px; }
+    .short .name { font-size: clamp(18px, 1.6vw, 22px); }
+    .short .range { font-size: clamp(13px, 1.1vw, 15px); }
+    .mark { width: 32px; height: 32px; }
+    .short .mark { width: 26px; height: 26px; }
+    .ticket { align-self: stretch; margin: 3px 0; border-radius: 16px; }
+    .ticket-header { padding: 0 8%; height: clamp(62px, 8.5svh, 77px); border-radius: 16px 16px 0 0; }
+    .ticket-header h2 { font-size: clamp(21px, 1.8vw, 25px); gap: 10px; }
+    .count { width: 30px; height: 30px; font-size: 18px; }
+    .empty { flex-direction: column; gap: 14px; font-size: clamp(15px, 1.25vw, 17px); line-height: 1.55; }
+    .empty svg { width: clamp(110px, 11vw, 146px); height: auto; }
+    .empty br { display: inline; }
+    .picks { padding: 6px 7.5%; display: flex; flex-direction: column; flex: 1; }
+    .pick { padding: 0; min-height: 0; height: 25%; flex: 0 0 25%; gap: 12px; position: relative; }
+    .pick + .pick { border-top: 1px dashed #bab7b0; }
+    .pick::before { height: 39px; width: 6px; }
+    .pick .info { gap: 4px; }
+    .pick .name { font-size: clamp(18px, 1.5vw, 21px); }
+    .pick .range { font-size: clamp(12px, 1vw, 14px); letter-spacing: -.01em; }
+    .stage-name { margin-left: 6px; font-size: .92em; }
+    .suffix { display: inline; }
+    .remove { width: 40px; margin-right: -8px; }
+    .remove svg { width: 22px; height: 22px; }
+    .ticket-foot {
+      position: relative; display: flex; flex-direction: column; gap: 8px;
+      padding: clamp(16px, 2.6svh, 24px) 8% clamp(14px, 2.1svh, 21px);
+    }
+    .ticket-foot::before { top: calc(-1 * var(--punch)); }
+    .ticket-foot::after { top: -1px; }
+    .barcode {
+      background: repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 4px, var(--ink) 4px 5px, transparent 5px 7px,
+        var(--ink) 7px 11px, transparent 11px 13px, var(--ink) 13px 15px, transparent 15px 16px, var(--ink) 16px 17px,
+        transparent 17px 20px, var(--ink) 20px 24px, transparent 24px 26px, var(--ink) 26px 27px, transparent 27px 31px,
+        var(--ink) 31px 33px, transparent 33px 34px, var(--ink) 34px 37px, transparent 37px 39px, var(--ink) 39px 40px, transparent 40px 42px);
+      height: clamp(28px, 4svh, 40px);
+    }
+    .stamp { display: flex; justify-content: space-between; letter-spacing: .13em; font-size: clamp(9px, .78vw, 11px); font-weight: 800; }
+  }
+  @media (min-width: 820px) and (max-width: 970px) {
+    :root { --axis: 54px; --gutter: 10px; }
+    .clock { font-size: 13px; }
+    .mark { width: 27px; height: 27px; }
+    .slots .short .info { gap: 6px; }
+    .pick { gap: 8px; }
+    .stage-name { margin-left: 3px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .show, .mark { transition: none; }
+    .show:active, .remove:active { transform: none; }
+  }
+  @media (forced-colors: active) {
+    .show, .ticket, .feedback { border: 1px solid ButtonText; }
+    .show[aria-pressed="true"] { border: 3px solid Highlight; }
+    .mark { border-color: ButtonText; }
+  }
+</style>
+</head>
+<body>
+<svg class="defs" aria-hidden="true">
+  <defs>
+    <filter id="print-grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".78" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+    <path id="twinkle" d="M0-18C2-5 4-3 15 0 4 2 2 5 0 18-2 5-4 2-15 0-4-3-2-5 0-18Z"/>
+    <path id="little-star" d="M0-14 4-5 14-4 6 3 9 13 0 8-9 13-6 3-14-4-4-5Z"/>
+    <g id="burst" stroke="currentColor" stroke-width="5.5">
+      <path d="M16 1v30M1 16h30M5.4 5.4l21.2 21.2m0-21.2L5.4 26.6"/>
+    </g>
+    <g id="waves" stroke="currentColor" fill="none" stroke-width="2.8" stroke-linecap="round">
+      <path d="M2 10q3 3 6.5 0t6.5 0 6.5 0 6.5 0M2 17q3 3 6.5 0t6.5 0 6.5 0 6.5 0"/>
+    </g>
+    <path id="trees" fill="currentColor" d="M10 1 2.5 12h3L0 20h8v5h4v-5h8l-5.5-8h3ZM22 6l-4.4 6.4L24 22h-3.7v3h3.5v-4H30l-4.4-6.3H28Z"/>
+    <g id="ticket-icon" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round">
+      <path d="M2 6h24v5a3 3 0 0 0 0 6v5H2v-5a3 3 0 0 0 0-6Z"/>
+      <use href="#little-star" transform="translate(14 14) scale(.36)" fill="currentColor"/>
+    </g>
+    <path id="plus" d="M5 12h14M12 5v14" stroke="currentColor" fill="none" stroke-width="2.7" stroke-linecap="round"/>
+    <path id="tick" d="m4 12 5 5L20 6" stroke="currentColor" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+
+    <!-- Lettering for the two arrangements of the festival name -->
+    <g id="bam-seom" fill-rule="evenodd">
+      <g transform="rotate(-3 48 55)">
+        <path d="M0 3h19v17h20V3h19v61H0ZM19 37v11h20V37ZM64 0h21v21h15v20H85v26H64ZM9 70h77v44H9Zm21 16v12h35V86Z"/>
+      </g>
+      <g transform="translate(107 2) rotate(3 47 55)">
+        <path d="M-3 49Q15 33 20 1l22 3-3 17Q48 36 63 45L50 63Q37 53 29 41 22 53 10 64ZM67 0h21v66H67V35H49V17h18ZM9 69h80v44H9Zm21 16v12h38V85Z"/>
+      </g>
+    </g>
+    <g id="sound" fill-rule="evenodd">
+      <path d="M-4 87Q17 60 23 5l23 2-4 33Q53 69 72 83L57 103Q42 86 33 68 26 91 13 105ZM73 0h22v38h16v21H95v54H73Z"/>
+      <g transform="translate(114 1) rotate(-3 51 53)">
+        <path d="M52 0Q95 0 95 26T52 52Q9 52 9 26T52 0ZM52 17Q31 17 31 26T52 35Q73 35 73 26T52 17ZM1 56H102V73H75V89H53V73H1ZM10 78H32V95H96V113H10Z"/>
+      </g>
+      <g transform="translate(224 0) rotate(3 50 52)">
+        <path d="M8 7h86v20H30v29h66v20H8ZM0 86h103v21H0Z"/>
+      </g>
+    </g>
+    <g id="title-wide" transform="skewX(-6)">
+      <use href="#bam-seom"/>
+      <use href="#sound" x="231" y="2"/>
+    </g>
+    <g id="title-stack" transform="skewX(-5)">
+      <use href="#bam-seom" x="23"/>
+      <use href="#sound" x="21" y="123"/>
+    </g>
+    <g id="skyline">
+      <path fill="#1b2691" d="M0 76h18V32h10V24h19v38h9V43h10v22h10V31h21v30h12V18h23v34h7v-9h22v25h9V39h11V25h11v30h8V8h24v52h9V46h14v26h5V30h10V17h11v34h16V36h13v32h9V43h22v16h9V12h20v41h15v-8h10v34h16v40H0Z"/>
+      <path fill="#111958" d="M0 102V54h13v17h19V43h13v42h8V71h12V46h16v23h9V57h15v20h29V56h17v21h9V40h15v28h14V54h19v24h13V62h8V36h14v50h10V51h16v30h12V58h11V43h21v43h9V67h16V42h17v30h14V59h18V34h18v77H0Z"/>
+      <path stroke="#8998ff" stroke-width="3" stroke-dasharray="3 5" d="M22 42h21m71-13h17m74-11h13M36 51h11m95 12h11m14-9h9m57-4h10m54 3h14m6 27h19m12-56h10"/>
+      <path stroke="#ffe47f" stroke-width="3" stroke-dasharray="4 5 2 4" d="M6 64h7m27 0h7m19-9h12m18 18h30m12-4h8m18-23h10m22 20h9m30-8h7m18 12h8m34-9h5m37-12h12m25 23h10"/>
+    </g>
+    <g id="bridge">
+      <path d="M0 0Q0-8 48-9T96 0v20h8V0q0-8 48-9t48 9v20h8V0q0-8 48-9t48 9v20h8V0q0-8 48-9t48 9v20h8v-35H0Z"/>
+      <path stroke="#ffde89" fill="none" stroke-width="2.5" stroke-dasharray="6 4" d="M0-16H416"/>
+    </g>
+    <g id="glints" fill="none" stroke-linecap="round">
+      <path stroke="#384ee0" stroke-width="3" d="M1 3h39m8 0h4m29 7h60m5 0h19m-134 8h49m-13 6h33m76-19h11m10 0h99M6 29h30m84-10h19m10 0h46m10 4h34m-82 5h8m11 0h54m40-11h19"/>
+      <path stroke="#f0af8a" stroke-width="2" d="M33 9h22m-19 4h31m47-8h7m-15 10h14m86-5h34m-18 5h12m-9 5h5"/>
+    </g>
+  </defs>
+</svg>
+
+<header class="hero" aria-label="밤섬 사운드 페스티벌">
+  <svg class="sky" viewBox="0 0 1440 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <g fill="#fff9e9">
+      <use href="#twinkle" transform="translate(85 115) scale(.85)"/>
+      <use href="#twinkle" transform="translate(26 27) scale(.42)"/>
+      <use href="#twinkle" transform="translate(479 41) scale(.44)"/>
+      <use href="#twinkle" transform="translate(740 89) scale(.55)"/>
+      <use href="#twinkle" transform="translate(930 16) scale(.42)"/>
+      <use href="#twinkle" transform="translate(1305 112) scale(.64)"/>
+      <use href="#twinkle" transform="translate(1406 55) scale(.44)"/>
+      <path d="M42 88 194 21 49 92Z M656 78 780 15 661 81Z M1204 78 1383 3 1210 82Z" opacity=".7"/>
+      <circle cx="29" cy="143" r="2.5"/><circle cx="126" cy="30" r="3"/>
+      <circle cx="268" cy="17" r="1.8"/><circle cx="112" cy="197" r="2"/>
+      <circle cx="528" cy="24" r="2.5"/><circle cx="612" cy="50" r="2"/>
+      <circle cx="678" cy="16" r="1.5"/><circle cx="694" cy="190" r="2.6"/>
+      <circle cx="552" cy="204" r="2"/><circle cx="796" cy="111" r="2.5"/>
+      <circle cx="1252" cy="19" r="2.7"/><circle cx="1332" cy="61" r="1.5"/>
+      <circle cx="1362" cy="168" r="2"/><circle cx="1412" cy="110" r="2.6"/>
+    </g>
+    <g fill="#ffe45b">
+      <use href="#twinkle" transform="translate(121 67) scale(.43)"/>
+      <use href="#twinkle" transform="translate(1394 153) scale(1.1)"/>
+      <use href="#twinkle" transform="translate(577 189) scale(.85)"/>
+      <use href="#twinkle" transform="translate(837 45) scale(.68)"/>
+    </g>
+  </svg>
+  <svg class="city" viewBox="0 0 1440 190" preserveAspectRatio="none" aria-hidden="true">
+    <path fill="#3540ba" d="M0 35 51 10l24 17 17-3 75 39 102-10 42 24 74-9L519 4l28 13 21-3 68 32 64-9 27-12 83 34 89-29 136 15 82-20 92 13 40-14 15 4 65-21 45 26 66-5v92H0Z"/>
+    <use href="#skyline" transform="translate(-32 7) scale(.96 .85)"/>
+    <use href="#skyline" transform="translate(296 19) scale(.87 .74)"/>
+    <use href="#skyline" transform="translate(605 42) scale(.95 .54)"/>
+    <use href="#skyline" transform="translate(981 29) scale(.77 .73)"/>
+    <use href="#skyline" transform="translate(1184 8) scale(.9 .92)"/>
+    <g class="hill" fill="#0d1449">
+      <path d="M452 104q71-19 159-24c45-4 83-43 126-44 54 1 66 33 147 49l94 25H452Z"/>
+      <path d="M731 47 734-15h-6l-3-14h4v-8h6l1-34h2l2 34h6v8h4l-3 14h-6l3 62Z"/>
+      <path d="M736-18h3v26h-3Z" fill="#ffb4cf"/>
+      <path stroke="#ffdc65" stroke-width="3" d="M728-25h19"/>
+      <circle cx="737" cy="-71" r="3" fill="#ff9b88"/>
+    </g>
+    <path fill="#172480" d="M0 98h1440v92H0Z"/>
+    <g fill="#0d103b">
+      <use href="#bridge" x="-24" y="112"/><use href="#bridge" x="392" y="112"/>
+      <use href="#bridge" x="808" y="112"/><use href="#bridge" x="1224" y="112"/>
+    </g>
+    <use href="#glints" x="-38" y="119"/><use href="#glints" x="246" y="118"/>
+    <use href="#glints" x="512" y="116"/><use href="#glints" x="793" y="119"/>
+    <use href="#glints" x="1061" y="118"/><use href="#glints" x="1328" y="116"/>
+    <path fill="#0d1029" d="M0 157q228-50 492 4t512-9q256-45 436 13v25H0Z"/>
+  </svg>
+  <div class="cover">
+    <div class="identity">
+      <p class="kicker" lang="en"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#burst"/></svg>SEOUL INDIE MUSIC FESTIVAL</p>
+      <h1>
+        <span class="sr-only">밤섬 사운드</span>
+        <svg class="logo logo-wide" viewBox="-13 0 575 122" aria-hidden="true">
+          <g stroke="#10132c" stroke-width="9" stroke-linejoin="round" fill="#10132c">
+            <use href="#title-wide" x="-3" y="8"/><use href="#title-wide"/>
+          </g>
+          <use href="#title-wide" fill="#fff9e9"/>
+          <use href="#twinkle" transform="translate(577 5) rotate(10) scale(1.65)" fill="#ffe45b"/>
+          <use href="#twinkle" transform="translate(598 36) scale(.64)" fill="#fff9e9"/>
+        </svg>
+        <svg class="logo logo-stack" viewBox="-4 -3 351 249" aria-hidden="true">
+          <g stroke="#10132c" stroke-width="10" stroke-linejoin="round" fill="#10132c">
+            <use href="#title-stack" x="-3" y="8"/><use href="#title-stack"/>
+          </g>
+          <use href="#title-stack" fill="#fff9e9"/>
+          <use href="#twinkle" transform="translate(247 106) scale(.85)" fill="#ffe45b"/>
+        </svg>
+      </h1>
+      <div class="date"><span class="sr-only">9월 18일 토요일</span><span class="numbers" aria-hidden="true">09.18</span><span class="day" aria-hidden="true">토</span></div>
+    </div>
+    <svg class="artist" viewBox="0 0 550 340" aria-hidden="true">
+      <circle fill="#ffe45b" cx="307" cy="151" r="127"/>
+      <path d="M383 66q30 26 36 63m-43-69-8-5" fill="none" stroke="#fff2a4" stroke-linecap="round" stroke-width="6"/>
+      <g fill="#fff9e9">
+        <use class="left-spark" href="#twinkle" transform="translate(93 109) rotate(10) scale(.85)"/>
+        <use href="#twinkle" transform="translate(434 58) rotate(17) scale(1.3)"/>
+        <use href="#twinkle" transform="translate(485 229) scale(.65)"/>
+        <use href="#twinkle" transform="translate(60 193) scale(.5)"/>
+      </g>
+      <g fill="#ffe45b">
+        <use href="#little-star" transform="translate(134 43) rotate(-18) scale(.83)"/>
+        <use href="#twinkle" transform="translate(512 76) scale(.6)"/>
+        <path class="note" transform="translate(56 120) rotate(-15)" d="M3 0q3 12 15 19l-4 7-9-7v24c0 13-25 14-25 2 0-7 9-11 17-10V0Z"/>
+      </g>
+      <path transform="translate(471 64) rotate(13)" fill="#fff9e9" d="M-11 10 22 0v37c0 11-21 14-21 3 0-6 8-10 14-9V14l-19 6v25c0 12-22 14-22 4 0-7 9-10 15-10Z"/>
+
+      <g stroke="#0d1029" stroke-linejoin="round" stroke-linecap="round" stroke-width="6" fill="#fff9e9">
+        <!-- Tail, shoulders and back paw -->
+        <path d="M179 268C82 292 79 249 100 236c36-21 9-53-19-36-63 36-35 133 87 106Z"/>
+        <path fill="#0d1029" d="M71 207c27-31 59 5 29 24q-9-21-29-24Z"/>
+        <path d="M145 308c-4-52 9-102 48-129l98 2q33 18 39 49l40-19c34-6 37 28 18 47q-18 19-50 22l9 42Z"/>
+        <g transform="rotate(-9 239 141)">
+          <!-- Headphones behind the ears -->
+          <path d="M132 140C119-18 358-23 349 143" fill="none" stroke-width="25"/>
+          <path d="M132 129C124-14 352-25 349 134" fill="none" stroke-width="6" stroke="#535999"/>
+          <path d="M143 77q13-24 36-35" stroke="#afbbff" fill="none" stroke-width="4"/>
+          <rect x="108" y="111" width="61" height="79" rx="27" fill="#343863" transform="rotate(-9 139 150)"/>
+          <path d="M152 105q-3-26 6-61c2-9 7-12 15-7l45 28q28-6 56 1l44-27q11-7 14 7 7 36 0 66c32 71-21 106-91 106-71 0-134-31-89-113Z"/>
+          <path d="m163 90 6-35 28 20q-20 3-34 15Zm131-14 25-18 2 31Z" fill="#ff97a6" stroke="none"/>
+          <path d="M260 65q-18-2-29 0l4 12q5 14 11-2l7 11q9 11 10-4Z" fill="#0d1029"/>
+          <rect x="122" y="112" width="30" height="79" rx="15" transform="rotate(-9 137 150)" fill="#191d3b"/>
+          <path d="M116 129q-4 21 3 31" stroke="#858cdb" stroke-width="4"/>
+          <!-- Face -->
+          <g stroke="none" fill="#ff97a6">
+            <ellipse cx="183" cy="163" rx="16" ry="8"/>
+            <ellipse cx="293" cy="163" rx="16" ry="8"/>
+          </g>
+          <path fill="none" d="M181 144q12-19 28 0m55 0q13-19 27 0" stroke-width="7"/>
+          <path fill="#ff7c9e" d="M223 166q8 39 25 0Z" stroke-width="4"/>
+          <path d="M215 162q8 11 21-3 9 14 21 2" fill="#fff9e9" stroke-width="5"/>
+          <path d="M231 151h10l-5 5Z" fill="#0d1029" stroke-width="4"/>
+          <path d="m170 162-21-6m22 15-19 5m149-14 17-7m-16 16 15 3" stroke-width="4"/>
+          <!-- Right ear cup -->
+          <g transform="rotate(12 341 148)">
+            <rect x="313" y="105" width="53" height="88" rx="23" fill="#1e2140"/>
+            <rect x="327" y="110" width="46" height="78" rx="22" fill="#464e8e"/>
+            <path d="M354 117q10 5 10 16" fill="none" stroke="#919bdf" stroke-width="4"/>
+            <ellipse cx="350" cy="150" rx="19" ry="26" fill="#12152e" stroke="none"/>
+            <use href="#little-star" transform="translate(350 150) rotate(8) scale(1 1.22)" fill="#ffe45b" stroke="none"/>
+          </g>
+        </g>
+
+        <!-- Electric guitar -->
+        <g transform="translate(221 261) rotate(-21)">
+          <path d="M-19-43C-62-81-117-56-115-6c0 49 50 82 92 57Q4 34 26 47q33 20 63 1c11-8 10-21-4-20q-33 2-30-19l1-23q-1-15 25-16c15-3 9-21-10-23C38-58 9-17-19-43Z" fill="#ff5589"/>
+          <path d="M-106-7q-1-39 38-45M-102 9l4 7" fill="none" stroke="#ffaec7" stroke-width="5"/>
+          <path d="M-33-22Q-4-6 30-27l18-2q-9 35 19 65-20 3-38-6-21-10-56-7Z" stroke-width="3.5"/>
+          <rect x="33" y="-13" width="230" height="27" rx="3" fill="#303454" stroke-width="5"/>
+          <path d="M53-11v22m15-22v22m17-22v22m18-22v22m20-22v22m22-22v22m24-22v22m26-22v22m28-22v22" stroke="#abaee2" stroke-width="2.7"/>
+          <path d="m261-14 1-10m14 7v-11m14 9v-10m14 8v-10" fill="none" stroke-width="7"/>
+          <path d="M248-11q8-11 40-10l21-1c18 0 19 23 0 23q-17-2-29 9-12 7-32 3Z" fill="#ff709a" stroke-width="5"/>
+          <path d="m265-7 33-5" stroke-dasharray="1 9" stroke-width="5"/>
+          <g fill="#0d1029" stroke-width="3">
+            <rect x="-54" y="-16" width="11" height="32" rx="3"/>
+            <rect x="-21" y="-14" width="9" height="28" rx="3"/>
+            <rect x="11" y="-14" width="9" height="28" rx="3"/>
+          </g>
+          <path d="M-50-5h299M-50 0h299M-50 5h299" stroke="#fff9e9" stroke-width="1.3"/>
+          <circle cx="-30" cy="36" r="5" stroke-width="3.5"/>
+          <circle cx="-49" cy="41" r="5" stroke-width="3.5"/>
+          <use href="#little-star" transform="translate(-80 7) rotate(-12)" fill="#ffe45b" stroke-width="3"/>
+          <path d="M120 9c-8-7 0-21 10-16 0-10 15-12 18-5 6-7 17-4 17 5 12-5 18 6 12 15q-3 18-28 19-20 2-29-18Z" stroke-width="5"/>
+          <path d="m130-7 4 11m14-16 2 12m15-7v9" stroke-width="4"/>
+          <path d="M-66-60q-5 28 23 48C-31-3-5 3-3-17q2-11-21-36" stroke-width="6"/>
+          <path d="M-24-7q0-6-5-11m16 8q1-5-4-11" stroke-width="3.7"/>
+        </g>
+      </g>
+      <g fill="#fff9e9">
+        <use href="#twinkle" transform="translate(103 268) scale(.98)"/>
+        <use href="#twinkle" transform="translate(388 127) scale(.85)"/>
+        <use href="#twinkle" transform="translate(414 267) scale(1.2)"/>
+      </g>
+    </svg>
+  </div>
+  <svg class="water" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true">
+    <path fill="#0d1029" d="M0 21Q161-4 320 24T650 19Q755 7 835 18T981 12Q1080 0 1164 16T1440 7V60H0Z"/>
+    <path d="M0 12h90m13 0h24m72 4h126m91 17h48m155-17h93m53 8h59m18 0h21m-47-9h77m68-7h34m10 0h73m27 7h72m12 0h16m55 10h69m11 0h42" fill="none" stroke="#445df6" stroke-linecap="round" stroke-width="4"/>
+    <path d="M80 29h38m410 5h47m111-10h49m161 11h76m58-13h49m28 3h9m139 8h52" stroke="#28378d" stroke-width="3" stroke-linecap="round"/>
+  </svg>
+  <svg class="grain" aria-hidden="true"><rect width="100%" height="100%" filter="url(#print-grain)"/></svg>
+</header>
+
+<main>
+  <section class="lineup" aria-labelledby="lineup-title">
+    <div class="lineup-head">
+      <h2 id="lineup-title"><svg viewBox="0 0 32 32" aria-hidden="true"><use href="#burst"/></svg>공연 시간표</h2>
+      <p class="hint"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.7" stroke="currentColor" stroke-width="1.9" fill="none"/><use href="#plus" transform="translate(2 2) scale(.83)"/></svg>공연을 눌러 담기</p>
+    </div>
+    <div class="chart">
+      <div class="clock numbers" aria-hidden="true"><span>18:00</span><span>19:00</span><span>20:00</span><span>21:00</span></div>
+      <section class="stage river" aria-labelledby="river-title">
+        <h3 id="river-title"><svg viewBox="0 0 30 26" aria-hidden="true"><use href="#waves"/></svg>강변 무대</h3>
+        <div class="slots" id="river"></div>
+      </section>
+      <section class="stage forest" aria-labelledby="forest-title">
+        <h3 id="forest-title"><svg viewBox="0 0 30 26" aria-hidden="true"><use href="#trees"/></svg>숲 무대</h3>
+        <div class="slots" id="forest">
+          <div class="quiet" aria-hidden="true">
+            <svg viewBox="0 0 232 86">
+              <g fill="currentColor">
+                <path d="M120 8a18 18 0 1 0 20 24 17 17 0 0 1-20-24Z"/>
+                <use href="#twinkle" transform="translate(84 27) scale(.46)"/>
+                <use href="#twinkle" transform="translate(157 14) scale(.32)"/>
+                <use href="#twinkle" transform="translate(175 39) scale(.58)"/>
+                <use href="#twinkle" transform="translate(43 38) scale(.28)"/>
+              </g>
+              <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2">
+                <path d="M6 57q10-5 20 0t20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0"/>
+                <path d="M44 68h32m8 0h6m12 0h53m13 0h12m-99 9h27m11 0h14"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </section>
+    </div>
+  </section>
+
+  <section class="ticket" aria-labelledby="ticket-title">
+    <div class="ticket-header">
+      <h2 id="ticket-title"><svg viewBox="0 0 28 28" aria-hidden="true"><use href="#ticket-icon"/></svg>내 시간표</h2>
+      <span class="count numbers" id="count">0</span>
+    </div>
+    <div class="empty" id="empty">
+      <svg viewBox="0 0 168 126" aria-hidden="true">
+        <g transform="rotate(-16 82 65)">
+          <circle cx="82" cy="65" r="52" fill="#10132c"/>
+          <g fill="none" stroke-linecap="round">
+            <path d="M40 61a42 42 0 0 1 35-38M124 69a42 42 0 0 1-35 38" stroke="#fff9e9" stroke-width="3"/>
+            <path d="M46 55a37 37 0 0 1 18-22M118 75a37 37 0 0 1-18 22" stroke="#fff9e9" stroke-width="2"/>
+            <circle cx="82" cy="65" r="31" stroke="#50516a" stroke-width="1.7"/>
+          </g>
+          <circle cx="82" cy="65" r="26" fill="#ffe45b"/>
+          <circle cx="82" cy="65" r="3.2" fill="currentColor"/>
+          <g stroke="currentColor" stroke-width="4" stroke-linecap="round" fill="none">
+            <path d="M72 56v5m20-5v5M72 73q10 12 20 0"/>
+          </g>
+        </g>
+        <use href="#twinkle" transform="translate(23 29) scale(.79)" fill="currentColor"/>
+        <use href="#twinkle" transform="translate(139 91) rotate(10) scale(.88)" fill="currentColor"/>
+        <use href="#twinkle" transform="translate(153 77) scale(.36)" fill="currentColor"/>
+        <path fill="currentColor" d="m137 11 20-6v21c0 8-13 10-13 3 0-4 5-6 9-6V14l-12 3v14c0 8-13 10-13 3 0-4 5-6 9-6ZM16 83q4 7 11 8v5l-7-3v15c0 8-14 9-14 2 0-4 5-6 9-6V83Z"/>
+      </svg>
+      <p>보고 싶은 공연을 눌러<br> 내 시간표에 담아보세요.</p>
+    </div>
+    <ol class="picks" id="picks" hidden></ol>
+    <div class="ticket-foot" aria-hidden="true">
+      <div class="barcode"></div>
+      <div class="stamp numbers"><span>BAMSEOM SOUND</span><span>09.18 SAT</span></div>
+    </div>
+  </section>
+</main>
+
+<template id="show-template">
+  <button class="show" type="button" aria-pressed="false">
+    <span class="info">
+      <span class="name"></span>
+      <span class="range numbers"></span>
+    </span>
+    <span class="mark" aria-hidden="true">
+      <svg class="add" viewBox="0 0 24 24"><use href="#plus"/></svg>
+      <svg class="check" viewBox="0 0 24 24"><use href="#tick"/></svg>
+    </span>
+  </button>
+</template>
+<template id="pick-template">
+  <li class="pick">
+    <span class="info">
+      <span class="name"></span>
+      <span class="range"><span class="numbers"></span><span class="stage-name"><span class="venue"></span><span class="suffix"> 무대</span></span></span>
+    </span>
+    <button class="remove" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="10.5" stroke="currentColor" fill="none" stroke-width="1.6"/>
+        <use href="#plus" transform="rotate(45 12 12) translate(3 3) scale(.75)"/>
+      </svg>
+    </button>
+  </li>
+</template>
+<div class="feedback" role="alert" aria-atomic="true" id="conflict"></div>
+<p class="sr-only" role="status" aria-atomic="true" id="notice"></p>
+
+<script>
+  'use strict';
+  const program = [
+    { stage: 'river',  name: '잔상',     start: '18:00', end: '18:40' },
+    { stage: 'river',  name: '파동',     start: '19:00', end: '19:50' },
+    { stage: 'river',  name: '모래별',   start: '20:00', end: '21:00' },
+    { stage: 'forest', name: '윤슬',     start: '18:20', end: '19:00' },
+    { stage: 'forest', name: '오후네시', start: '19:00', end: '19:40' },
+    { stage: 'forest', name: '한낮',     start: '19:40', end: '20:00' }
+  ];
+  const byId = id => document.getElementById(id);
+  const picks = byId('picks');
+  const alertBox = byId('conflict');
+  const chosen = new Set();
+  const buttons = new Map();
+  const slots = [...new Set(program.flatMap(show => [show.start, show.end]))].sort();
+  const stageName = show => byId(show.stage + '-title').textContent;
+  const timeRange = show => show.start + '–' + show.end;
+  const inTimeOrder = (a, b) => a.start.localeCompare(b.start);
+  // Times are zero-padded HH:MM on the same day. An end point is free.
+  const overlaps = (a, b) => a.start < b.end && b.start < a.end;
+
+  let timeout;
+  let refused;
+  function clearConflict() {
+    clearTimeout(timeout);
+    if (refused) refused.classList.remove('refused');
+    refused = null;
+    alertBox.textContent = '';
+  }
+
+  function toggle(show) {
+    clearConflict();
+    const removing = chosen.has(show);
+    if (removing) {
+      chosen.delete(show);
+    } else {
+      const clashes = [...chosen].filter(other => overlaps(show, other)).sort(inTimeOrder);
+      if (clashes.length) {
+        const names = clashes.map(other => other.name).join('·');
+        alertBox.textContent = show.name + ' 공연은 ' + names + ' 공연과 시간이 겹쳐요.';
+        refused = buttons.get(show);
+        refused.classList.add('refused');
+        timeout = setTimeout(clearConflict, 4500);
+        return;
+      }
+      chosen.add(show);
+    }
+    buttons.get(show).setAttribute('aria-pressed', String(!removing));
+    byId('notice').textContent = show.name + (removing ? ' 공연을 뺐어요. ' : ' 공연을 담았어요. ')
+      + '내 시간표에 ' + chosen.size + '팀이 있어요.';
+    renderPicks();
+  }
+
+  function renderPicks() {
+    byId('count').textContent = chosen.size;
+    byId('empty').hidden = chosen.size !== 0;
+    picks.hidden = chosen.size === 0;
+    picks.replaceChildren();
+    [...chosen].sort(inTimeOrder).forEach((show, index) => {
+      const item = byId('pick-template').content.firstElementChild.cloneNode(true);
+      item.classList.add(show.stage);
+      item.querySelector('.name').textContent = show.name;
+      item.querySelector('.numbers').textContent = timeRange(show);
+      item.querySelector('.venue').textContent = stageName(show).split(' ')[0];
+      const remove = item.querySelector('.remove');
+      remove.setAttribute('aria-label', '내 시간표에서 ' + show.name + ' 빼기');
+      remove.addEventListener('click', () => {
+        const restore = document.activeElement === remove;
+        toggle(show);
+        if (restore) {
+          const next = picks.children[index] || picks.lastElementChild;
+          (next ? next.querySelector('button') : buttons.get(show)).focus();
+        }
+      });
+      picks.append(item);
+    });
+  }
+
+  for (const show of program) {
+    const button = byId('show-template').content.firstElementChild.cloneNode(true);
+    const start = slots.indexOf(show.start) + 1;
+    const end = slots.indexOf(show.end) + 1;
+    button.style.gridRow = start + ' / ' + end;
+    if (show.name === '한낮') button.classList.add('short');
+    button.querySelector('.name').textContent = show.name;
+    button.querySelector('.range').textContent = timeRange(show);
+    button.setAttribute('aria-label', show.name + ', ' + stageName(show) + ', ' + show.start + '부터 ' + show.end + '까지');
+    button.addEventListener('click', () => toggle(show));
+    buttons.set(show, button);
+    byId(show.stage).append(button);
+  }
+</script>
+</body>
+</html>
