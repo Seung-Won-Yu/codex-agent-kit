@@ -60,7 +60,7 @@
 - legacy meta-router 잔존
 - routing regression corpus
 
-`skills/routing-doctor/references/routing-cases.yaml`에는 한국어 실사용형 요청 105개가 들어 있습니다.
+`skills/routing-doctor/references/routing-cases.yaml`에는 한국어 실사용형 요청 105개가 들어 있습니다. [전체 모델 실측과 재현 방법](evaluations/2026-12-22-full.md)을 참고하세요.
 
 ## 7. Installation
 

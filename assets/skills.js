@@ -287,4 +287,40 @@ window.CODEX_SKILL_CATALOG = [
     category: "데이터",
     description: "Supabase 기준으로 Postgres query, schema, index, RLS와 database configuration을 최적화합니다.",
   },
+  {
+    name: "tdd",
+    scope: "optional",
+    category: "테스트",
+    description: "공개 동작을 테스트로 먼저 정의하고 실패와 수정 후 통과를 확인합니다.",
+  },
+  {
+    name: "codebase-design",
+    scope: "optional",
+    category: "설계",
+    description: "모듈 경계, 호출자의 책임과 테스트하기 쉬운 인터페이스를 검토합니다.",
+  },
+  {
+    name: "vercel-composition-patterns",
+    scope: "optional",
+    category: "제품·UI",
+    description: "React 컴포넌트의 복잡한 옵션을 조합 가능한 구조로 바꿉니다.",
+  },
+  {
+    name: "web-design-guidelines",
+    scope: "optional",
+    category: "품질",
+    description: "Vercel 웹 인터페이스 지침을 기준으로 UI 코드를 검토합니다.",
+  },
+  {
+    name: "next-performance",
+    scope: "optional",
+    category: "성능",
+    description: "Next.js의 응답 지연이 서버와 브라우저 중 어디서 발생하는지 확인합니다.",
+  },
+  {
+    name: "next-bundle-optimizer",
+    scope: "optional",
+    category: "성능",
+    description: "Next.js 초기 로드 경로에서 불필요한 모듈과 중복 의존성을 찾습니다.",
+  },
 ];

@@ -219,14 +219,18 @@ def run_case(case: dict, cwd: Path, model: str | None, effort: str | None, codex
 
 
 def evaluate(cases: list[dict], cwd: Path, model: str | None, effort: str | None, codex_binary: str = "codex") -> int:
+    return score_cases(cases, lambda case: run_case(case, project_cwd(case, cwd), model, effort, codex_binary))
+
+
+def score_cases(cases, predict, *, progress=True) -> int:
+    """Use identical gates for live runs and offline replay."""
     mismatches: list[str] = []
     critical: list[str] = []
     field_hits: Counter[str] = Counter()
     total_fields = len(cases) * len(FIELDS)
     actual_rows: list[tuple[dict, dict]] = []
     for index, case in enumerate(cases, 1):
-        case_cwd = project_cwd(case, cwd)
-        actual, error = run_case(case, case_cwd, model, effort, codex_binary)
+        actual, error = predict(case)
         if error:
             mismatches.append(f"{case['id']}: {error}")
             critical.append(f"{case['id']}: no valid result")
@@ -242,7 +246,8 @@ def evaluate(cases: list[dict], cwd: Path, model: str | None, effort: str | None
                 mismatches.append(message)
                 if field in CRITICAL:
                     critical.append(message)
-        print(f"[{index:02d}/{len(cases):02d}] {case['id']}", flush=True)
+        if progress:
+            print(f"[{index:02d}/{len(cases):02d}] {case['id']}", flush=True)
 
     matched = sum(field_hits.values())
     accuracy = matched / total_fields if total_fields else 0.0

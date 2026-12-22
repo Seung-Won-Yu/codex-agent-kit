@@ -1,15 +1,25 @@
+![Codex Agent Kit · GPT-6.3 Astra · 에이전트 3개 · 기본 48개와 선택 6개 · 한국어 테스트 105건](assets/cover.png)
+
 # Codex Agent Kit
 
-GPT-6.3 Astra에 맞춘 개인 Codex 운영 설정입니다. 명확한 요청은 바로 실행하고, 해석에 따라 결과가 달라질 요청만 `intent-refiner`로 보정합니다. 필요한 작업을 끝까지 완성하면서 반복 설명·탐색·검증을 줄입니다.
+한국어로 요청하면 필요한 스킬을 선택하고 결과까지 확인하는 개인 Codex 설정입니다. 단순한 수정은 바로 처리합니다. 권한과 작업 범위가 불명확하면 먼저 확인합니다.
 
-공개 페이지: <https://seung-won-yu.github.io/codex-agent-kit/>
+[설정 둘러보기](https://seung-won-yu.github.io/codex-agent-kit/) · [설치](#설치) · [전문 스킬과 Emil 22종](docs/specialists.md) · [실측 보고서](docs/evaluations/2026-12-22-full.md)
 
-## 2026년 12월 업데이트
+## 한국어 105건으로 본 변경 효과
 
-- GPT-6.3 Astra가 작업을 통합하고 Terra와 Sol이 각각 탐색·검증과 심층 리뷰를 담당합니다. 세 역할 모두 상위 세션의 실제 권한을 따릅니다.
-- 기존 `design-flow`를 제품 구현과 시각 디자인으로 분리했습니다. `routing-doctor`는 설정 감사와 회귀 검사를 담당합니다. 일반 작업은 AGENTS.md에서 담당 스킬을 바로 선택합니다.
-- [전문 스킬 가이드](docs/specialists.md)에 선택 설치 6종, 외부 디자인·모션 스킬을 함께 쓰는 기준, 명시 호출 정책을 정리했습니다.
-- 한국어 요청 105개의 구조와 설치 상태를 검사합니다. 실제 모델 실행은 별도 선택 사항입니다. [검증 기록](docs/evaluations/2026-12-22.md)
+GPT-6.3 Astra xhigh에서 같은 요청을 변경 전후 각각 한 번씩 분류했습니다. 실제 파일 작업은 별도 과제 3건으로 확인했습니다.
+
+| 측정 항목 | 변경 전 | 변경 후 |
+| --- | ---: | ---: |
+| 주 담당 스킬 일치 | 95/105 | 105/105 |
+| 10개 항목 모두 일치 | 77/105 | 97/105 |
+| 개별 항목 일치 | 1,014/1,050 | 1,040/1,050 |
+| 입력 + 출력 토큰 | 1,685,963 | 1,654,062 |
+
+분류 토큰은 1.89% 줄었습니다. 쓰기 권한과 안전성은 모두 일치했고, 추가 질문 정밀도와 불필요한 위임 기준은 미달했습니다. [오류 내역과 측정 한계](docs/evaluations/2026-12-22-full.md) · [재채점 데이터](docs/evaluations/routing-105.json)
+
+공개 키트는 기본 37개와 프로젝트 팩 11개를 제공합니다. 6개는 별도 설치할 수 있습니다. 측정 환경에는 Emil Kowalski 스킬을 비롯한 개인 설치본이 포함돼 있습니다.
 
 ## 한눈에 보기
 
@@ -21,7 +31,7 @@ GPT-6.3 Astra에 맞춘 개인 Codex 운영 설정입니다. 명확한 요청은
 | 조건부 보정 | `intent-refiner`로 목적·필수 조건·완료 기준 정리 후 도메인 작업으로 진행 |
 | 스킬 선택 | 가장 좁은 `primary` 1개와 필요한 `adapter / verifier / safety`만 연결 |
 | 에이전트 위임 | 서로 기다리지 않는 큰 작업축이 2개 이상일 때만 최대 3개 사용 |
-| 통합과 검증 | 루트가 단일 writing lane, 결과 통합, 최종 검증과 사용자 응답을 소유 |
+| 통합과 검증 | 루트가 직접 작성하고 결과 통합, 최종 검증과 사용자 응답을 담당 |
 | 프로젝트 분리 | 범용 37개는 전역, 전문 11개는 연결된 프로젝트에서만 노출 |
 
 ## 현재 구성
@@ -102,7 +112,7 @@ flowchart TD
   D --> E["필요한 검증 → 바로 쓸 수 있는 결과"]
 ```
 
-- 길이가 아니라 해석의 불확실성이 기준입니다. 긴 명세, 작은 수정, 산출물이 명확한 점검·제안은 보정을 건너뜁니다.
+- 요청 해석에 따라 결과가 달라질 때만 보정합니다. 긴 명세, 작은 수정, 산출물이 명확한 점검·제안은 보정을 건너뜁니다.
 - 보정은 같은 모델에서 한 번 수행하며 별도 모델·에이전트·라우터를 호출하지 않습니다. 후속 요청에서는 바뀐 결정만 반영합니다.
 - 이전 수정 승인은 같은 대상에서 이어받고, “원인만 / 수정하지 마” 같은 이후 제한은 지킵니다.
 - 검증은 변경에 맞춰 수행하고 새로운 문제 없이 통과한 검사를 반복하지 않습니다. 고정 화면 크기·단계별 전체 빌드·자동 커밋을 완료 조건으로 강제하지 않습니다.
@@ -116,7 +126,7 @@ flowchart TD
 | `reviewer-deep` | GPT-6.2 Sol high · 검토 전용 | 중요한 변경의 정확성·회귀·보안 독립 리뷰 |
 | `verifier` | GPT-6.1 Terra medium · 검증 전용 | 테스트·lint·type check·build·browser flow 검증 |
 
-하위 에이전트는 최대 3개, 깊이 1이며 루트 에이전트가 항상 쓰기와 통합을 소유합니다.
+하위 에이전트는 최대 3개, 깊이 1이며 루트 에이전트가 작성과 통합을 담당합니다.
 
 ## Personal skills
 
@@ -183,7 +193,11 @@ Plugin만 설치하려면:
 │   ├── install-specialists.py
 │   ├── specialists.lock.json
 │   ├── install-plugins.sh
-│   └── validate-skills.py
+│   ├── validate-skills.py
+│   ├── benchmark-routing.py
+│   ├── check-routing-work.py
+│   ├── compare_routing.py
+│   └── render-cover.cjs
 ├── docs/
 ├── index.html
 └── assets/
@@ -216,9 +230,14 @@ python3 "$HOME/.codex/skills/routing-doctor/scripts/audit_routing.py"
 
 Validator는 skill metadata, 내부 링크, canonical name 중복, project pack symlink, visible skill graph, legacy routing 잔존과 105개 한국어 routing case를 함께 확인합니다.
 
-이전 버전의 보정 구조는 Astra high의 격리된 두 작업에서 확인했습니다. 명확한 오타 수정은 보정을 생략했고, 거친 교육 메모는 보정 후 준비·절차·성공 확인이 있는 안내문으로 완성했습니다. 이는 대표 동작 확인이며 전체 작업 품질이나 토큰 절감률의 벤치마크는 아닙니다.
+저장소 루트에서 Python 3와 PyYAML로 다음 검사를 실행합니다. 모델 사용량이 발생하지 않습니다.
 
-스킬 절차 완화는 추가로 6개 요청을 수정 전·후 각각 실행해 비교했습니다. 표본의 완료 품질과 권한 준수는 유지됐고 일부 도구 호출은 줄었지만, 입력 토큰은 감소하지 않았습니다. [실행 조건·사례별 결과·측정 한계](docs/evaluations/2026-09-09.md)를 확인하세요.
+```bash
+python3 -B -m unittest discover -s scripts -p 'test_*.py'
+python3 -B scripts/compare_routing.py
+```
+
+재채점은 기존 정책을 그대로 적용합니다. 마지막 실행이 기준을 하나라도 충족하지 못하면 종료 코드가 1입니다. [모델 재실행 방법과 결과 해석](docs/evaluations/2026-12-22-full.md) · [초기 표본](docs/evaluations/2026-12-22.md) · [이전 스킬 실험](docs/evaluations/2026-09-09.md)
 
 [모델 선택](https://learn.chatgpt.com/docs/models) · [스킬 로딩과 자동 호출](https://learn.chatgpt.com/docs/build-skills) · [에이전트 설정과 권한](https://learn.chatgpt.com/docs/agent-configuration/subagents)
 

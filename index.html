@@ -14,14 +14,19 @@
     <meta property="og:title" content="Codex Agent Kit | 요청은 간단하게. 결과는 정확하게." />
     <meta
       property="og:description"
-      content="명확하면 바로 실행, 모호하면 한 번 보정. GPT-6.3 Astra xhigh와 48개 스킬을 연결하는 개인 Codex 운영 설정."
+      content="GPT-6.3 Astra와 전문 에이전트 3개를 위한 설정. 한국어 요청 105건으로 스킬 선택과 토큰 사용량을 비교했습니다."
     />
     <meta property="og:url" content="https://seung-won-yu.github.io/codex-agent-kit/" />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content="https://seung-won-yu.github.io/codex-agent-kit/assets/cover.png" />
+    <meta property="og:image:width" content="1280" />
+    <meta property="og:image:height" content="640" />
+    <meta property="og:image:alt" content="Codex Agent Kit. GPT-6.3 Astra, 전문 에이전트 3개, 한국어 라우팅 사례 105건" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://seung-won-yu.github.io/codex-agent-kit/assets/cover.png" />
     <meta name="twitter:title" content="Codex Agent Kit | 요청은 간단하게. 결과는 정확하게." />
     <meta
       name="twitter:description"
-      content="명확하면 바로 실행, 모호하면 한 번 보정. GPT-6.3 Astra xhigh와 48개 스킬을 연결하는 개인 Codex 운영 설정."
+      content="GPT-6.3 Astra와 전문 에이전트 3개를 위한 설정. 한국어 요청 105건으로 스킬 선택과 토큰 사용량을 비교했습니다."
     />
     <link rel="canonical" href="https://seung-won-yu.github.io/codex-agent-kit/" />
     <title>Codex Agent Kit | Installable Personal Setup</title>
@@ -50,7 +55,7 @@
         }
       </style>
     </noscript>
-    <link rel="stylesheet" href="assets/app.css?v=astra-intake-v1" />
+    <link rel="stylesheet" href="assets/app.css?v=kit-routes-v3" />
   </head>
   <body>
     <a class="skip-link" href="#main-content">본문으로 건너뛰기</a>
@@ -112,7 +117,7 @@
           />
           <button class="search-close" id="siteSearchClose" type="button" aria-label="검색 닫기">Esc</button>
         </div>
-        <p class="search-hint" id="siteSearchHint">섹션과 48개 스킬을 한 번에 찾습니다.</p>
+        <p class="search-hint" id="siteSearchHint">섹션과 54개 스킬을 한 번에 찾습니다.</p>
         <div class="search-results" id="siteSearchResults" role="region" aria-label="검색 결과" aria-live="polite"></div>
       </div>
     </dialog>
@@ -120,45 +125,24 @@
     <main id="main-content">
       <div id="top" aria-hidden="true"></div>
       <section class="hero" aria-labelledby="hero-title">
-        <svg class="hero-map" viewBox="0 0 1200 760" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
-          <path class="hero-route hero-route-a" d="M-40 600C220 600 226 122 500 122S780 488 1240 488"></path>
-          <path class="hero-route hero-route-b" d="M-60 332C176 332 322 684 600 684S890 214 1260 214"></path>
-          <path class="hero-route hero-route-c" d="M136 760C136 488 374 430 600 430S1044 356 1044-24"></path>
-          <circle cx="500" cy="122" r="5"></circle>
-          <circle cx="600" cy="430" r="5"></circle>
-          <circle cx="1044" cy="214" r="5"></circle>
-        </svg>
-        <div class="hero-coordinate hero-coordinate-top" aria-hidden="true">37.5665° N · PERSONAL ORCHESTRATION</div>
-        <div class="hero-coordinate hero-coordinate-side" aria-hidden="true">AUTHORITY PRESERVED / 04 SLOTS</div>
         <div class="hero-copy">
-          <p class="eyebrow hero-kicker" data-reveal>
-            <span aria-hidden="true"></span> A personal operating layer for Codex
-          </p>
-          <h1 id="hero-title" data-reveal>
-            요청은 간단하게.<br /><span class="hero-gradient">결과는 정확하게</span><span class="hero-stop">.</span>
-          </h1>
-          <p class="hero-line" data-reveal>
-            명확하면 바로 실행하고, 모호하면 한 번 보정하고,<br class="desktop-break" />
-            쓸 수 있는 결과까지 완성하는 개인 Codex 세팅.
-          </p>
-          <p class="lede" data-reveal>
-            GPT-6.3 Astra xhigh를 중심으로 전역 규칙, 3개 전문 에이전트,
-            48개 personal skill과 10개 plugin을 하나의 흐름으로 정리했습니다.
-          </p>
-          <div class="hero-actions" data-reveal>
-            <a class="button primary" href="#install">내 세팅 설치하기</a>
-            <a class="button secondary" href="#skills">48개 스킬 살펴보기 <span aria-hidden="true">›</span></a>
-          </div>
-          <div class="hero-signals" aria-label="핵심 운영 원칙" data-reveal>
-            <span>조건부 보정</span>
-            <span>맥락 재사용</span>
-            <span>필요한 검증</span>
+          <p class="eyebrow hero-kicker"><span aria-hidden="true">&gt;_</span> GPT-6.3 ASTRA</p>
+          <h1 id="hero-title">Codex<br />Agent Kit<span>.</span></h1>
+          <p class="hero-line">요청에 맞춰 스킬을 고르고 결과를 검증합니다.</p>
+          <p class="lede">탐색과 검증은 Terra, 심층 리뷰는 Sol이 맡습니다.<br class="desktop-break" /> 한국어 요청 105건으로 선택 결과와 토큰 사용량을 비교했습니다.</p>
+          <div class="hero-actions">
+            <a class="button primary" href="#install">설치 방법</a>
+            <a class="button secondary" href="#benchmark">검증 결과 보기 <span aria-hidden="true">↘</span></a>
           </div>
         </div>
+        <figure class="hero-figure">
+          <img src="assets/routes.webp" width="1200" height="1200" fetchpriority="high" alt="한국어 요청 하나당 고리 하나로 구성한 105개의 연결 고리" />
+          <figcaption>105 REQUESTS &nbsp; / &nbsp; 03 AGENTS</figcaption>
+        </figure>
         <div class="hero-readout" aria-label="요청 처리 핵심 단계" data-reveal>
           <span><i>01</i><b>Interpret</b><em>의도 보정</em></span>
           <span><i>02</i><b>Permission</b><em>권한 보존</em></span>
-          <span><i>03</i><b>Route</b><em>책임 선택</em></span>
+          <span><i>03</i><b>Route</b><em>스킬 선택</em></span>
           <span><i>04</i><b>Verify</b><em>결과 검증</em></span>
         </div>
       </section>
@@ -225,6 +209,27 @@
         <div><strong data-count="11">11</strong><span>project-packed skills</span></div>
         <div><strong data-count="3">3</strong><span>custom agent roles</span></div>
         <div><strong data-count="10">10</strong><span>connected plugins</span></div>
+      </section>
+
+      <section id="benchmark" class="benchmark" aria-labelledby="benchmark-title">
+        <div>
+          <p class="eyebrow">Routing benchmark · 2026.12.22</p>
+          <h2 id="benchmark-title">한국어 요청 105건,<br />같은 모델로 비교했습니다.</h2>
+          <p class="section-note">GPT-6.3 Astra xhigh가 요청마다 담당 스킬과 권한 등 10개 항목을 분류했습니다. 실제 작업은 별도 임시 폴더에서 3건을 확인했습니다.</p>
+        </div>
+        <div>
+          <table aria-label="AGENTS.md 변경 전후 분류 결과">
+            <thead><tr><th scope="col">측정 항목</th><th scope="col">변경 전</th><th scope="col">변경 후</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">담당 스킬 일치</th><td>95 / 105</td><td>105 / 105</td></tr>
+              <tr><th scope="row">10개 항목 모두 일치</th><td>77 / 105</td><td>97 / 105</td></tr>
+              <tr><th scope="row">입력 + 출력 토큰</th><td>1,685,963</td><td>1,654,062</td></tr>
+            </tbody>
+          </table>
+          <p class="bench-caption">캐시를 포함한 분류 토큰이 1.89% 줄었습니다. 추가 질문과 작업 위임 기준은 미달했습니다.</p>
+          <a href="https://github.com/Seung-Won-Yu/codex-agent-kit/blob/main/docs/evaluations/2026-12-22-full.md">실측 보고서 ↗</a>
+          <a href="https://github.com/Seung-Won-Yu/codex-agent-kit/blob/main/docs/evaluations/routing-105.json">분류 데이터 ↗</a>
+        </div>
       </section>
 
       <section id="setup" class="system-story" aria-labelledby="story-title">
@@ -303,7 +308,7 @@
                 <span>04</span><strong>Verify</strong>
               </button>
               <h3>만들었다가 아니라<br />확인했다로 끝냅니다.</h3>
-              <p>변경된 동작부터 검증하고 문제가 있으면 범위를 넓힙니다. 고정 화면 크기 검사나 단계별 전체 빌드를 강제하지 않으며, 커밋은 승인된 범위에서 수행합니다. 6개 사례의 전후 비교에서 완료 품질은 유지됐으며, 토큰 절감은 입증되지 않았습니다. <a href="https://github.com/Seung-Won-Yu/codex-agent-kit/blob/main/docs/evaluations/2026-09-09.md">비교 결과 보기 ↗</a></p>
+              <p>변경된 동작부터 검증하고 문제가 있으면 범위를 넓힙니다. 고정 화면 크기 검사나 단계별 전체 빌드를 강제하지 않으며, 커밋은 승인된 범위에서 수행합니다. <a href="#benchmark">한국어 105건 검증 결과 보기 ↘</a></p>
             </article>
           </div>
         </div>
@@ -360,10 +365,10 @@
 
       <section id="skills" class="section-grid section-tint" aria-labelledby="skills-title">
         <div class="section-heading">
-          <p class="eyebrow">48 Personal Skills</p>
+          <p class="eyebrow">54 Personal Skills</p>
           <h2 id="skills-title">각 스킬이 맡는 일을 한눈에</h2>
           <p class="section-note">
-            기본 37개와 프로젝트 전용 11개를 검색할 수 있습니다. <a href="https://github.com/Seung-Won-Yu/codex-agent-kit/blob/main/docs/specialists.md">전문 스킬 6개 선택 설치 ↗</a>
+            기본 37개, 프로젝트 전용 11개, 선택 설치 6개를 검색할 수 있습니다. <a href="https://github.com/Seung-Won-Yu/codex-agent-kit/blob/main/docs/specialists.md">설치 방법과 Emil 스킬 22종 안내 ↗</a>
           </p>
         </div>
         <div>
@@ -371,11 +376,11 @@
             <label for="skillSearch">이름·영역·설명 검색</label>
             <input id="skillSearch" type="search" placeholder="예: 프론트엔드, 리서치, Supabase, 검증" />
           </div>
-          <div class="skill-meta" id="skillMeta">48개 중 48개 표시</div>
+          <div class="skill-meta" id="skillMeta">54개 중 54개 표시</div>
           <div class="skill-cloud" id="skillCloud" aria-live="polite"></div>
           <div class="skill-toggle-wrap">
             <button class="skill-toggle" id="skillToggle" type="button" aria-expanded="false">
-              전체 48개 보기 <span aria-hidden="true">＋</span>
+              전체 54개 보기 <span aria-hidden="true">＋</span>
             </button>
           </div>
           <noscript>
@@ -407,8 +412,8 @@
       <section id="install" class="section-grid section-tint" aria-labelledby="install-title">
         <div class="section-heading">
           <p class="eyebrow">One-command Setup</p>
-          <h2 id="install-title">기본 구성과<br />전문 스킬 설치</h2>
-          <p class="section-note">새 macOS 환경에서 전체 교체하는 예시입니다. 기존 환경에서는 ./scripts/install.sh로 병합하세요.</p>
+          <h2 id="install-title">기본 구성과<br />선택 스킬 설치</h2>
+          <p class="section-note">아래 명령은 새 macOS 환경에서 기존 구성을 백업하고 교체합니다. 병합하려면 옵션 없이 ./scripts/install.sh를 실행하세요.</p>
         </div>
         <div class="content-stack">
           <div class="install-meta" aria-label="설치 흐름 특징">
@@ -448,6 +453,7 @@ cd codex-agent-kit
             </article>
           </div>
 
+          <p>전문 스킬 6개를 추가하려면 GitHub CLI 로그인 후 저장소에서 <code>python3 scripts/install-specialists.py --apply</code>를 실행하세요. 같은 이름의 설치본은 유지합니다.</p>
           <div class="terminal">
             <div class="terminal-bar">
               <span></span><span></span><span></span>
@@ -470,7 +476,7 @@ codex --profile xhigh</code></pre>
         <a href="https://github.com/Seung-Won-Yu/codex-agent-kit">Source on GitHub</a>
       </nav>
     </footer>
-    <script src="assets/skills.js?v=catalog-v4"></script>
-    <script src="assets/app.js?v=astra-intake-v1"></script>
+    <script src="assets/skills.js?v=catalog-v5"></script>
+    <script src="assets/app.js?v=kit-routes-v3"></script>
   </body>
 </html>

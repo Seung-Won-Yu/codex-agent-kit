@@ -2,6 +2,8 @@
 
 이 설정은 37개 global personal skill과 11개 project-packed specialist skill을 사용합니다. 명확한 요청은 바로 처리하고, 해석이 결과를 바꿀 때만 `intent-refiner`를 먼저 읽습니다. 이후 가장 좁은 primary 하나에서 시작하고, 실제 산출물 형식이나 독립 검증이 필요할 때만 adapter와 verifier를 추가합니다.
 
+[선택 설치 6종과 별도 설치하는 Emil 스킬 22종의 사용법](specialists.md)도 확인할 수 있습니다.
+
 ## Global skills
 
 | Skill | 담당 |

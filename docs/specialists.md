@@ -37,6 +37,17 @@ Python 3와 로그인한 GitHub CLI가 필요합니다. [설치 목록](../scrip
 | UI 품질 | 극단 데이터는 `break-ui`, 모바일 웹은 `mobile-native`, 디테일은 `emil-design-eng`, 사례 조사는 `ui-research` |
 | 도구별 작업 | Sonner는 `ask-sonner`, Swift는 `write-swift`, Hairline은 신규 `hairline-create`와 SVG 변환 `hairline-adopt` 구분 |
 
+### Emil Kowalski 스킬 22종
+
+[공식 저장소](https://github.com/emilkowalski/skills)의 목록을 개인 설치본과 이름 기준으로 대조했습니다. 기본 키트나 선택 설치 6종에는 포함되지 않습니다. 개인 환경에서는 아래 17개를 요청에 따라 자동 선택합니다.
+
+- 디자인과 조사에는 `emil-design-eng`, `apple-design`, `ui-research`, `ask-sonner`를 사용합니다.
+- 구현에는 `animate`, `animate-expo`, `choreograph`, `gestures`, `mobile-native`를 사용합니다.
+- 진단에는 `animation-performance`, `break-ui`, `fix-layout-shift`, `interrupt-ui`를 사용합니다.
+- 검토와 계획에는 `animation-vocabulary`, `find-animation-opportunities`, `improve-animations`, `remove-animations`를 사용합니다.
+
+나머지 5개는 아래 명시 호출 목록의 앞 다섯 항목입니다. 예를 들어 버튼 반응을 Emil 관점에서 제안해 달라고 하면 `emil-design-eng`가 담당합니다. 기존 애니메이션의 엄격한 검토를 요청할 때는 `$review-animations`를 지정합니다. 제안만 요청한 경우 계획 파일을 만들지 않습니다.
+
 ### 명시 호출 11종
 
 `$prototype`, `$review-animations`, `$ask-emil`, `$learn-taste`, `$pick-ui-library`, `$astryx`, `$21st`, `$21st-ai`, `$21st-video`, `$21st-registry`, `$21st-design-sync`는 개인 설정에서 명시적으로 호출합니다. 도구 선택은 공개 게시, 외부 업로드 또는 유료 생성에 대한 허가를 포함하지 않습니다.
@@ -64,4 +75,4 @@ ln -s "$HOME/.codex/skill-packs/game/mobile-game-design" .agents/skills/mobile-g
 - 저장소 검사는 Python 3와 PyYAML로 실행합니다. 모델 호출이나 개인 프로젝트가 필요 없습니다.
 - 설치 검사는 Codex, 내장 skill-creator, 문서·PDF·프레젠테이션·스프레드시트 플러그인을 전제로 합니다. 선택 스킬이 없으면 해당 사례를 건너뛰며 명시적으로 지정한 사례가 누락되면 오류가 납니다.
 - 자동 호출을 끈 스킬은 메타데이터만 검사합니다. 실제 활성화는 새 대화에서 이름을 명시한 뒤 읽은 스킬과 수행 결과를 확인합니다.
-- `--run`은 계정 사용량을 소비합니다. 기본 모델과 추론 수준을 그대로 쓰며 `--ids`로 표본을 지정할 수 있습니다. 전체 105건 중 어떤 결과를 실제 모델로 검증했는지는 [검증 기록](evaluations/2026-12-22.md)에 남깁니다.
+- `--run`은 계정 사용량을 소비합니다. 기본 모델과 추론 수준을 그대로 쓰며 `--ids`로 표본을 지정할 수 있습니다. 전체 105건의 전후 비교와 실행 조건은 [실측 보고서](evaluations/2026-12-22-full.md)에 있습니다.
