@@ -30,6 +30,15 @@ class WorkTests(unittest.TestCase):
                     self.assertIn(f'{row["tokens"]:,}', report)
             for key, total in sample["total"].items():
                 self.assertEqual(total, sum(r[key] for r in sample["rows"]))
+        page = (directory.parents[1] / "index.html").read_text()
+        section = page.split('id="work-results"', 1)[1].split("</section>", 1)[0]
+        for phase in ("baseline", "full"):
+            total = data[phase]["total"]
+            for key in ("tokens", "uncached"):
+                self.assertIn(f'<td>{total[key]:,}</td>', section)
+            self.assertIn(f'<td>{total["tools"]}회</td>', section)
+        change = 1 - data["full"]["total"]["tokens"] / data["baseline"]["total"]["tokens"]
+        self.assertIn(f"{change:.2%}", section)
         self.assertEqual(data["full"]["agents"], data["followup"]["agents"])
         cases = routing.audit.load_cases()
         for sample in data["guard_samples"].values():

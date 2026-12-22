@@ -14,7 +14,7 @@
     <meta property="og:title" content="Codex Agent Kit | 요청은 간단하게. 결과는 정확하게." />
     <meta
       property="og:description"
-      content="GPT-6.3 Astra와 전문 에이전트 3개를 위한 설정. 한국어 요청 105건으로 스킬 선택과 토큰 사용량을 비교했습니다."
+      content="GPT-6.3 Astra와 전문 에이전트 3개를 위한 설정. 한국어 요청 105건의 스킬 선택과 실무 10건의 결과물·토큰을 검증했습니다."
     />
     <meta property="og:url" content="https://seung-won-yu.github.io/codex-agent-kit/" />
     <meta property="og:image" content="https://seung-won-yu.github.io/codex-agent-kit/assets/cover.png" />
@@ -26,7 +26,7 @@
     <meta name="twitter:title" content="Codex Agent Kit | 요청은 간단하게. 결과는 정확하게." />
     <meta
       name="twitter:description"
-      content="GPT-6.3 Astra와 전문 에이전트 3개를 위한 설정. 한국어 요청 105건으로 스킬 선택과 토큰 사용량을 비교했습니다."
+      content="GPT-6.3 Astra와 전문 에이전트 3개를 위한 설정. 한국어 요청 105건의 스킬 선택과 실무 10건의 결과물·토큰을 검증했습니다."
     />
     <link rel="canonical" href="https://seung-won-yu.github.io/codex-agent-kit/" />
     <title>Codex Agent Kit | Installable Personal Setup</title>
@@ -129,10 +129,10 @@
           <p class="eyebrow hero-kicker"><span aria-hidden="true">&gt;_</span> GPT-6.3 ASTRA</p>
           <h1 id="hero-title">Codex<br />Agent Kit<span>.</span></h1>
           <p class="hero-line">요청에 맞춰 스킬을 고르고 결과를 검증합니다.</p>
-          <p class="lede">탐색과 검증은 Terra, 심층 리뷰는 Sol이 맡습니다.<br class="desktop-break" /> 한국어 요청 105건으로 선택 결과와 토큰 사용량을 비교했습니다.</p>
+          <p class="lede">탐색과 검증은 Terra, 심층 리뷰는 Sol이 맡습니다.<br class="desktop-break" /> 한국어 요청 105건을 분류하고, 실무 10건의 결과물과 토큰을 비교했습니다.</p>
           <div class="hero-actions">
             <a class="button primary" href="#install">설치 방법</a>
-            <a class="button secondary" href="#benchmark">검증 결과 보기 <span aria-hidden="true">↘</span></a>
+            <a class="button secondary" href="#work-results">검증 결과 보기 <span aria-hidden="true">↘</span></a>
           </div>
         </div>
         <figure class="hero-figure">
@@ -211,6 +211,27 @@
         <div><strong data-count="10">10</strong><span>connected plugins</span></div>
       </section>
 
+      <section id="work-results" class="benchmark" aria-labelledby="work-title">
+        <div>
+          <p class="eyebrow">Work samples · 2026.12.22</p>
+          <h2 id="work-title">실무 10건에서<br />토큰을 9.98% 줄였습니다.</h2>
+          <p class="section-note">같은 모델에 같은 과제를 맡겼습니다. 배송비 경계값, 문의함 필터와 키보드 조작, 안내서의 전송 경고까지 결과물에서 확인했습니다.</p>
+        </div>
+        <div>
+          <table aria-label="실무 10건 전체 실행 비교">
+            <thead><tr><th scope="col">측정 항목</th><th scope="col">변경 전</th><th scope="col">변경 후</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">입력 + 출력 토큰</th><td>901,933</td><td>811,923</td></tr>
+              <tr><th scope="row">캐시 제외 입력</th><td>125,463</td><td>135,638</td></tr>
+              <tr><th scope="row">도구 호출</th><td>41회</td><td>37회</td></tr>
+            </tbody>
+          </table>
+          <p class="bench-caption">6건은 토큰이 줄고 4건은 늘었습니다. 캐시 제외 입력은 8.11% 늘어 비용 절감 여부는 판단하기 어렵습니다. 후속 검사 2건은 합계에서 제외했습니다.</p>
+          <a href="https://github.com/Seung-Won-Yu/codex-agent-kit/blob/main/docs/evaluations/2026-12-22-work.md">과제별 결과 ↗</a>
+          <a href="https://github.com/Seung-Won-Yu/codex-agent-kit/blob/main/docs/evaluations/work-2026-12-22.json">실측 데이터 ↗</a>
+        </div>
+      </section>
+
       <section id="benchmark" class="benchmark" aria-labelledby="benchmark-title">
         <div>
           <p class="eyebrow">Routing benchmark · 2026.12.22</p>
@@ -229,7 +250,6 @@
           <p class="bench-caption">불필요한 질문과 위임은 0건이었습니다. 한 건은 요청 의도만 다르게 분류했고, 쓰기 권한과 안전성 판단은 모두 일치했습니다.</p>
           <a href="https://github.com/Seung-Won-Yu/codex-agent-kit/blob/main/docs/evaluations/2026-12-22-final.md">분류 보고서 ↗</a>
           <a href="https://github.com/Seung-Won-Yu/codex-agent-kit/blob/main/docs/evaluations/routing-final.json">분류 데이터 ↗</a>
-          <a href="https://github.com/Seung-Won-Yu/codex-agent-kit/blob/main/docs/evaluations/2026-12-22-work.md">실무 10건 ↗</a>
         </div>
       </section>
 
