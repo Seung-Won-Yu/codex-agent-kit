@@ -30,26 +30,27 @@ const rings = Array.from({length: total}, (_, i) => {
 // Match the site masthead at GitHub's 2:1 social preview ratio.
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640">
   <defs>
-    <linearGradient id="blue" x2="80%" y2="45%">
-      <stop stop-color="#001b57" stop-opacity=".65"/>
-      <stop offset="1" stop-color="#002077" stop-opacity="0"/>
+    <linearGradient id="sky" x2="68%" y2="100%">
+      <stop stop-color="#f7f7ff"/>
+      <stop offset=".65" stop-color="#dbdfff"/>
+      <stop offset="1" stop-color="#b2c1ff"/>
     </linearGradient>
-    <linearGradient id="shade" x1="50%" y1="0" x2="35%" y2="100%">
-      <stop stop-color="#00124a" stop-opacity=".28"/>
-      <stop offset="1" stop-color="#001443" stop-opacity=".9"/>
-    </linearGradient>
+    <radialGradient id="opal" cx="72%" cy="62%" r="54%">
+      <stop stop-color="#ffedf9"/>
+      <stop offset=".63" stop-color="#c9b7fd" stop-opacity=".62"/>
+      <stop offset="1" stop-color="#c3b1ff" stop-opacity="0"/>
+    </radialGradient>
   </defs>
-  <rect width="1280" height="640" fill="url(#blue)"/>
-  <rect width="1280" height="640" fill="url(#shade)"/>
-  <g fill="white">
-    <text transform="translate(54 169) skewX(-10)" font-family="Arial Black,Arial,sans-serif" font-size="139" letter-spacing="-6" font-weight="900">Codex Agent Kit</text>
-    <path d="M77 244h198l-9 33H68Z" fill="#ffdf34"/>
-    <text x="91" y="268" font-family="Arial,sans-serif" font-size="19" font-weight="900" fill="#001340">GPT-6.3 ASTRA</text>
-    <g font-family="Apple SD Gothic Neo,sans-serif" font-size="56" font-weight="800" letter-spacing="-2">
-      <text x="68" y="357">한국어 한 줄로</text>
-      <text x="68" y="421">움직이는 팀.</text>
+  <rect width="1280" height="640" fill="url(#sky)"/>
+  <rect width="1280" height="640" fill="url(#opal)"/>
+  <g fill="#111115">
+    <text x="48" y="166" font-family="Arial Black,Arial,sans-serif" font-size="138" letter-spacing="-5.4" font-weight="900">Codex Agent Kit</text>
+    <text x="62" y="290" font-family="Arial,sans-serif" font-size="22" font-weight="800">✳  GPT-6.3 Astra</text>
+    <g font-family="Apple SD Gothic Neo,sans-serif" font-size="54" font-weight="800" letter-spacing="-2">
+      <text x="58" y="368">한국어 한 줄로,</text>
+      <text x="58" y="430">스킬 선택부터 검증까지.</text>
     </g>
-    <text x="72" y="544" font-size="19" letter-spacing="1" font-family="Arial,sans-serif" font-weight="bold">54 SKILLS　 /　 3 AGENTS　 /　 ${total} CASES</text>
+    <text x="62" y="558" font-size="21" font-family="Arial,sans-serif" font-weight="bold">54 Skills　　 3 Agents　　 ${total} Cases</text>
   </g>
 </svg>`;
 // The light version uses translucent discs. Paint the far rim first, then the
@@ -86,10 +87,9 @@ async function render() {
   if (!process.argv.includes("--cover-only")) fs.writeFileSync("assets/routes-light.svg", daylight());
   if (process.argv.includes("--light-only")) return;
   const sharp = require("sharp");
-  const actor = await sharp("assets/scout.webp").resize(770)
-    .extract({left:0,top:0,width:770,height:505}).png().toBuffer();
-  await sharp("assets/city.webp").resize(1280,640)
-    .composite([{input:Buffer.from(svg)},{input:actor,left:510,top:135}])
+  const form = await sharp("assets/bloom.webp").resize(520).png().toBuffer();
+  await sharp(Buffer.from(svg))
+    .composite([{input:form,left:641,top:111}])
     .png().toFile("assets/cover.png");
   if (process.argv.includes("--cover-only")) return;
   const knot = '<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="-300 -300 600 600">'+rings+'</svg>';

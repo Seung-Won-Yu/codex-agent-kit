@@ -4,9 +4,9 @@
 
 한국어로 요청하면 필요한 스킬을 선택하고 결과까지 확인하는 개인 Codex 설정입니다. 단순한 수정은 바로 처리합니다. 권한과 작업 범위가 불명확하면 먼저 확인합니다.
 
-[세 에이전트 만나기](https://seung-won-yu.github.io/codex-agent-kit/) · [설치](#설치) · [전문 스킬과 Emil 23종](docs/specialists.md) · [실측 보고서](docs/evaluations/2026-12-22-final.md)
+[3D 커버 만들기](https://seung-won-yu.github.io/codex-agent-kit/#showroom) · [에이전트 살펴보기](https://seung-won-yu.github.io/codex-agent-kit/#agents) · [설치](#설치) · [전문 스킬과 Emil 23종](docs/specialists.md) · [실측 보고서](docs/evaluations/2026-12-22-final.md)
 
-[문의함 · 버튼 모션 · 안내서](https://seung-won-yu.github.io/codex-agent-kit/#showroom) · [과제별 토큰 비교](https://seung-won-yu.github.io/codex-agent-kit/#work-results) · [105건 라우팅 탐색](https://seung-won-yu.github.io/codex-agent-kit/?case=R81#routing) · [페이지 디자인과 검증 기록](.design/landing-v6/REVIEW.md)
+[문의함 · 버튼 모션 · 안내서](https://seung-won-yu.github.io/codex-agent-kit/#samples) · [과제별 토큰 비교](https://seung-won-yu.github.io/codex-agent-kit/#work-results) · [105건 라우팅 탐색](https://seung-won-yu.github.io/codex-agent-kit/?case=R81#routing) · [페이지 디자인과 검증 기록](.design/landing-v7/REVIEW.md)
 
 ## 실제 작업 10건으로 확인한 결과
 
@@ -208,6 +208,7 @@ Plugin만 설치하려면:
 │   ├── check-routing-work.py
 │   ├── check_routing_boundaries.py
 │   ├── compare_routing.py
+│   ├── render-forms.cjs
 │   └── render-cover.cjs
 ├── docs/
 ├── index.html

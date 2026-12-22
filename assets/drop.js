@@ -22,6 +22,7 @@
     }
     last = deck.pop();
     card = catalog[last];
+    $(".sticker-art img").src = "assets/" + ["bloom","knot","coil"][last%3] + ".webp";
     const example = window.KIT_RESULTS?.routes.find(route => route.primary === card.name);
     $("#draw-number").textContent = String(last + 1).padStart(2, "0") + " / " + catalog.length;
     $("#draw-category").textContent = card.category + " · " + card.scope;

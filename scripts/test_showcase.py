@@ -71,7 +71,7 @@ class ShowcaseTests(unittest.TestCase):
             self.assertTrue((ROOT / path).is_file(), path)
 
 
-    def test_crew_and_playground_shortcuts(self):
+    def test_studio_and_playground_shortcuts(self):
         page = Links()
         page.feed((ROOT / "index.html").read_text())
         self.assertEqual(page.samples, [("inbox", "true"), ("motion", "false"), ("guide", "false")])
@@ -87,18 +87,27 @@ class ShowcaseTests(unittest.TestCase):
         self.assertTrue(set(ids) <= {r["id"] for r in self.data["routes"]})
         self.assertIn('href="?case=R11#routing"', (ROOT / "index.html").read_text())
 
-    def test_scene_art(self):
-        city = (ROOT / "assets/city.webp").read_bytes()
-        self.assertEqual(city[8:12], b"WEBP")
-        self.assertLess(len(city), 250 * 1024)
-        for name in ("scout", "review", "check"):
+    def test_studio_assets_and_controls(self):
+        page = Links()
+        page.feed((ROOT / "index.html").read_text())
+        self.assertTrue({"assets/sculpt.js", "assets/studio.js", "assets/studio.css"} <= page.assets)
+        self.assertTrue({"object", "proof", "save-cover", "twist", "byline", "remix"} <= set(page.ids))
+        for name in ("bloom", "coil", "knot"):
             with self.subTest(asset=name):
-                data = (ROOT / "assets" / f"{name}.webp").read_bytes()
+                path = f"assets/{name}.webp"
+                self.assertIn(path, page.assets)
+                data = (ROOT / path).read_bytes()
                 self.assertEqual(data[8:16], b"WEBPVP8X")
                 self.assertTrue(data[20] & 0x10)
                 size = tuple(1 + int.from_bytes(data[i:i+3], "little") for i in (24, 27))
-                self.assertGreaterEqual(min(size), 1000)
-                self.assertLess(len(data), 500 * 1024)
+                self.assertEqual(size, (800, 800))
+                self.assertLess(len(data), 225 * 1024)
+
+    def test_studio_skills_link_to_measured_examples(self):
+        page = (ROOT / "index.html").read_text()
+        by_id = {r["id"]: r for r in self.data["routes"]}
+        for case in ("R54", "R69"):
+            self.assertIn(f'href="?case={case}#routing">{by_id[case]["primary"]}', page)
 
     def test_emil_references_stay_separate(self):
         import re

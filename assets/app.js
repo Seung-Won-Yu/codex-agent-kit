@@ -144,7 +144,7 @@ function updateThemeControl() {
   const isDark = root.dataset.theme === "dark";
   themeToggle.setAttribute("aria-pressed", String(isDark));
   themeToggle.setAttribute("aria-label", isDark ? "라이트 모드로 전환" : "다크 모드로 전환");
-  if (themeColor) themeColor.setAttribute("content", isDark ? "#090f24" : "#f7f8ff");
+  if (themeColor) themeColor.setAttribute("content", isDark ? "#111116" : "#f6f6fa");
 }
 
 updateThemeControl();
@@ -479,7 +479,7 @@ document.addEventListener("keydown", (event) => {
 const navLinks = Array.from(document.querySelectorAll('.topnav a[href^="#"]'));
 const navTargets = navLinks
   .map((link) => document.querySelector(link.getAttribute("href")))
-  .filter(Boolean);
+  .filter(Boolean).sort((a,b) => a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1);
 
 const menu = document.querySelector("#nav-toggle");
 const nav = document.querySelector(".topnav");
@@ -507,19 +507,7 @@ nav.addEventListener("click", event => {
     menu.focus({preventScroll: true});
   }
 });
-const chapters = Array.from(document.querySelectorAll(".chapter"));
 const cover = document.querySelector(".flight");
-function showChapter(target) {
-  const next = target?.closest(".chapter");
-  if (!next) return;
-  const swap = next.hidden;
-  chapters.forEach(chapter => chapter.hidden = chapter !== next);
-  if (swap && !reduceMotion.matches) {
-    next.getAnimations().forEach(animation => animation.cancel());
-    next.animate([{opacity:.45, transform:"translateY(9px)"},{opacity:1,transform:"none"}],
-      {duration:260,easing:"cubic-bezier(.16,.85,.26,1)"});
-  }
-}
 function rememberPage(hash, caseId) {
   const url = new URL(location.href);
   if (caseId) url.searchParams.set("case", caseId);
@@ -528,24 +516,25 @@ function rememberPage(hash, caseId) {
   if (url.href !== location.href) history.pushState(null, "", url);
 }
 function visit(target, instant = false) {
+  if (target.id === "samples") target.open = true;
   if (target.id === "routing") {
     const id = new URLSearchParams(location.search).get("case");
     if (id) target.dispatchEvent(new CustomEvent("route-request", {detail:id}));
   }
-  showChapter(target);
-  const focus = target.id === "showroom" ? target.querySelector("[data-sample][aria-pressed=true]") : target;
-  if (focus === target) target.tabIndex = -1;
-  focus.focus({preventScroll:true});
+  target.tabIndex = -1;
+  target.focus({preventScroll:true});
   target.scrollIntoView({behavior:instant || reduceMotion.matches ? "instant" : "smooth", block:"start"});
   updateReadingProgress();
 }
 function fromLocation() {
   const target = document.getElementById(location.hash.slice(1)) || document.getElementById("top");
-  if (!target.closest(".chapter")) showChapter(document.getElementById("agents"));
   if (location.hash || window.scrollY) visit(target,true);
 }
 function trackSection() {
-  const onCover = cover.getBoundingClientRect().bottom > 90;
+  const onCover = window.scrollY < 12;
+  if (window.scrollY < cover.offsetHeight) {
+    cover.style.setProperty("--lag", (reduceMotion.matches ? 0 : window.scrollY*.21) + "px");
+  }
   document.body.classList.toggle("at-cover",onCover);
   const current = !onCover && navTargets.filter(section => section.getClientRects().length &&
     section.getBoundingClientRect().top <= Math.max(120,window.innerHeight*.34)).at(-1);
@@ -561,13 +550,12 @@ function updateReadingProgress() {
   const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
   readingProgress.style.transform = "scaleX("+ratio+")";
 }
-showChapter(document.querySelector("#agents"));
 window.addEventListener("DOMContentLoaded",fromLocation);
 window.addEventListener("popstate",fromLocation);
 window.addEventListener("scroll",updateReadingProgress,{passive:true});
 window.addEventListener("resize",updateReadingProgress);
 new ResizeObserver(updateReadingProgress).observe(document.body);
-document.querySelectorAll('a[href^="#"], #mission-route').forEach(anchor => {
+document.querySelectorAll('a[href^="#"], #mission-route, .case-ref').forEach(anchor => {
   anchor.addEventListener("click", event => {
     if (anchor.origin !== location.origin || anchor.pathname !== location.pathname) return;
     const target = document.getElementById(anchor.hash.slice(1));
