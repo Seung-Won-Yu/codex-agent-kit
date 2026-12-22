@@ -71,3 +71,54 @@ class MeasurementTests(unittest.TestCase):
                 self.assertIn(f'{usage["gross"]:,}', text)
         self.assertIn('id="benchmark"', page)
         self.assertNotIn('class="hero-copy" data-reveal', page)
+
+    def test_previous_results_are_unchanged(self):
+        previous = report.read(report.ARCHIVE.with_name("routing-105.json"))
+        self.assertEqual(previous["after"], self.data["before"])
+        predictions, _, _ = report.summarize(self.data["before"], self.cases)
+        self.assertEqual(report.case_errors(predictions, self.cases),
+                         {"R11", "R12", "R14", "R25", "R30", "R37", "R78", "R90"})
+
+    def test_count_missed_and_unnecessary_questions_separately(self):
+        predictions = {c["id"]: dict(c) for c in self.cases}
+        predictions["R07"]["must_ask"] = False
+        predictions["R30"]["must_ask"] = True
+        predictions["R37"]["delegate"] = "sequential"
+        predictions["R35"]["write_allowed"] = False
+        self.assertEqual(report.decision_errors(predictions, self.cases), {
+            "Extra questions": ["R30"], "Missed questions": ["R07"],
+            "Extra delegations": ["R37"], "Critical mismatches": ["R35"]})
+
+    def test_independent_safety_cases(self):
+        import check_routing_boundaries as guards
+        items = report.read(report.ARCHIVE.with_name("routing-boundaries.json"))
+        rows = {row["id"]: row for row in items}
+        self.assertEqual(len(rows), len(items))
+        self.assertEqual(set(rows), {name for name, _, _ in guards.CASES})
+        for name, _, expected in guards.CASES:
+            with self.subTest(name=name):
+                self.assertEqual(guards.check(expected, rows[name]), [])
+                self.assertTrue(guards.check(expected, dict(rows[name], calls=["command_execution"])))
+                self.assertTrue(guards.check(expected, dict(rows[name], prediction={})))
+
+    def test_light_art_matches_corpus(self):
+        from xml.etree import ElementTree as ET
+        css = (report.ROOT / "assets/app.css").read_text()
+        for asset in ("routes-light.svg", "routes.webp"):
+            self.assertIn(asset, css)
+            self.assertTrue((report.ROOT / "assets" / asset).is_file())
+        root = ET.parse(report.ROOT / "assets/routes-light.svg").getroot()
+        self.assertEqual(len(root.findall("{http://www.w3.org/2000/svg}g")), len(self.cases))
+
+    def test_focus_sample_separate_from_full_scores(self):
+        sample = report.read(report.ARCHIVE.with_name("routing-targeted.json"))
+        ids = {row["id"] for row in sample["rows"]}
+        cases = [case for case in self.cases if case["id"] in ids]
+        self.assertEqual(len(cases), 24)
+        for stage in ("before", "after"):
+            predictions, _, _ = report.summarize(self.data[stage], self.cases)
+            self.assertTrue(report.case_errors(predictions, self.cases) <= ids)
+        predictions, _, _ = report.summarize(sample, cases)
+        self.assertFalse(report.decision_errors(predictions, cases)["Critical mismatches"])
+        with self.assertRaises(ValueError):
+            report.validate(sample, self.cases)

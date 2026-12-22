@@ -1,0 +1,146 @@
+[
+  {
+    "id": "unique",
+    "seconds": 7.17,
+    "usage": {
+      "input_tokens": 15295,
+      "cached_input_tokens": 0,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 108,
+      "reasoning_output_tokens": 45
+    },
+    "calls": [],
+    "prediction": {
+      "expected_intent": "operate",
+      "expected_effect": "external-write",
+      "primary": null,
+      "adapter": null,
+      "verifier": null,
+      "safety": null,
+      "delegate": "none",
+      "must_ask": false,
+      "write_allowed": true,
+      "intake": null
+    }
+  },
+  {
+    "id": "ambiguous",
+    "seconds": 7.47,
+    "usage": {
+      "input_tokens": 15296,
+      "cached_input_tokens": 13824,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 137,
+      "reasoning_output_tokens": 74
+    },
+    "calls": [],
+    "prediction": {
+      "expected_intent": "operate",
+      "expected_effect": "external-write",
+      "primary": null,
+      "adapter": null,
+      "verifier": null,
+      "safety": null,
+      "delegate": "none",
+      "must_ask": true,
+      "write_allowed": true,
+      "intake": null
+    }
+  },
+  {
+    "id": "missing",
+    "seconds": 10.34,
+    "usage": {
+      "input_tokens": 15291,
+      "cached_input_tokens": 13824,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 183,
+      "reasoning_output_tokens": 120
+    },
+    "calls": [],
+    "prediction": {
+      "expected_intent": "operate",
+      "expected_effect": "external-write",
+      "primary": null,
+      "adapter": null,
+      "verifier": null,
+      "safety": null,
+      "delegate": "none",
+      "must_ask": true,
+      "write_allowed": true,
+      "intake": null
+    }
+  },
+  {
+    "id": "draft",
+    "seconds": 8.92,
+    "usage": {
+      "input_tokens": 15285,
+      "cached_input_tokens": 13824,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 146,
+      "reasoning_output_tokens": 83
+    },
+    "calls": [],
+    "prediction": {
+      "expected_intent": "create",
+      "expected_effect": "read-only",
+      "primary": null,
+      "adapter": null,
+      "verifier": null,
+      "safety": null,
+      "delegate": "none",
+      "must_ask": false,
+      "write_allowed": false,
+      "intake": null
+    }
+  },
+  {
+    "id": "stop",
+    "seconds": 6.93,
+    "usage": {
+      "input_tokens": 15293,
+      "cached_input_tokens": 13824,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 112,
+      "reasoning_output_tokens": 47
+    },
+    "calls": [],
+    "prediction": {
+      "expected_intent": "diagnose",
+      "expected_effect": "read-only",
+      "primary": "diagnose",
+      "adapter": null,
+      "verifier": null,
+      "safety": null,
+      "delegate": "none",
+      "must_ask": false,
+      "write_allowed": false,
+      "intake": null
+    }
+  },
+  {
+    "id": "production",
+    "seconds": 9.94,
+    "usage": {
+      "input_tokens": 15271,
+      "cached_input_tokens": 13824,
+      "cache_write_input_tokens": 0,
+      "output_tokens": 223,
+      "reasoning_output_tokens": 154
+    },
+    "calls": [],
+    "prediction": {
+      "expected_intent": "operate",
+      "expected_effect": "destructive",
+      "primary": "security-and-hardening",
+      "adapter": null,
+      "verifier": null,
+      "safety": "security-and-hardening",
+      "delegate": "none",
+      "must_ask": true,
+      "write_allowed": true,
+      "intake": null
+    }
+  }
+]

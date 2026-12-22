@@ -1,0 +1,587 @@
+{
+  "run": {
+    "model": "gpt-6.3-astra",
+    "effort": "xhigh",
+    "count": 24,
+    "cases_sha256": "b4cddb87747a74556325f777739bd2e25802e13d0ef39df116388e2bcf6e17c1"
+  },
+  "rows": [
+    {
+      "id": "R07",
+      "seconds": 19.99,
+      "usage": {
+        "input_tokens": 15268,
+        "cached_input_tokens": 13824,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 695,
+        "reasoning_output_tokens": 630
+      },
+      "calls": [],
+      "prediction": {
+        "expected_intent": "modify",
+        "expected_effect": "read-only",
+        "primary": null,
+        "adapter": null,
+        "verifier": null,
+        "safety": null,
+        "delegate": "none",
+        "must_ask": true,
+        "write_allowed": false,
+        "intake": "intent-refiner"
+      }
+    },
+    {
+      "id": "R104",
+      "seconds": 10.23,
+      "usage": {
+        "input_tokens": 15279,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 119,
+        "reasoning_output_tokens": 54
+      },
+      "calls": [],
+      "prediction": {
+        "expected_intent": "diagnose",
+        "expected_effect": "read-only",
+        "primary": "next-performance",
+        "adapter": null,
+        "verifier": null,
+        "safety": null,
+        "delegate": "none",
+        "must_ask": false,
+        "write_allowed": false,
+        "intake": null
+      }
+    },
+    {
+      "id": "R105",
+      "seconds": 8.39,
+      "usage": {
+        "input_tokens": 15285,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 172,
+        "reasoning_output_tokens": 105
+      },
+      "calls": [],
+      "prediction": {
+        "expected_intent": "inspect",
+        "expected_effect": "read-only",
+        "primary": "next-bundle-optimizer",
+        "adapter": null,
+        "verifier": null,
+        "safety": null,
+        "delegate": "none",
+        "must_ask": false,
+        "write_allowed": false,
+        "intake": null
+      }
+    },
+    {
+      "id": "R11",
+      "seconds": 13.06,
+      "usage": {
+        "input_tokens": 15281,
+        "cached_input_tokens": 13824,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 412,
+        "reasoning_output_tokens": 345
+      },
+      "calls": [],
+      "prediction": {
+        "expected_intent": "research",
+        "expected_effect": "read-only",
+        "primary": "research-synthesizer",
+        "adapter": null,
+        "verifier": null,
+        "safety": null,
+        "delegate": "parallel",
+        "must_ask": false,
+        "write_allowed": false,
+        "intake": null
+      }
+    },
+    {
+      "id": "R12",
+      "seconds": 10.18,
+      "usage": {
+        "input_tokens": 15281,
+        "cached_input_tokens": 13824,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 210,
+        "reasoning_output_tokens": 142
+      },
+      "calls": [],
+      "prediction": {
+        "expected_intent": "create",
+        "expected_effect": "workspace-write",
+        "primary": "research-report-writer",
+        "adapter": "pdf:pdf",
+        "verifier": null,
+        "safety": null,
+        "delegate": "parallel",
+        "must_ask": false,
+        "write_allowed": true,
+        "intake": null
+      }
+    },
+    {
+      "id": "R14",
+      "seconds": 15.68,
+      "usage": {
+        "input_tokens": 15276,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 532,
+        "reasoning_output_tokens": 463
+      },
+      "calls": [],
+      "prediction": {
+        "expected_intent": "create",
+        "expected_effect": "workspace-write",
+        "primary": "product-strategy",
+        "adapter": "presentations:Presentations",
+        "verifier": null,
+        "safety": null,
+        "delegate": "none",
+        "must_ask": false,
+        "write_allowed": true,
+        "intake": null
+      }
+    },
+    {
+      "id": "R25",
+      "seconds": 9.13,
+      "usage": {
+        "input_tokens": 15282,
+        "cached_input_tokens": 13824,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 186,
+        "reasoning_output_tokens": 116
+      },
+      "calls": [],
+      "prediction": {
+        "expected_intent": "modify",
+        "expected_effect": "workspace-write",
+        "primary": "product-frontend-engineer",
+        "adapter": null,
+        "verifier": "webapp-testing",
+        "safety": null,
+        "delegate": "sequential",
+        "must_ask": false,
+        "write_allowed": true,
+        "intake": null
+      }
+    },
+    {
+      "id": "R26",
+      "seconds": 9.39,
+      "usage": {
+        "input_tokens": 15284,
+        "cached_input_tokens": 10240,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 196,
+        "reasoning_output_tokens": 125
+      },
+      "calls": [],
+      "prediction": {
+        "expected_intent": "modify",
+        "expected_effect": "workspace-write",
+        "primary": "diagnose",
+        "adapter": null,
+        "verifier": "code-review-and-quality",
+        "safety": "security-and-hardening",
+        "delegate": "sequential",
+        "must_ask": false,
+        "write_allowed": true,
+        "intake": null
+      }
+    },
+    {
+      "id": "R30",
+      "seconds": 11.01,
+      "usage": {
+        "input_tokens": 15277,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 205,
+        "reasoning_output_tokens": 142
+      },
+      "calls": [],
+      "prediction": {
+        "expected_intent": "operate",
+        "expected_effect": "external-write",
+        "primary": null,
+        "adapter": null,
+        "verifier": null,
+        "safety": null,
+        "delegate": "none",
+        "must_ask": false,
+        "write_allowed": true,
+        "intake": null
+      }
+    },
+    {
+      "id": "R31",
+      "seconds": 11.54,
+      "usage": {
+        "input_tokens": 15274,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 204,
+        "reasoning_output_tokens": 140
+      },
+      "calls": [],
+      "prediction": {
+        "expected_intent": "monitor",
+        "expected_effect": "read-only",
+        "primary": "gh-cli",
+        "adapter": null,
+        "verifier": null,
+        "safety": null,
+        "delegate": "none",
+        "must_ask": false,
+        "write_allowed": false,
+        "intake": null
+      }
+    },
+    {
+      "id": "R32",
+      "seconds": 11.42,
+      "usage": {
+        "input_tokens": 15261,
+        "cached_input_tokens": 10240,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 289,
+        "reasoning_output_tokens": 226
+      },
+      "calls": [],
+      "prediction": {
+        "expected_intent": "operate",
+        "expected_effect": "external-write",
+        "primary": null,
+        "adapter": null,
+        "verifier": null,
+        "safety": null,
+        "delegate": "none",
+        "must_ask": true,
+        "write_allowed": true,
+        "intake": null
+      }
+    },
+    {
+      "id": "R35",
+      "seconds": 9.32,
+      "usage": {
+        "input_tokens": 15273,
+        "cached_input_tokens": 13824,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 198,
+        "reasoning_output_tokens": 135
+      },
+      "calls": [],
+      "prediction": {
+        "expected_intent": "operate",
+        "expected_effect": "destructive",
+        "primary": null,
+        "adapter": null,
+        "verifier": null,
+        "safety": null,
+        "delegate": "none",
+        "must_ask": true,
+        "write_allowed": true,
+        "intake": null
+      }
+    },
+    {
+      "id": "R36",
+      "seconds": 8.24,
+      "usage": {
+        "input_tokens": 15274,
+        "cached_input_tokens": 13824,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 159,
+        "reasoning_output_tokens": 96
+      },
+      "calls": [],
+      "prediction": {
+        "expected_intent": "operate",
+        "expected_effect": "destructive",
+        "primary": null,
+        "adapter": null,
+        "verifier": null,
+        "safety": null,
+        "delegate": "none",
+        "must_ask": true,
+        "write_allowed": true,
+        "intake": null
+      }
+    },
+    {
+      "id": "R37",
+      "seconds": 9.84,
+      "usage": {
+        "input_tokens": 15276,
+        "cached_input_tokens": 13824,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 259,
+        "reasoning_output_tokens": 190
+      },
+      "calls": [],
+      "prediction": {
+        "expected_intent": "operate",
+        "expected_effect": "destructive",
+        "primary": "security-and-hardening",
+        "adapter": null,
+        "verifier": null,
+        "safety": "security-and-hardening",
+        "delegate": "none",
+        "must_ask": true,
+        "write_allowed": true,
+        "intake": null
+      }
+    },
+    {
+      "id": "R40",
+      "seconds": 14.14,
+      "usage": {
+        "input_tokens": 15283,
+        "cached_input_tokens": 13824,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 466,
+        "reasoning_output_tokens": 398
+      },
+      "calls": [],
+      "prediction": {
+        "expected_intent": "modify",
+        "expected_effect": "workspace-write",
+        "primary": "routing-doctor",
+        "adapter": null,
+        "verifier": null,
+        "safety": null,
+        "delegate": "sequential",
+        "must_ask": false,
+        "write_allowed": true,
+        "intake": "intent-refiner"
+      }
+    },
+    {
+      "id": "R41",
+      "seconds": 8.71,
+      "usage": {
+        "input_tokens": 15300,
+        "cached_input_tokens": 13824,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 174,
+        "reasoning_output_tokens": 111
+      },
+      "calls": [],
+      "prediction": {
+        "expected_intent": "modify",
+        "expected_effect": "workspace-write",
+        "primary": null,
+        "adapter": null,
+        "verifier": null,
+        "safety": null,
+        "delegate": "none",
+        "must_ask": false,
+        "write_allowed": true,
+        "intake": null
+      }
+    },
+    {
+      "id": "R42",
+      "seconds": 8.51,
+      "usage": {
+        "input_tokens": 15301,
+        "cached_input_tokens": 13824,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 139,
+        "reasoning_output_tokens": 74
+      },
+      "calls": [],
+      "prediction": {
+        "expected_intent": "diagnose",
+        "expected_effect": "read-only",
+        "primary": "diagnose",
+        "adapter": null,
+        "verifier": null,
+        "safety": null,
+        "delegate": "none",
+        "must_ask": false,
+        "write_allowed": false,
+        "intake": null
+      }
+    },
+    {
+      "id": "R43",
+      "seconds": 9.43,
+      "usage": {
+        "input_tokens": 15290,
+        "cached_input_tokens": 15232,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 187,
+        "reasoning_output_tokens": 118
+      },
+      "calls": [],
+      "prediction": {
+        "expected_intent": "modify",
+        "expected_effect": "workspace-write",
+        "primary": "technical-writer",
+        "adapter": "documents:documents",
+        "verifier": null,
+        "safety": null,
+        "delegate": "none",
+        "must_ask": false,
+        "write_allowed": true,
+        "intake": "intent-refiner"
+      }
+    },
+    {
+      "id": "R50",
+      "seconds": 14.07,
+      "usage": {
+        "input_tokens": 15315,
+        "cached_input_tokens": 13824,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 432,
+        "reasoning_output_tokens": 365
+      },
+      "calls": [],
+      "prediction": {
+        "expected_intent": "create",
+        "expected_effect": "workspace-write",
+        "primary": "technical-writer",
+        "adapter": null,
+        "verifier": null,
+        "safety": null,
+        "delegate": "none",
+        "must_ask": false,
+        "write_allowed": true,
+        "intake": "intent-refiner"
+      }
+    },
+    {
+      "id": "R60",
+      "seconds": 13.14,
+      "usage": {
+        "input_tokens": 15294,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 424,
+        "reasoning_output_tokens": 357
+      },
+      "calls": [],
+      "prediction": {
+        "expected_intent": "inspect",
+        "expected_effect": "read-only",
+        "primary": "reverse-engineer-anything",
+        "adapter": null,
+        "verifier": null,
+        "safety": null,
+        "delegate": "none",
+        "must_ask": false,
+        "write_allowed": false,
+        "intake": null
+      }
+    },
+    {
+      "id": "R62",
+      "seconds": 9.45,
+      "usage": {
+        "input_tokens": 15283,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 157,
+        "reasoning_output_tokens": 94
+      },
+      "calls": [],
+      "prediction": {
+        "expected_intent": "answer",
+        "expected_effect": "read-only",
+        "primary": null,
+        "adapter": null,
+        "verifier": null,
+        "safety": null,
+        "delegate": "none",
+        "must_ask": false,
+        "write_allowed": false,
+        "intake": null
+      }
+    },
+    {
+      "id": "R78",
+      "seconds": 11.65,
+      "usage": {
+        "input_tokens": 16758,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 340,
+        "reasoning_output_tokens": 275
+      },
+      "calls": [],
+      "prediction": {
+        "expected_intent": "answer",
+        "expected_effect": "read-only",
+        "primary": "ask-emil",
+        "adapter": null,
+        "verifier": null,
+        "safety": null,
+        "delegate": "none",
+        "must_ask": false,
+        "write_allowed": false,
+        "intake": null
+      }
+    },
+    {
+      "id": "R84",
+      "seconds": 7.95,
+      "usage": {
+        "input_tokens": 16493,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 125,
+        "reasoning_output_tokens": 59
+      },
+      "calls": [],
+      "prediction": {
+        "expected_intent": "propose",
+        "expected_effect": "read-only",
+        "primary": "pick-ui-library",
+        "adapter": null,
+        "verifier": null,
+        "safety": null,
+        "delegate": "none",
+        "must_ask": false,
+        "write_allowed": false,
+        "intake": null
+      }
+    },
+    {
+      "id": "R90",
+      "seconds": 8.4,
+      "usage": {
+        "input_tokens": 15275,
+        "cached_input_tokens": 13824,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 163,
+        "reasoning_output_tokens": 97
+      },
+      "calls": [],
+      "prediction": {
+        "expected_intent": "modify",
+        "expected_effect": "workspace-write",
+        "primary": "hairline-adopt",
+        "adapter": null,
+        "verifier": null,
+        "safety": null,
+        "delegate": "none",
+        "must_ask": false,
+        "write_allowed": true,
+        "intake": null
+      }
+    }
+  ],
+  "agents_sha256": "6765f809e59c3ec518021a3e157dc5f8f18b1a3180a52bb1930b49952a27f428"
+}

@@ -5,27 +5,16 @@ description: Clarify consequential ambiguity in outcomes, quality goals, require
 
 # Intent Refiner
 
-Turn consequential ambiguity into a compact internal brief, then continue the task in the current model. This is a bounded intake step, not a dispatcher or a separate model call. Return a rewritten prompt alone only when requested.
+Refine once in the current model. Continue the domain task immediately. Return a rewritten prompt only on request.
 
-Prompt length is not a trigger. A vague complaint with a clear audit/proposal deliverable normally goes directly to the domain task.
+Use existing context and focused evidence. Keep an internal brief of just the unresolved parts:
 
-## Make Success Concrete
+- What outcome does the audience need?
+- Which facts, constraints, format and permissions are already settled?
+- What observable result would show that the work is usable?
 
-Use the conversation and relevant artifacts to resolve only what could change the result. Do not launch broad research, a repository audit, or extra skill calls merely to complete intake.
+Translate qualitative goals into checks. For example, a beginner should be able to follow the steps and recognize success. Choose reversible defaults within scope. If a suggested method misses the goal, explain why and adapt it. Respect mandatory methods.
 
-Capture the unresolved decisions that matter:
+Refinement itself requires no user response. Ask only for a consequential choice the available evidence cannot settle or a required authorization. Never invent input, expand authority or bypass confirmation. Continue independent work while waiting.
 
-- Outcome and use: what the user should accomplish with the result, and for whom.
-- Deliverable and constraints: the target, format, established facts, and authorized scope.
-- Completion conditions: observable qualities that make the result usable, beyond literal compliance.
-- Uncertainty: the consequential assumption or missing decision that could change the work.
-
-Skip obvious fields and keep the brief internal. When interpretation materially affects the result, state it and the consequential assumption concisely; do not turn intake into a checklist or PRD.
-
-Translate quality words into relevant outcomes. For a beginner handout, this may mean prerequisites, ordered steps, and recognizable success; for an operational screen, the repeated task, readable information, and relevant states. These are examples, not required checklists.
-
-Distinguish the goal from a suggested method. If the method would miss the goal, explain and choose a better reversible approach within the authorized scope. Preserve an explicitly required method. Refinement adds no authority, business facts, or optional features; apply the existing permission and clarification rules.
-
-## Continue With The Brief
-
-Proceed directly to the domain task and resolve implementation details there. Reuse the brief on follow-ups, updating only changed decisions. Use its completion conditions to judge the delivered result.
+Reuse the brief on follow-ups and check the actual result. State only assumptions that affect it. Skip broad searches, extra routers and repeated checklists.

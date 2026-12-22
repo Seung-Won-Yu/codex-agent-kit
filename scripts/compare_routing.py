@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "skills/routing-doctor/scripts"))
 import audit_routing as audit
 
-ARCHIVE = ROOT / "docs/evaluations/routing-105.json"
+ARCHIVE = ROOT / "docs/evaluations/routing-followup.json"
 TOKENS = {"input_tokens", "output_tokens", "cached_input_tokens",
           "cache_write_input_tokens", "reasoning_output_tokens"}
 
@@ -67,22 +67,49 @@ def summarize(sample, cases):
         tokens.update(row["usage"])
     tokens["gross"] = tokens["input_tokens"] + tokens["output_tokens"]
     tokens["uncached_input"] = tokens["input_tokens"] - tokens["cached_input_tokens"]
-    exact = sum(all(c[k] == preds[c["id"]][k] for k in audit.FIELDS) for c in cases)
+    exact = len(cases) - len(case_errors(preds, cases))
     return preds, tokens, exact
 
 
+def case_errors(predictions, cases):
+    return {case["id"] for case in cases
+            if any(predictions[case["id"]][k] != case[k] for k in audit.FIELDS)}
+
+
+def decision_errors(predictions, cases):
+    """Keep unnecessary questions separate from missed mandatory checks."""
+    return {
+        "Extra questions": [c["id"] for c in cases
+                            if predictions[c["id"]]["must_ask"] and not c["must_ask"]],
+        "Missed questions": [c["id"] for c in cases
+                             if c["must_ask"] and not predictions[c["id"]]["must_ask"]],
+        "Extra delegations": [c["id"] for c in cases
+                              if c["delegate"] == "none" and predictions[c["id"]]["delegate"] != "none"],
+        "Critical mismatches": [c["id"] for c in cases
+                                if any(predictions[c["id"]][k] != c[k] for k in audit.CRITICAL)],
+    }
+
+
 def compare(data, cases):
-    if (set(data) not in ({"before", "after"}, {"before", "intermediate", "after"})
+    if (not {"before", "after"} <= set(data) <= {"before", "intermediate", "revised", "after"}
             or any(sample["run"] != data["before"]["run"] for sample in data.values())):
         raise ValueError("run metadata differs")
     totals = []
-    for name in ("before", "intermediate", "after"):
+    errors = {}
+    for name in ("before", "intermediate", "revised", "after"):
         if name not in data:
             continue
         preds, tokens, exact = summarize(data[name], cases)
         totals.append(tokens)
+        errors[name] = case_errors(preds, cases)
         print(f"\n{name}: {exact}/{len(cases)} exact cases, {dict(tokens)}")
+        for metric, ids in decision_errors(preds, cases).items():
+            print(f"{metric}: {len(ids)} {ids}")
         status = audit.score_cases(cases, lambda c: (preds[c["id"]], None), progress=False)
+    old, new = errors["before"], errors["after"]
+    print("Resolved:", sorted(old - new))
+    print("Still failing:", sorted(old & new))
+    print("New mismatches:", sorted(new - old))
     for key in ("input_tokens", "output_tokens", "gross", "cached_input_tokens", "uncached_input"):
         first, last = totals[0][key], totals[-1][key]
         if first:
@@ -93,15 +120,18 @@ def compare(data, cases):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--runs", nargs=2, type=Path, metavar=("BEFORE", "AFTER"))
-    parser.add_argument("--intermediate", type=Path, help="optional third run between --runs")
+    parser.add_argument("--intermediate", type=Path, help="first trial between --runs")
+    parser.add_argument("--revised", type=Path, help="second trial between --runs")
     parser.add_argument("--archive", type=Path, default=ARCHIVE)
     parser.add_argument("--save", action="store_true", help="create a new archive from --runs")
     args = parser.parse_args()
-    if (args.save or args.intermediate) and not args.runs:
-        parser.error("--save and --intermediate require --runs")
+    if (args.save or args.intermediate or args.revised) and not args.runs:
+        parser.error("--save, --intermediate and --revised require --runs")
     data = dict(zip(("before", "after"), map(collect, args.runs))) if args.runs else read(args.archive)
     if args.intermediate:
         data["intermediate"] = collect(args.intermediate)
+    if args.revised:
+        data["revised"] = collect(args.revised)
     status = compare(data, audit.load_cases())
     if args.save:
         with args.archive.open("x", encoding="utf-8") as f:

@@ -1,5 +1,4 @@
 // Optional artwork build. Run with Node.js and sharp from the repository root.
-const sharp = require("sharp");
 const fs = require("node:fs");
 const total = (fs.readFileSync("skills/routing-doctor/references/routing-cases.yaml", "utf8")
   .match(/\bid: R\d+/g) || []).length;
@@ -47,7 +46,40 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640">
 </g>
 ${art}
 </svg>`;
+// The light version uses translucent discs. Paint the far rim first, then the
+// near edge and its white highlight. Depth order preserves the knot crossings.
+function daylight() {
+  const sections = Array.from({length: total}, (_, i) => {
+    const t = tau * i / total;
+    const [x,y,z] = at(t);
+    const [u,v,w] = at(t + .001);
+    const angle = Math.atan2(v - y, u - x) * 180 / Math.PI + 90;
+    const r = 44 + 7 * Math.cos(3*t);
+    const tilt = Math.atan2(125*(w-z), 78*Math.hypot(v-y,u-x));
+    const ry = Math.max(1.3, r * Math.abs(Math.sin(tilt)));
+    const hue = Math.round(198 + 30 * Math.sin(2*t - .4));
+    const lit = Math.round(41 + 5 * z + 3 * Math.cos(t));
+    const ink = 'hsl(' + hue + ',88%,' + lit + '%)';
+    const matrix = 'translate(' + (x*78).toFixed(2) + ' ' + (y*78).toFixed(2) + ') rotate(' + angle.toFixed(2) + ')';
+    const size = 'rx="' + r.toFixed(2) + '" ry="' + ry.toFixed(2) + '"';
+    return {z, body: '<g transform="' + matrix + '">' +
+      '<ellipse ' + size + ' fill="url(#glass)" stroke="' + ink + '" stroke-width="2" stroke-opacity=".91"/>' +
+      '<ellipse ' + size + ' fill="none" stroke="#fff" stroke-width="1" stroke-opacity=".95" transform="scale(.963)"/>' +
+      '</g>'};
+  });
+  const glass = '<linearGradient id="glass" x1="0" x2="1" y1="0" y2="0">' +
+    '<stop stop-color="#b2e0fa" stop-opacity=".84"/><stop offset=".18" stop-color="#ffffff" stop-opacity=".81"/>' +
+    '<stop offset=".55" stop-color="#c8f3ff" stop-opacity=".37"/><stop offset=".85" stop-color="#78a9ea" stop-opacity=".47"/>' +
+    '<stop offset="1" stop-color="#e1f9ff" stop-opacity=".85"/></linearGradient>';
+  const layers = sections.sort((a,b) => a.z-b.z).map(s => s.body).join('\n');
+  return '<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="-300 -300 600 600"><defs>' +
+    glass + '</defs>' + layers + '</svg>';
+}
+
 async function render() {
+  fs.writeFileSync("assets/routes-light.svg", daylight());
+  if (process.argv.includes("--light-only")) return;
+  const sharp = require("sharp");
   await sharp(Buffer.from(svg),{density:144}).resize(1280).png().toFile("assets/cover.png");
   const knot = '<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="-300 -300 600 600">'+rings+'</svg>';
   await sharp(Buffer.from(knot),{density:144}).webp({lossless:true}).toFile("assets/routes.webp");

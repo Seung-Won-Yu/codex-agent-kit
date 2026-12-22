@@ -55,7 +55,7 @@
         }
       </style>
     </noscript>
-    <link rel="stylesheet" href="assets/app.css?v=kit-routes-v3" />
+    <link rel="stylesheet" href="assets/app.css?v=kit-daylight-v1" />
   </head>
   <body>
     <a class="skip-link" href="#main-content">본문으로 건너뛰기</a>
@@ -136,7 +136,7 @@
           </div>
         </div>
         <figure class="hero-figure">
-          <img src="assets/routes.webp" width="1200" height="1200" fetchpriority="high" alt="한국어 요청 하나당 고리 하나로 구성한 105개의 연결 고리" />
+          <div class="route-art" role="img" aria-label="한국어 요청 105건을 고리 하나씩으로 표현한 매듭"></div>
           <figcaption>105 REQUESTS &nbsp; / &nbsp; 03 AGENTS</figcaption>
         </figure>
         <div class="hero-readout" aria-label="요청 처리 핵심 단계" data-reveal>
@@ -221,14 +221,14 @@
           <table aria-label="AGENTS.md 변경 전후 분류 결과">
             <thead><tr><th scope="col">측정 항목</th><th scope="col">변경 전</th><th scope="col">변경 후</th></tr></thead>
             <tbody>
-              <tr><th scope="row">담당 스킬 일치</th><td>95 / 105</td><td>105 / 105</td></tr>
-              <tr><th scope="row">10개 항목 모두 일치</th><td>77 / 105</td><td>97 / 105</td></tr>
-              <tr><th scope="row">입력 + 출력 토큰</th><td>1,685,963</td><td>1,654,062</td></tr>
+              <tr><th scope="row">담당 스킬 일치</th><td>105 / 105</td><td>104 / 105</td></tr>
+              <tr><th scope="row">10개 항목 모두 일치</th><td>97 / 105</td><td>101 / 105</td></tr>
+              <tr><th scope="row">입력 + 출력 토큰</th><td>1,654,062</td><td>1,645,746</td></tr>
             </tbody>
           </table>
-          <p class="bench-caption">캐시를 포함한 분류 토큰이 1.89% 줄었습니다. 추가 질문과 작업 위임 기준은 미달했습니다.</p>
-          <a href="https://github.com/Seung-Won-Yu/codex-agent-kit/blob/main/docs/evaluations/2026-12-22-full.md">실측 보고서 ↗</a>
-          <a href="https://github.com/Seung-Won-Yu/codex-agent-kit/blob/main/docs/evaluations/routing-105.json">분류 데이터 ↗</a>
+          <p class="bench-caption">전체 검사에서 토큰은 0.50% 줄었고 질문 정밀도는 83.3%로 기준에 미달했습니다. 이후 보완한 설정은 별도 검사 24건 중 23건이 일치했습니다.</p>
+          <a href="https://github.com/Seung-Won-Yu/codex-agent-kit/blob/main/docs/evaluations/2026-12-22-followup.md">실측 보고서 ↗</a>
+          <a href="https://github.com/Seung-Won-Yu/codex-agent-kit/blob/main/docs/evaluations/routing-followup.json">분류 데이터 ↗</a>
         </div>
       </section>
 
@@ -477,6 +477,6 @@ codex --profile xhigh</code></pre>
       </nav>
     </footer>
     <script src="assets/skills.js?v=catalog-v5"></script>
-    <script src="assets/app.js?v=kit-routes-v3"></script>
+    <script src="assets/app.js?v=kit-daylight-v1"></script>
   </body>
 </html>
