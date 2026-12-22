@@ -112,6 +112,13 @@
   };
   function select(route) {
     active = route;
+    if (location.hash === "#routing") {
+      const url = new URL(location.href);
+      if (url.searchParams.get("case") !== route.id) {
+        url.searchParams.set("case", route.id);
+        history.replaceState(null, "", url);
+      }
+    }
     get("#knot").dataset.selected = routes.indexOf(route);
     share.textContent = route.id + " 링크 복사";
     link.hidden = true;
@@ -179,6 +186,13 @@
     }
   });
   knot.addEventListener("pick-route", event => select(routes[event.detail]));
+  get("#routing").addEventListener("route-request", event => {
+    const route = routes.find(r => r.id === event.detail);
+    if (!route) return;
+    active = route;
+    search.value = "";
+    get("[data-filter-route=all]").click();
+  });
   get("#routing").hidden = false;
   showRoutes();
 })();

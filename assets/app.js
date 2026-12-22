@@ -144,7 +144,7 @@ function updateThemeControl() {
   const isDark = root.dataset.theme === "dark";
   themeToggle.setAttribute("aria-pressed", String(isDark));
   themeToggle.setAttribute("aria-label", isDark ? "라이트 모드로 전환" : "다크 모드로 전환");
-  if (themeColor) themeColor.setAttribute("content", isDark ? "#151618" : "#f8f8f6");
+  if (themeColor) themeColor.setAttribute("content", isDark ? "#090f24" : "#f7f8ff");
 }
 
 updateThemeControl();
@@ -318,7 +318,8 @@ const sectionSearchItems = Array.from(document.querySelectorAll("section[id]")).
   };
 });
 
-const agentSearchItems = Array.from(document.querySelectorAll(".layer-item")).map((item) => ({
+const agentSearchItems = Array.from(document.querySelectorAll(".layer-item")).map((item, pilot) => ({
+  pilot,
   type: "에이전트",
   title: item.querySelector("h3")?.textContent.trim() || "Agent",
   description: item.querySelector("dd")?.textContent.trim() || "전문 에이전트 역할",
@@ -414,9 +415,10 @@ function renderSiteSearchResults() {
       searchDialog?.close();
       const target = document.querySelector(item.target);
       if (target) {
-        target.tabIndex = -1;
-        target.focus({preventScroll:true});
-        target.scrollIntoView({behavior:reduceMotion.matches ? "instant" : "smooth", block:"start"});
+        if (item.pilot != null) document.querySelectorAll("[data-pilot]")[item.pilot].click();
+        const section = target.closest("section[id]:not(.catalog-grid section)");
+        if (section) rememberPage("#" + section.id);
+        visit(target);
       }
     });
     siteSearchResults.append(button);
@@ -505,12 +507,48 @@ nav.addEventListener("click", event => {
     menu.focus({preventScroll: true});
   }
 });
-let activeSection;
+const chapters = Array.from(document.querySelectorAll(".chapter"));
+const cover = document.querySelector(".flight");
+function showChapter(target) {
+  const next = target?.closest(".chapter");
+  if (!next) return;
+  const swap = next.hidden;
+  chapters.forEach(chapter => chapter.hidden = chapter !== next);
+  if (swap && !reduceMotion.matches) {
+    next.getAnimations().forEach(animation => animation.cancel());
+    next.animate([{opacity:.45, transform:"translateY(9px)"},{opacity:1,transform:"none"}],
+      {duration:260,easing:"cubic-bezier(.16,.85,.26,1)"});
+  }
+}
+function rememberPage(hash, caseId) {
+  const url = new URL(location.href);
+  if (caseId) url.searchParams.set("case", caseId);
+  else url.searchParams.delete("case");
+  url.hash = hash;
+  if (url.href !== location.href) history.pushState(null, "", url);
+}
+function visit(target, instant = false) {
+  if (target.id === "routing") {
+    const id = new URLSearchParams(location.search).get("case");
+    if (id) target.dispatchEvent(new CustomEvent("route-request", {detail:id}));
+  }
+  showChapter(target);
+  const focus = target.id === "showroom" ? target.querySelector("[data-sample][aria-pressed=true]") : target;
+  if (focus === target) target.tabIndex = -1;
+  focus.focus({preventScroll:true});
+  target.scrollIntoView({behavior:instant || reduceMotion.matches ? "instant" : "smooth", block:"start"});
+  updateReadingProgress();
+}
+function fromLocation() {
+  const target = document.getElementById(location.hash.slice(1)) || document.getElementById("top");
+  if (!target.closest(".chapter")) showChapter(document.getElementById("agents"));
+  if (location.hash || window.scrollY) visit(target,true);
+}
 function trackSection() {
-  const line = Math.min(window.innerHeight * .32, 260);
-  const current = navTargets.filter(section => !section.hidden && section.getBoundingClientRect().top <= line).at(-1);
-  if (activeSection === current) return;
-  activeSection = current;
+  const onCover = cover.getBoundingClientRect().bottom > 90;
+  document.body.classList.toggle("at-cover",onCover);
+  const current = !onCover && navTargets.filter(section => section.getClientRects().length &&
+    section.getBoundingClientRect().top <= Math.max(120,window.innerHeight*.34)).at(-1);
   for (const link of navLinks) {
     if (current && link.hash === "#" + current.id) link.setAttribute("aria-current", "location");
     else link.removeAttribute("aria-current");
@@ -519,30 +557,24 @@ function trackSection() {
 
 function updateReadingProgress() {
   trackSection();
-  if (!readingProgress) return;
   const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
   const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
-  readingProgress.style.transform = `scaleX(${ratio})`;
+  readingProgress.style.transform = "scaleX("+ratio+")";
 }
-
-updateReadingProgress();
-window.addEventListener("scroll", updateReadingProgress, { passive: true });
-window.addEventListener("resize", updateReadingProgress);
-
-document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
-  anchor.addEventListener("click", (event) => {
-    if (!anchor.getAttribute("href").startsWith("#")) return;
-    const target = document.querySelector(anchor.getAttribute("href"));
+showChapter(document.querySelector("#agents"));
+window.addEventListener("DOMContentLoaded",fromLocation);
+window.addEventListener("popstate",fromLocation);
+window.addEventListener("scroll",updateReadingProgress,{passive:true});
+window.addEventListener("resize",updateReadingProgress);
+new ResizeObserver(updateReadingProgress).observe(document.body);
+document.querySelectorAll('a[href^="#"], #mission-route').forEach(anchor => {
+  anchor.addEventListener("click", event => {
+    if (anchor.origin !== location.origin || anchor.pathname !== location.pathname) return;
+    const target = document.getElementById(anchor.hash.slice(1));
     if (!target || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
-    if (location.hash !== anchor.hash) history.pushState(null, "", anchor.hash);
-    if (target.id === "showroom") {
-      target.querySelector("[data-sample][aria-pressed=true]").focus({preventScroll:true});
-    } else {
-      target.tabIndex = -1;
-      target.focus({preventScroll:true});
-    }
-    target.scrollIntoView({ behavior: reduceMotion.matches ? "instant" : "smooth", block: "start" });
+    rememberPage(anchor.hash, new URLSearchParams(anchor.search).get("case"));
+    visit(target);
   });
 });
 

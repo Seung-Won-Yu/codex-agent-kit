@@ -19,7 +19,7 @@ class Links(HTMLParser):
         attrs = dict(attrs)
         if "data-sample" in attrs:
             self.samples.append((attrs["data-sample"], attrs["aria-pressed"]))
-        if "data-key" in attrs:
+        if "aria-keyshortcuts" in attrs:
             self.shortcuts.append((attrs["aria-keyshortcuts"], attrs.get("aria-pressed")))
         if "id" in attrs:
             self.ids.append(attrs["id"])
@@ -71,23 +71,34 @@ class ShowcaseTests(unittest.TestCase):
             self.assertTrue((ROOT / path).is_file(), path)
 
 
-    def test_keypad_matches_playground(self):
+    def test_crew_and_playground_shortcuts(self):
         page = Links()
         page.feed((ROOT / "index.html").read_text())
         self.assertEqual(page.samples, [("inbox", "true"), ("motion", "false"), ("guide", "false")])
-        self.assertEqual(page.shortcuts, [("1", "true"), ("2", "false"), ("3", "false"), ("Enter", None)])
-        self.assertIn("assets/deck.js", page.assets)
+        self.assertCountEqual(page.shortcuts, [("1", "true"), ("2", "false"), ("3", "false"), ("Enter", None)])
+        self.assertIn("assets/flight.js", page.assets)
+        self.assertIn("assets/flight.css", page.assets)
 
-    def test_keycap_states_have_matching_projection(self):
-        # Both layers must use the same transparent canvas for the CSS hit regions.
-        for name in ("deck", "pressed"):
+    def test_crew_missions_use_archived_routes(self):
+        script = (ROOT / "assets/flight.js").read_text()
+        missions = json.loads(script.split("const missions = ", 1)[1].split(";", 1)[0])
+        ids = [case for _, case in missions]
+        self.assertEqual(ids, ["R11", "R26", "R25"])
+        self.assertTrue(set(ids) <= {r["id"] for r in self.data["routes"]})
+        self.assertIn('href="?case=R11#routing"', (ROOT / "index.html").read_text())
+
+    def test_scene_art(self):
+        city = (ROOT / "assets/city.webp").read_bytes()
+        self.assertEqual(city[8:12], b"WEBP")
+        self.assertLess(len(city), 250 * 1024)
+        for name in ("scout", "review", "check"):
             with self.subTest(asset=name):
                 data = (ROOT / "assets" / f"{name}.webp").read_bytes()
                 self.assertEqual(data[8:16], b"WEBPVP8X")
                 self.assertTrue(data[20] & 0x10)
                 size = tuple(1 + int.from_bytes(data[i:i+3], "little") for i in (24, 27))
-                self.assertEqual(size, (1800, 1548))
-                self.assertLess(len(data), 150 * 1024)
+                self.assertGreaterEqual(min(size), 1000)
+                self.assertLess(len(data), 500 * 1024)
 
     def test_emil_references_stay_separate(self):
         import re

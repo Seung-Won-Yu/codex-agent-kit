@@ -217,6 +217,7 @@
   document.addEventListener("visibilitychange",wake);
   new IntersectionObserver(([entry])=>{inView=entry.isIntersecting;wake();}).observe(canvas);
   new ResizeObserver(resize).observe(canvas);
+  new MutationObserver(wake).observe(canvas,{attributes:true,attributeFilter:["data-selected"]});
   new MutationObserver(wake).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
   const label = canvas.getAttribute("aria-label");
   canvas.onwebglcontextlost=()=>{

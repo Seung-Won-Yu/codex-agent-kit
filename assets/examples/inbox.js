@@ -149,7 +149,7 @@
       .toolbar { margin: 30px 0 16px; gap: 10px; }
       h3 { font-size: 26px; }
       button { padding: 0 10px; gap: 6px; font-size: 14px; }
-      table, t:host { display: block; }
+      table, tbody { display: block; }
       thead { position: absolute; clip-path: inset(50%); width: 1px; overflow: hidden; }
       tbody tr:not([hidden]) {
         display: grid;

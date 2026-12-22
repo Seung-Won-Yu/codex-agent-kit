@@ -29,48 +29,28 @@ const rings = Array.from({length: total}, (_, i) => {
 }).sort((a,b)=>a.z-b.z).map(r=>r.svg).join('\n');
 // Match the site masthead at GitHub's 2:1 social preview ratio.
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640">
-<defs>
-  <pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1" fill="#fff" opacity=".16"/></pattern>
-</defs>
-<rect width="1280" height="640" fill="#161719"/>
-<rect x="632" y="27" width="610" height="494" fill="url(#dots)"/>
-<g fill="#f8f8f6" font-family="Helvetica Neue,Arial,sans-serif">
-  <circle cx="77" cy="85" r="8" fill="#ff531a"/>
-  <text x="100" y="92" font-family="Menlo,monospace" font-size="20" font-weight="700" letter-spacing="1">GPT-6.3 ASTRA / XHIGH</text>
-  <g font-family="Arial Black,Helvetica Neue,sans-serif" font-weight="900" font-size="113" letter-spacing="-6">
-    <text x="60" y="238">Codex</text>
-    <text x="60" y="353">Agent Kit<tspan fill="#ff531a">.</tspan></text>
+  <defs>
+    <linearGradient id="blue" x2="80%" y2="45%">
+      <stop stop-color="#001b57" stop-opacity=".65"/>
+      <stop offset="1" stop-color="#002077" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="shade" x1="50%" y1="0" x2="35%" y2="100%">
+      <stop stop-color="#00124a" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#001443" stop-opacity=".9"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="640" fill="url(#blue)"/>
+  <rect width="1280" height="640" fill="url(#shade)"/>
+  <g fill="white">
+    <text transform="translate(54 169) skewX(-10)" font-family="Arial Black,Arial,sans-serif" font-size="139" letter-spacing="-6" font-weight="900">Codex Agent Kit</text>
+    <path d="M77 244h198l-9 33H68Z" fill="#ffdf34"/>
+    <text x="91" y="268" font-family="Arial,sans-serif" font-size="19" font-weight="900" fill="#001340">GPT-6.3 ASTRA</text>
+    <g font-family="Apple SD Gothic Neo,sans-serif" font-size="56" font-weight="800" letter-spacing="-2">
+      <text x="68" y="357">한국어 한 줄로</text>
+      <text x="68" y="421">움직이는 팀.</text>
+    </g>
+    <text x="72" y="544" font-size="19" letter-spacing="1" font-family="Arial,sans-serif" font-weight="bold">54 SKILLS　 /　 3 AGENTS　 /　 ${total} CASES</text>
   </g>
-  <text x="70" y="448" font-family="Apple SD Gothic Neo,sans-serif" font-weight="700" font-size="31" letter-spacing="-1">한국어 한 줄로 시작하는 에이전트 팀.</text>
-</g>
-<path d="M70 533H1210" stroke="#ffffff" stroke-opacity=".22"/>
-<g font-family="Menlo,monospace" fill="#f8f8f6" font-weight="700" font-size="22">
-  <text x="70" y="597">54 SKILLS</text>
-  <text x="377" y="597">3 AGENTS</text>
-  <text x="670" y="597">${total} CASES</text>
-  <text x="998" y="597">10 REAL TASKS</text>
-</g>
-<path d="M289 586h15m295 0h15m295 0h15" stroke="#ff531a" stroke-width="5"/>
-</svg>`;
-
-// Project a still of the default UI waveform onto the same glass as the site.
-const wave = Array.from({length:19}, (_, i) => {
-  const depth = i / 18;
-  const points = Array.from({length:97}, (_, j) => {
-    const t = j / 96, phase = t * Math.PI * 4.8;
-    const signal = 45*Math.sin(phase-depth*3.3) + 14*Math.sin(phase*1.81+depth*1.7);
-    return [23+4.5*j,111+(depth-.5)*42+Math.sin(t*Math.PI)**1.3*signal].join(",");
-  });
-  return `<polyline points="${points.join(" ")}" stroke="rgb(255,${66+i*5},${16+i*2})" opacity="${.58+i*.023}"/>`;
-}).join("");
-const screen = `<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1548" viewBox="0 0 1000 860">
-  <g transform="matrix(.94423 .26141 -.31699 .77866 246.657 146.413)" font-family="Menlo,monospace" font-weight="bold" font-size="24" fill="#fff">
-    <g fill="none" stroke-width="2">${wave}</g>
-    <text x="23" y="37" fill="#ff672f">■ ASTRA</text><text x="345" y="37">01 / 03</text>
-    <text x="23" y="208">UI BUILD</text>
-    <path d="M386 206v-5m12 5v-9m12 9v-13m12 13v-17m12 17v-21m12 21v-25" stroke="#ff692c" stroke-width="7"/>
-  </g>
-  <circle cx="275" cy="391" r="5" fill="#ff531a"/>
 </svg>`;
 // The light version uses translucent discs. Paint the far rim first, then the
 // near edge and its white highlight. Depth order preserves the knot crossings.
@@ -106,11 +86,11 @@ async function render() {
   if (!process.argv.includes("--cover-only")) fs.writeFileSync("assets/routes-light.svg", daylight());
   if (process.argv.includes("--light-only")) return;
   const sharp = require("sharp");
-  const instrument = await sharp("assets/deck.webp")
-    .composite([{input:Buffer.from(screen)}]).png().toBuffer();
-  const deck = await sharp(instrument).resize(598).png().toBuffer();
-  await sharp(Buffer.from(svg), {density:144}).resize(1280)
-    .composite([{input:deck, left:636, top:8}]).png().toFile("assets/cover.png");
+  const actor = await sharp("assets/scout.webp").resize(770)
+    .extract({left:0,top:0,width:770,height:505}).png().toBuffer();
+  await sharp("assets/city.webp").resize(1280,640)
+    .composite([{input:Buffer.from(svg)},{input:actor,left:510,top:135}])
+    .png().toFile("assets/cover.png");
   if (process.argv.includes("--cover-only")) return;
   const knot = '<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="-300 -300 600 600">'+rings+'</svg>';
   await sharp(Buffer.from(knot),{density:144}).webp({lossless:true}).toFile("assets/routes.webp");
