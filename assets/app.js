@@ -24,18 +24,18 @@ const demoSlots = Array.from(document.querySelectorAll("[data-slot]"));
 const demoRun = document.querySelector("#demoRun");
 const demoStatus = document.querySelector("#demoStatus");
 const demoPhases = Array.from(document.querySelectorAll("[data-stage-phase]"));
-const storyCanvas = document.querySelector("#storyCanvas");
-const storySequence = document.querySelector("#storySequence");
-const storyCoreTitle = document.querySelector("#storyCoreTitle");
-const storyCoreStatus = document.querySelector("#storyCoreStatus");
-const storyChapters = Array.from(document.querySelectorAll("[data-story-key]"));
-const storyTriggers = Array.from(document.querySelectorAll("[data-story-trigger]"));
-const storyNodes = Array.from(document.querySelectorAll("[data-story-node]"));
-const storyLines = Array.from(document.querySelectorAll("[data-network-line]"));
-const storyLogs = Array.from(document.querySelectorAll("[data-story-log]"));
-const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 const skillCatalog = Array.isArray(window.CODEX_SKILL_CATALOG) ? window.CODEX_SKILL_CATALOG : [];
-const previewLimit = 12;
+// External references stay outside the 54 installable skills and scope totals.
+const emilReferences = [
+  "emil-design-eng", "apple-design", "ui-research", "ask-sonner", "animate", "animate-expo",
+  "choreograph", "gestures", "mobile-native", "write-swift", "animation-performance", "break-ui",
+  "fix-layout-shift", "interrupt-ui", "animation-vocabulary", "find-animation-opportunities",
+  "improve-animations", "remove-animations", "prototype", "review-animations", "ask-emil",
+  "learn-taste", "pick-ui-library"
+];
+const externalNote = document.querySelector("#external-skills");
+const previewLimit = 6;
 let isSkillCatalogExpanded = false;
 
 function toSlug(value) {
@@ -88,7 +88,12 @@ function setScope(scope) {
 scopes.forEach((item) => item.addEventListener("click", () => setScope(item.dataset.scope)));
 
 function updateSkillFilter() {
-  const query = skillSearch ? skillSearch.value.trim().toLowerCase() : "";
+  const query = skillSearch ? skillSearch.value.trim().toLowerCase().replace(/^[$]/, "") : "";
+  const related = activeScope === "all" && query
+    ? emilReferences.filter(name => query === "emil" || name.includes(query))
+    : [];
+  externalNote.hidden = !related.length;
+  externalNote.querySelector("strong").textContent = related.join(" · ");
   const filtering = Boolean(query) || activeScope !== "all";
   const matchingCards = skillCards.filter((card) =>
     (activeScope === "all" || card.dataset.scope === activeScope) &&
@@ -98,7 +103,6 @@ function updateSkillFilter() {
 
   skillCards.forEach((card) => {
     card.classList.toggle("is-hidden", !shownCards.includes(card));
-    if (filtering && shownCards.includes(card)) card.classList.add("is-visible");
   });
 
   skillCloud?.classList.toggle("one-result", shownCards.length === 1);
@@ -107,6 +111,7 @@ function updateSkillFilter() {
       !filtering && !isSkillCatalogExpanded
         ? `${skillCards.length}개 중 ${shownCards.length}개 미리보기`
         : matchingCards.length ? `${skillCards.length}개 중 ${matchingCards.length}개 표시`
+        : related.length ? "키트 54개에 포함되지 않은 외부 스킬입니다."
         : "해당하는 스킬이 없습니다. 검색어나 설치 범위를 바꿔 보세요.";
   }
 
@@ -127,6 +132,10 @@ if (skillToggle) {
   skillToggle.addEventListener("click", () => {
     isSkillCatalogExpanded = !isSkillCatalogExpanded;
     updateSkillFilter();
+    if (!isSkillCatalogExpanded) {
+      skillSearch.focus({preventScroll:true});
+      document.querySelector("#skills").scrollIntoView({behavior:"instant"});
+    }
   });
 }
 
@@ -135,35 +144,16 @@ function updateThemeControl() {
   const isDark = root.dataset.theme === "dark";
   themeToggle.setAttribute("aria-pressed", String(isDark));
   themeToggle.setAttribute("aria-label", isDark ? "라이트 모드로 전환" : "다크 모드로 전환");
-  if (themeColor) themeColor.setAttribute("content", isDark ? "#101114" : "#fdfcf7");
+  if (themeColor) themeColor.setAttribute("content", isDark ? "#151618" : "#f8f8f6");
 }
 
 updateThemeControl();
 if (themeToggle) {
   themeToggle.addEventListener("click", () => {
-    if (root.classList.contains("theme-changing")) return;
-    const nextTheme = root.dataset.theme === "dark" ? "light" : "dark";
-    const applyTheme = () => {
-      root.dataset.theme = nextTheme;
-      try {
-        localStorage.setItem("cak-theme", nextTheme);
-      } catch {
-        // The selected theme still applies for the current page.
-      }
-      updateThemeControl();
-    };
-
-    root.classList.add("theme-changing");
-    themeToggle.disabled = true;
-    if (!reduceMotion && document.startViewTransition) {
-      document.startViewTransition(applyTheme);
-    } else {
-      applyTheme();
-    }
-    window.setTimeout(() => {
-      root.classList.remove("theme-changing");
-      themeToggle.disabled = false;
-    }, reduceMotion ? 0 : 920);
+    const next = root.dataset.theme === "dark" ? "light" : "dark";
+    root.dataset.theme = next;
+    try { localStorage.setItem("cak-theme", next); } catch { /* Session only. */ }
+    updateThemeControl();
   });
 }
 
@@ -172,7 +162,7 @@ const demoScenarios = {
     prompt: "“README의 설치하새요를 설치하세요로 바꿔줘”",
     permission: "workspace-write",
     intake: "보정 생략 · 명확한 요청",
-    title: ["한 군데 수정은.", "바로 끝냅니다."],
+    title: ["지정한 오타만 수정"],
     summary: "대상과 변경이 명확하므로 보정 스킬을 읽지 않습니다. 요청한 오타만 수정하고 나머지 내용은 유지합니다.",
     check: "완료 기준: 지정한 오타만 수정되고 나머지 내용은 동일함",
     slots: { primary: ["직접 실행", false], adapter: ["필요 없음", false], verifier: ["필요 없음", false], safety: ["필요 없음", false] },
@@ -181,7 +171,7 @@ const demoScenarios = {
     prompt: "“이 메모로 신입이 혼자 실습할 수 있게 안내문을 만들어줘”",
     permission: "workspace-write",
     intake: "보정 사용 · intent-refiner",
-    title: ["거친 메모를.", "혼자 끝내는 실습으로."],
+    title: ["혼자 따라 할 수 있는 안내서 작성"],
     summary: "대상과 사용 목적을 기준으로 준비·실습 순서·성공 확인을 보완하고, 확인된 명령은 보존합니다.",
     check: "완료 기준: 초보자가 안내문만 보고 실습을 끝내고 성공 여부를 알 수 있음",
     slots: { primary: ["technical-writer", true], adapter: ["필요 없음", false], verifier: ["필요 없음", false], safety: ["필요 없음", false] },
@@ -190,7 +180,7 @@ const demoScenarios = {
     prompt: "“이 오류 로그에서 원인 후보만 찾아줘. 수정하지 마”",
     permission: "read-only",
     intake: "보정 생략 · 진단 범위 명확",
-    title: ["근거로 좁히고.", "한계도 분명하게."],
+    title: ["수정 없이 원인 진단"],
     summary: "재현 환경이 없어도 코드와 로그로 원인을 좁힙니다. 확인된 사실과 가설을 구분하고, 승인하지 않은 수정은 하지 않습니다.",
     check: "완료 기준: 근거가 있는 원인 후보와 이를 구분할 다음 확인을 제시함",
     slots: { primary: ["diagnose", true], adapter: ["필요 없음", false], verifier: ["필요 없음", false], safety: ["필요 없음", false] },
@@ -199,7 +189,7 @@ const demoScenarios = {
     prompt: "“결제 webhook 중복 처리 원인을 찾아 고치고 검증해줘”",
     permission: "workspace-write · sensitive",
     intake: "보정 생략 · 목표와 범위 명확",
-    title: ["원인을 고치고.", "보안 경계도 검증."],
+    title: ["오류 수정과 독립 검토"],
     summary: "진단 스킬이 구현을 맡고 보안 스킬이 결제 경계를 검토합니다. 중요한 변경은 독립 리뷰와 관련 회귀 검증까지 수행합니다.",
     check: "완료 기준: 중복 요청에도 주문이 중복 생성되지 않고 권한 검증이 유지됨",
     slots: { primary: ["diagnose", true], adapter: ["필요 없음", false], verifier: ["code-review-and-quality", true], safety: ["security-and-hardening", true] },
@@ -224,16 +214,15 @@ function runDemoTimeline() {
   if (!productStage || !demoPhases.length) return;
   clearDemoTimeline();
   productStage.classList.add("is-running");
-  if (demoRun) demoRun.disabled = true;
 
   demoPhases.forEach((phase) => {
     phase.classList.remove("is-active", "is-complete");
   });
 
-  if (reduceMotion) {
+  if (reduceMotion.matches) {
     demoPhases.forEach((phase) => phase.classList.add("is-complete"));
     productStage.classList.remove("is-running");
-    if (demoRun) demoRun.disabled = false;
+
     if (demoStatus) demoStatus.textContent = "요청 처리와 검증이 완료되었습니다.";
     return;
   }
@@ -258,7 +247,7 @@ function runDemoTimeline() {
         phase.classList.add("is-complete");
       });
       productStage.classList.remove("is-running");
-      if (demoRun) demoRun.disabled = false;
+
       if (demoStatus) demoStatus.textContent = "요청 처리와 검증이 완료되었습니다.";
     }, demoPhases.length * 430 + 180),
   );
@@ -273,34 +262,26 @@ function setDemoTitle(lines) {
   });
 }
 
-let demoSwitchTimer;
 function activateDemo(key) {
   const scenario = demoScenarios[key];
   if (!scenario || !productStage) return;
-  window.clearTimeout(demoSwitchTimer);
-  productStage.classList.add("is-switching");
   demoButtons.forEach((button) => {
     button.setAttribute("aria-pressed", String(button.dataset.demo === key));
   });
 
-  demoSwitchTimer = window.setTimeout(() => {
-    if (demoPrompt) demoPrompt.textContent = scenario.prompt;
-    if (demoPermission) demoPermission.textContent = scenario.permission;
-    setDemoTitle(scenario.title);
-    if (demoSummary) demoSummary.textContent = scenario.summary;
-    if (demoIntake) demoIntake.textContent = scenario.intake;
-    if (demoCheck) demoCheck.textContent = scenario.check;
-    demoSlots.forEach((slot) => {
-      const [value, isActive] = scenario.slots[slot.dataset.slot];
-      const valueNode = slot.querySelector("em");
-      if (valueNode) valueNode.textContent = value;
-      slot.classList.toggle("is-active", isActive);
-    });
-    requestAnimationFrame(() => {
-      productStage.classList.remove("is-switching");
-      runDemoTimeline();
-    });
-  }, reduceMotion ? 0 : 180);
+  if (demoPrompt) demoPrompt.textContent = scenario.prompt;
+  if (demoPermission) demoPermission.textContent = scenario.permission;
+  setDemoTitle(scenario.title);
+  if (demoSummary) demoSummary.textContent = scenario.summary;
+  if (demoIntake) demoIntake.textContent = scenario.intake;
+  if (demoCheck) demoCheck.textContent = scenario.check;
+  demoSlots.forEach((slot) => {
+    const [value, isActive] = scenario.slots[slot.dataset.slot];
+    const valueNode = slot.querySelector("em");
+    if (valueNode) valueNode.textContent = value;
+    slot.classList.toggle("is-active", isActive);
+  });
+  runDemoTimeline();
 }
 
 demoButtons.forEach((button) => {
@@ -308,6 +289,9 @@ demoButtons.forEach((button) => {
 });
 
 demoRun?.addEventListener("click", runDemoTimeline);
+reduceMotion.addEventListener("change", () => {
+  if (reduceMotion.matches && productStage?.classList.contains("is-running")) runDemoTimeline();
+});
 
 if (productStage && "IntersectionObserver" in window) {
   const demoObserver = new IntersectionObserver(
@@ -323,111 +307,9 @@ if (productStage && "IntersectionObserver" in window) {
   runDemoTimeline();
 }
 
-if (productStage && !reduceMotion) {
-  productStage.addEventListener("pointermove", (event) => {
-    const rect = productStage.getBoundingClientRect();
-    const x = ((event.clientX - rect.left) / rect.width - 0.5) * 18;
-    const y = ((event.clientY - rect.top) / rect.height - 0.5) * 14;
-    productStage.style.setProperty("--stage-shift-x", `${x}px`);
-    productStage.style.setProperty("--stage-shift-y", `${y}px`);
-  });
-  productStage.addEventListener("pointerleave", () => {
-    productStage.style.setProperty("--stage-shift-x", "0px");
-    productStage.style.setProperty("--stage-shift-y", "0px");
-  });
-}
-
-const storyStates = {
-  intent: {
-    sequence: "01 / 04",
-    title: "Intent",
-    status: "normalizing request",
-  },
-  permission: {
-    sequence: "02 / 04",
-    title: "Permission",
-    status: "preserving effect ceiling",
-  },
-  route: {
-    sequence: "03 / 04",
-    title: "Route",
-    status: "matching responsibilities",
-  },
-  verify: {
-    sequence: "04 / 04",
-    title: "Verify",
-    status: "closing with evidence",
-  },
-};
-
-const storyOrder = Object.keys(storyStates);
-
-function activateStory(key) {
-  const state = storyStates[key];
-  if (!state || !storyCanvas) return;
-  const activeIndex = storyOrder.indexOf(key);
-  storyCanvas.dataset.storyActive = key;
-  if (storySequence) storySequence.textContent = state.sequence;
-  if (storyCoreTitle) storyCoreTitle.textContent = state.title;
-  if (storyCoreStatus) storyCoreStatus.textContent = state.status;
-
-  storyChapters.forEach((chapter) => {
-    const isActive = chapter.dataset.storyKey === key;
-    chapter.classList.toggle("is-active", isActive);
-    chapter.querySelector("[data-story-trigger]")?.setAttribute("aria-pressed", String(isActive));
-  });
-
-  [storyNodes, storyLines, storyLogs].forEach((items) => {
-    items.forEach((item) => {
-      const itemKey = item.dataset.storyNode || item.dataset.networkLine || item.dataset.storyLog;
-      const itemIndex = storyOrder.indexOf(itemKey);
-      item.classList.toggle("is-active", itemKey === key);
-      item.classList.toggle("is-complete", itemIndex >= 0 && itemIndex < activeIndex);
-    });
-  });
-}
-
-storyTriggers.forEach((trigger) => {
-  trigger.addEventListener("click", () => {
-    const chapter = trigger.closest("[data-story-key]");
-    if (!chapter) return;
-    activateStory(chapter.dataset.storyKey);
-  });
-});
-
-let storyScrollFrame;
-function updateStoryFromScroll() {
-  storyScrollFrame = null;
-  if (!storyChapters.length || !storyCanvas) return;
-  const storyBounds = storyCanvas.closest(".story-layout")?.getBoundingClientRect();
-  if (!storyBounds || storyBounds.top > window.innerHeight || storyBounds.bottom < 0) return;
-  const focusLine = window.innerHeight * 0.52;
-  const closest = storyChapters
-    .map((chapter) => {
-      const bounds = chapter.getBoundingClientRect();
-      return {
-        chapter,
-        distance: Math.abs(bounds.top + bounds.height * 0.5 - focusLine),
-      };
-    })
-    .sort((a, b) => a.distance - b.distance)[0];
-  if (closest) activateStory(closest.chapter.dataset.storyKey);
-}
-
-activateStory("intent");
-window.addEventListener(
-  "scroll",
-  () => {
-    if (storyScrollFrame) return;
-    storyScrollFrame = window.requestAnimationFrame(updateStoryFromScroll);
-  },
-  { passive: true },
-);
-window.addEventListener("resize", updateStoryFromScroll);
-
 const sectionSearchItems = Array.from(document.querySelectorAll("section[id]")).map((section) => {
   const heading = section.querySelector("h2");
-  const summary = section.querySelector(".section-note, .story-intro > p:last-child");
+  const summary = section.querySelector(".section-note");
   return {
     type: "섹션",
     title: heading ? heading.textContent.trim() : section.id,
@@ -443,11 +325,14 @@ const agentSearchItems = Array.from(document.querySelectorAll(".layer-item")).ma
   target: "#agents",
 }));
 
+document.querySelectorAll(".catalog-grid > section").forEach(item => {
+  item.id = "plugin-" + toSlug(item.querySelector("h3").textContent);
+});
 const pluginSearchItems = Array.from(document.querySelectorAll(".catalog-grid > section")).map((item) => ({
   type: "플러그인",
   title: item.querySelector("h3")?.textContent.trim() || "Plugin",
   description: item.querySelector("p")?.textContent.trim() || "연결된 도구",
-  target: "#plugins",
+  target: "#plugin-" + toSlug(item.querySelector("h3").textContent),
 }));
 
 const skillSearchItems = skillCatalog.map((skill) => ({
@@ -463,21 +348,26 @@ const siteSearchItems = [
   ...agentSearchItems,
   ...pluginSearchItems,
   ...skillSearchItems,
+  ...emilReferences.map(name => ({
+    type: "외부 스킬", title:name, description:"Emil Kowalski · 별도 설치 안내",
+    target:"#external-skills", skill:name
+  })),
 ];
 
 function renderSiteSearchResults() {
   if (!siteSearchResults) return;
-  const query = siteSearchInput ? siteSearchInput.value.trim().toLowerCase() : "";
+  const query = siteSearchInput ? siteSearchInput.value.trim().toLowerCase().replace(/^[$]/, "") : "";
   const matches = siteSearchItems
     .filter((item) => !query || `${item.type} ${item.title} ${item.description}`.toLowerCase().includes(query))
-    .slice(0, 9);
+    .sort((a, b) => Number(b.title.toLowerCase() === query) - Number(a.title.toLowerCase() === query));
 
   siteSearchResults.replaceChildren();
+  siteSearchResults.scrollTop = 0;
 
   if (siteSearchHint) {
     siteSearchHint.textContent = query
-      ? `${siteSearchItems.length}개 항목 중 ${matches.length}개 결과`
-      : `섹션과 ${skillCatalog.length}개 스킬을 한 번에 찾습니다.`;
+      ? `${matches.length}개 결과 · ↑↓ 이동 · Enter 열기`
+      : `섹션 · 에이전트 · 스킬 · 플러그인 검색　 ↑↓ 이동 · Enter 열기`;
   }
 
   if (!matches.length) {
@@ -488,7 +378,7 @@ function renderSiteSearchResults() {
     return;
   }
 
-  matches.forEach((item) => {
+  (query ? matches : matches.slice(0, 9)).forEach((item) => {
     const button = document.createElement("button");
     button.className = "search-result";
     button.type = "button";
@@ -520,10 +410,14 @@ function renderSiteSearchResults() {
         setScope("all");
       }
 
+      if (item.target.startsWith("#plugin-")) document.querySelector("#plugin-list").open = true;
       searchDialog?.close();
-      window.setTimeout(() => {
-        document.querySelector(item.target)?.scrollIntoView({ behavior: reduceMotion ? "instant" : "smooth", block: "start" });
-      }, 20);
+      const target = document.querySelector(item.target);
+      if (target) {
+        target.tabIndex = -1;
+        target.focus({preventScroll:true});
+        target.scrollIntoView({behavior:reduceMotion.matches ? "instant" : "smooth", block:"start"});
+      }
     });
     siteSearchResults.append(button);
   });
@@ -533,18 +427,33 @@ function openSiteSearch() {
   if (!searchDialog) return;
   renderSiteSearchResults();
   searchDialog.showModal();
-  window.setTimeout(() => siteSearchInput?.focus(), 0);
+  siteSearchInput?.focus();
 }
 
 searchTrigger?.addEventListener("click", openSiteSearch);
 searchClose?.addEventListener("click", () => searchDialog?.close());
 siteSearchInput?.addEventListener("input", renderSiteSearchResults);
+searchDialog?.addEventListener("keydown", event => {
+  if (event.isComposing || event.keyCode === 229) return;
+  const results = Array.from(siteSearchResults.querySelectorAll("button"));
+  if (event.target === siteSearchInput && event.key === "Enter") {
+    event.preventDefault();
+    results[0]?.click();
+    return;
+  }
+  if (!["ArrowUp", "ArrowDown"].includes(event.key) || !results.length) return;
+  const choices = [siteSearchInput, ...results];
+  const current = choices.indexOf(event.target);
+  if (current < 0) return;
+  event.preventDefault();
+  const step = event.key === "ArrowUp" ? -1 : 1;
+  choices[(current + step + choices.length) % choices.length].focus();
+});
 searchDialog?.addEventListener("click", (event) => {
   if (event.target === searchDialog) searchDialog.close();
 });
 searchDialog?.addEventListener("close", () => {
-  if (siteSearchInput) siteSearchInput.value = "";
-  searchTrigger?.focus();
+  if (!searchDialog.open && siteSearchInput) siteSearchInput.value = "";
 });
 
 document.addEventListener("keydown", (event) => {
@@ -572,7 +481,7 @@ const navTargets = navLinks
 
 const menu = document.querySelector("#nav-toggle");
 const nav = document.querySelector(".topnav");
-const narrow = matchMedia("(max-width: 960px)");
+const narrow = matchMedia("(max-width: 1080px)");
 function toggleMenu(open) {
   menu.setAttribute("aria-expanded", String(open));
   nav.classList.toggle("expanded", open);
@@ -627,103 +536,18 @@ document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
     if (!target || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     if (location.hash !== anchor.hash) history.pushState(null, "", anchor.hash);
-    target.scrollIntoView({ behavior: reduceMotion ? "instant" : "smooth", block: "start" });
+    if (target.id === "showroom") {
+      target.querySelector("[data-sample][aria-pressed=true]").focus({preventScroll:true});
+    } else {
+      target.tabIndex = -1;
+      target.focus({preventScroll:true});
+    }
+    target.scrollIntoView({ behavior: reduceMotion.matches ? "instant" : "smooth", block: "start" });
   });
 });
-
-const revealGroups = [
-  ".product-stage",
-  ".story-intro > *",
-  ".story-canvas",
-  ".section-heading",
-  ".principle-grid > .card",
-  ".layer-list > .layer-item",
-  ".skill-cloud > .skill-card:not(.is-hidden)",
-  ".catalog-grid > section",
-  ".content-stack > .terminal",
-];
-
-const revealTargets = [];
-revealGroups.forEach((selector) => {
-  document.querySelectorAll(selector).forEach((element, index) => {
-    element.dataset.reveal = "";
-    element.style.setProperty("--reveal-delay", `${Math.min(index, 4) * 85}ms`);
-    revealTargets.push(element);
-  });
-});
-
-root.classList.add("motion-ready");
-if (window.__cakMotionFallback) {
-  window.clearTimeout(window.__cakMotionFallback);
-  window.__cakMotionFallback = null;
-}
-
-if (reduceMotion || !("IntersectionObserver" in window)) {
-  revealTargets.forEach((element) => element.classList.add("is-visible"));
-} else {
-  const revealObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add("is-visible");
-        revealObserver.unobserve(entry.target);
-      });
-    },
-    { rootMargin: "0px 0px 14% 0px", threshold: 0.08 },
-  );
-
-  requestAnimationFrame(() => {
-    requestAnimationFrame(() => {
-      revealTargets.forEach((element) => {
-        const rect = element.getBoundingClientRect();
-        if (rect.top < window.innerHeight * 0.94 && rect.bottom > 0) {
-          element.classList.add("is-visible");
-        } else {
-          revealObserver.observe(element);
-        }
-      });
-    });
-  });
-}
-
-const statCounters = Array.from(document.querySelectorAll("[data-count]"));
-function animateCounter(element) {
-  if (element.dataset.counted === "true") return;
-  element.dataset.counted = "true";
-  const target = Number(element.dataset.count);
-  if (reduceMotion || !Number.isFinite(target)) {
-    element.textContent = String(target);
-    return;
-  }
-
-  const startedAt = performance.now();
-  const duration = 860;
-  const step = (now) => {
-    const progress = Math.min(1, (now - startedAt) / duration);
-    const eased = 1 - Math.pow(1 - progress, 3);
-    element.textContent = String(Math.round(target * eased));
-    if (progress < 1) requestAnimationFrame(step);
-  };
-  requestAnimationFrame(step);
-}
-
-if ("IntersectionObserver" in window && !reduceMotion) {
-  const counterObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        animateCounter(entry.target);
-        counterObserver.unobserve(entry.target);
-      });
-    },
-    { threshold: 0.7 },
-  );
-  statCounters.forEach((counter) => counterObserver.observe(counter));
-} else {
-  statCounters.forEach(animateCounter);
-}
 
 document.querySelectorAll("[data-copy-target]").forEach((button) => {
+  let resetLabel;
   button.addEventListener("click", async () => {
     const target = document.getElementById(button.dataset.copyTarget);
     if (!target) return;
@@ -736,7 +560,8 @@ document.querySelectorAll("[data-copy-target]").forEach((button) => {
       button.textContent = "복사 실패";
     }
 
-    window.setTimeout(() => {
+    clearTimeout(resetLabel);
+    resetLabel = window.setTimeout(() => {
       button.textContent = "복사";
       button.classList.remove("is-copied");
     }, 1600);

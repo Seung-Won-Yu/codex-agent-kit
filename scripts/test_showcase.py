@@ -12,9 +12,15 @@ class Links(HTMLParser):
         self.ids = []
         self.targets = set()
         self.assets = set()
+        self.samples = []
+        self.shortcuts = []
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
+        if "data-sample" in attrs:
+            self.samples.append((attrs["data-sample"], attrs["aria-pressed"]))
+        if "data-key" in attrs:
+            self.shortcuts.append((attrs["aria-keyshortcuts"], attrs.get("aria-pressed")))
         if "id" in attrs:
             self.ids.append(attrs["id"])
         for attribute in ("aria-controls", "aria-labelledby", "for"):
@@ -63,3 +69,32 @@ class ShowcaseTests(unittest.TestCase):
         self.assertIn("assets/showcase-data.js", page.assets)
         for path in page.assets:
             self.assertTrue((ROOT / path).is_file(), path)
+
+
+    def test_keypad_matches_playground(self):
+        page = Links()
+        page.feed((ROOT / "index.html").read_text())
+        self.assertEqual(page.samples, [("inbox", "true"), ("motion", "false"), ("guide", "false")])
+        self.assertEqual(page.shortcuts, [("1", "true"), ("2", "false"), ("3", "false"), ("Enter", None)])
+        self.assertIn("assets/deck.js", page.assets)
+
+    def test_keycap_states_have_matching_projection(self):
+        # Both layers must use the same transparent canvas for the CSS hit regions.
+        for name in ("deck", "pressed"):
+            with self.subTest(asset=name):
+                data = (ROOT / "assets" / f"{name}.webp").read_bytes()
+                self.assertEqual(data[8:16], b"WEBPVP8X")
+                self.assertTrue(data[20] & 0x10)
+                size = tuple(1 + int.from_bytes(data[i:i+3], "little") for i in (24, 27))
+                self.assertEqual(size, (1800, 1548))
+                self.assertLess(len(data), 150 * 1024)
+
+    def test_emil_references_stay_separate(self):
+        import re
+        script = (ROOT / "assets/app.js").read_text()
+        references = json.loads(script.split("const emilReferences = ", 1)[1].split(";", 1)[0])
+        guide = (ROOT / "docs/specialists.md").read_text().split("### Emil Kowalski", 1)[1]
+        self.assertEqual(len(set(references)), 23)
+        self.assertTrue(set(references) <= set(re.findall(r"`\$?([a-z-]+)`", guide)))
+        catalog = (ROOT / "assets/skills.js").read_text()
+        self.assertFalse(set(references).intersection(re.findall(r'name: "([^"]+)"', catalog)))

@@ -1,7 +1,7 @@
 // A shuffled catalog, with a jump to measured evidence only when the skill was a primary.
 (() => {
   const $ = selector => document.querySelector(selector);
-  const gallery = $(".key-visual");
+
   const launch = $(".draw-skill");
   const dialog = $("#skill-draw");
   const more = $("#draw-more");
@@ -52,17 +52,5 @@
       $("#skillSearch").value = card.name;
       $("button[data-scope=all]").click();
     }
-  };
-
-  // Only the orbital ink and the mascot respond to the pointer. The hit target stays put.
-  gallery.onpointermove = event => {
-    if (event.pointerType !== "mouse" || motion.matches) return;
-    const rect = gallery.getBoundingClientRect();
-    gallery.style.setProperty("--mx", ((event.clientX-rect.left)/rect.width-.5)*24 + "px");
-    gallery.style.setProperty("--my", ((event.clientY-rect.top)/rect.height-.5)*18 + "px");
-  };
-  gallery.onpointerleave = () => {
-    gallery.style.removeProperty("--mx");
-    gallery.style.removeProperty("--my");
   };
 })();
