@@ -48,10 +48,10 @@ window.CODEX_SKILL_CATALOG = [
     description: "npm 의존성의 취약점, 오래된 패키지와 실제로 쓰이지 않는 패키지를 점검합니다.",
   },
   {
-    name: "design-flow",
+    name: "frontend-design",
     scope: "global",
     category: "제품·UI",
-    description: "신규 제품, 대형 기능, 리디자인을 기획부터 구현과 검증까지 하나의 end-to-end 흐름으로 수행합니다.",
+    description: "브랜드와 콘텐츠에 맞는 랜딩 페이지의 구도, 타이포그래피와 시각 방향을 설계합니다.",
   },
   {
     name: "diagnose",

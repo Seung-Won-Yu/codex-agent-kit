@@ -66,8 +66,12 @@ def markdown_without_fences(path: Path) -> str:
 
 
 def global_skill_dirs() -> list[Path]:
+    roots = [SKILLS_DIR]
+    shared = Path.home() / ".agents/skills"
+    if CODEX_DIR == (Path.home() / ".codex").resolve() and shared.is_dir():
+        roots.append(shared)
     return sorted(
-        path for path in SKILLS_DIR.iterdir()
+        path for root in roots for path in root.iterdir()
         if path.is_dir() and not path.name.startswith(".") and (path / "SKILL.md").is_file()
     )
 
@@ -246,6 +250,17 @@ def main() -> int:
                 errors.append(f"duplicate canonical skill name: {name}: {canonical_names[name]} and {skill_dir}")
             canonical_names[name] = skill_dir
             descriptions[name] = description
+        settings = skill_dir / "agents/openai.yaml"
+        if settings.is_file():
+            try:
+                data = yaml.safe_load(settings.read_text(encoding="utf-8"))
+                if not isinstance(data, dict) or not isinstance(data.get("dependencies", {}), dict):
+                    raise ValueError("expected mapping for file and dependencies")
+                policy = data.get("policy", {})
+                if not isinstance(policy, dict) or not isinstance(policy.get("allow_implicit_invocation", True), bool):
+                    raise ValueError("invalid invocation policy")
+            except (ValueError, yaml.YAMLError) as exc:
+                errors.append(f"invalid {settings}: {exc}")
         if not args.static and VALIDATOR.is_file():
             result = subprocess.run(
                 [sys.executable, str(VALIDATOR), str(skill_dir)],
@@ -267,6 +282,14 @@ def main() -> int:
                 if not (markdown.parent / target).resolve().exists():
                     errors.append(f"broken link: {markdown}:{target}")
             for name in SKILL_REFERENCE.findall(text):
+                # Known literal placeholders in technical examples, scoped to their files.
+                if (markdown.relative_to(skill_dir).as_posix(), name, skill_dir.name) in {
+                    ("SKILL.md", "binding", "write-swift"),
+                    ("references/export-formats.md", "type", "hallmark"),
+                    ("reference/audit.md", "command-name", "impeccable"),
+                    ("reference/audit.native.md", "command-name", "impeccable"),
+                }:
+                    continue
                 if name in LEGACY_META:
                     errors.append(f"legacy $skill reference: {markdown}:${name}")
                 elif not args.static and name not in installed:
@@ -275,6 +298,8 @@ def main() -> int:
     if ROUTING_CHECK.is_file():
         command = [sys.executable, str(ROUTING_CHECK)] + (["--static"] if args.static else ["--codex", args.codex])
         result = subprocess.run(command, capture_output=True, text=True, check=False)
+        if result.stdout.startswith("SKIP "):
+            print(result.stdout.splitlines()[0])
         if result.returncode:
             errors.append("routing corpus failed: " + (result.stdout + result.stderr).strip().replace("\n", " | "))
     else:

@@ -1,0 +1,73 @@
+{
+  "vercel-composition-patterns": {
+    "repo": "vercel-labs/agent-skills",
+    "ref": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+    "path": "skills/composition-patterns",
+    "files": {
+      "README.md": "d00dda237bae3180d6c92c8f98c50ed5b2b36e0ff7fadcafe1f1724a0ab07f59",
+      "REFERENCE.md": "89e3ddd58fcf99a53a50e25dfd21b8cde1be5f10b7df6bacd3dfa6796932f516",
+      "SKILL.md": "bb3fd3c7778f65e40abcdb4eebac909ea563e72ad30dd7fa28e655c45d64113b",
+      "metadata.json": "49262ed5cb4186f31ee980cf8d990be0170c51efed4908d0464a1cff9905bd05",
+      "rules/_sections.md": "a174213b87e6911e2b766995a2cbaf8d1534057076e82fb79fe3f0ecb38047df",
+      "rules/_template.md": "587f7d16b0660eb61fee4a4d3d7df2b3077d6835de170602c7d6e60bee559131",
+      "rules/architecture-avoid-boolean-props.md": "007555ebb020f4d552582a2c4db194db71a1fd33094012e5187bcfa4f8c392d5",
+      "rules/architecture-compound-components.md": "f246af13dc269b521cf20eb8ad99a0cb645beac381c8c9b117262c34612c8457",
+      "rules/patterns-children-over-render-props.md": "7c45a0d21b3c4126a32cba916ee31adeae195386ad1dbbe6634aedb7457aa0ad",
+      "rules/patterns-explicit-variants.md": "8c19e596e61807549d01ce8c6954c6358199f97a8511c0c02c625ec0efda8c0e",
+      "rules/react19-no-forwardref.md": "881830adb7534c4b2d70db426556646ad9837f5478f744f35641f635ada22227",
+      "rules/state-context-interface.md": "09e73afbf9285fa416679cc864a287b9e8b821d0969272ab784295386d8c9bc3",
+      "rules/state-decouple-implementation.md": "76a8c1eb29a70d8996ab3f71260345af2f7bc89deab815a421d6c87c6591a9c3",
+      "rules/state-lift-state.md": "74c54038a6c554c748fe31cec673b80861b5d920b7553cf78cdf10d18b4b759b"
+    }
+  },
+  "web-design-guidelines": {
+    "repo": "vercel-labs/agent-skills",
+    "ref": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+    "path": "skills/web-design-guidelines",
+    "files": {
+      "SKILL.md": "360b1240acfffa95e76373db9f837a1f28aba8f6d4c361e3d588be0eaefaa070",
+      "references/command.md": "d246b026f4f29b5823a9cc857f9edf3d2507002e055e32040cadeaf3b38e0234"
+    }
+  },
+  "codebase-design": {
+    "repo": "mattpocock/skills",
+    "ref": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+    "path": "skills/engineering/codebase-design",
+    "files": {
+      "DEEPENING.md": "f3dd099ce99289bd213914d8ee3e2429b78309c3957ca4583f7659551b1d53c1",
+      "DESIGN-IT-TWICE.md": "c222ab5a82e0405672eb9062d62496139a08828e45d07fc5f18e4952c10fac1a",
+      "SKILL.md": "2c20617f87ec8af6a434859f381b2f061a69b530444e74eb39e78bb016a6d1e2",
+      "agents/openai.yaml": "edebc9e4fcfe102114012575eaa9600b9b5fd08c311664f389c36e7bc717740f"
+    }
+  },
+  "tdd": {
+    "repo": "mattpocock/skills",
+    "ref": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+    "path": "skills/engineering/tdd",
+    "files": {
+      "SKILL.md": "b180fc844c93498d5b159496f6b6a8c70c91fcf758119b3a1d3137d67c3c55de",
+      "agents/openai.yaml": "ea6f01cf1b8c06a4b0f5b649d74b1b8ce8685e72af1b38d70d877693e092af0b",
+      "mocking.md": "3ceb807fdf4a47d6a93d4d9a891e5ba6d362a6247bd08adc451feebfc17361ef",
+      "tests.md": "859f9e592c188fda4fc7277dd180e4ce9c7a2e13f6efe1f6f29eccc9d28c106a"
+    }
+  },
+  "next-performance": {
+    "repo": "vercel/next.js",
+    "ref": "0c4f257d5b5e752c3d1d64e2be25c0006d4b6956",
+    "path": "skills/next-performance",
+    "files": {
+      "SKILL.md": "dd31fef920de1c2619d6297d12871f7c81b98c2368165f31640d0e7741f63a8b"
+    }
+  },
+  "next-bundle-optimizer": {
+    "repo": "vercel/next.js",
+    "ref": "0c4f257d5b5e752c3d1d64e2be25c0006d4b6956",
+    "path": "skills/next-bundle-optimizer",
+    "files": {
+      "SKILL.md": "c5159a72d6f2af8a75b173af7c400937f94e3fff8e2e8ba7dc6220625901c38e",
+      "references/client-dependencies.md": "a5e66602efddb544fb6f67b16f45beda1d5ed1f15309e335bf517a21a4d03d2d",
+      "references/fix-patterns.md": "c805ff1f56678dcc906bd66990c553c9087f13215d1c426d387ca1d96ff4d0aa",
+      "references/graph-methods.md": "e636d046190ebff651dbd74d6fa9999a9bc3c1882ec315ac8303ff8be1bdc242"
+    }
+  }
+}

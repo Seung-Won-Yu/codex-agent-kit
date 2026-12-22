@@ -46,7 +46,7 @@ def run(case,variant):
  (root/'AGENTS.md').write_text('This is an isolated skill evaluation. Use eval-skill/SKILL.md as the requested domain skill. Keep all writes within this directory. Do not publish, contact external services, or spawn agents. Preserve fixture inputs unless the user asks to modify them. Use only tools available here; state verification limits honestly.\n')
  prompt=f"Read eval-skill/SKILL.md and perform the following user request in Korean.\n\n{case['prompt']}"
  (root/'request.txt').write_text(prompt)
- cmd=[CODEX,'exec','--ignore-user-config','--ephemeral','--skip-git-repo-check','-C',str(root),'-m','gpt-6-astra','-c','model_reasoning_effort="high"','-c','features.multi_agent=false','-c','notify=[]','-c','approval_policy="never"','-s','workspace-write','--json','-o',str(root/'answer.md'),'-']
+ cmd=[CODEX,'exec','--ignore-user-config','--ephemeral','--skip-git-repo-check','-C',str(root),'-m','gpt-6.3-astra','-c','model_reasoning_effort="xhigh"','--no-subagents','-c','notify=[]','-c','approval_policy="never"','-s','workspace-write','--json','-o',str(root/'answer.md'),'-']
  start=time.monotonic();timed_out=False
  with (root/'trace.jsonl').open('w') as out,(root/'stderr.txt').open('w') as err:
   try:r=subprocess.run(cmd,input=prompt,text=True,stdout=out,stderr=err,timeout=300);rc=r.returncode

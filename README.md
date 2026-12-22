@@ -1,8 +1,15 @@
 # Codex Agent Kit
 
-GPT-6 Astra에 맞춘 개인 Codex 운영 설정입니다. 명확한 요청은 바로 실행하고, 해석에 따라 결과가 달라질 요청만 `intent-refiner`로 보정합니다. 필요한 작업을 끝까지 완성하면서 반복 설명·탐색·검증을 줄입니다.
+GPT-6.3 Astra에 맞춘 개인 Codex 운영 설정입니다. 명확한 요청은 바로 실행하고, 해석에 따라 결과가 달라질 요청만 `intent-refiner`로 보정합니다. 필요한 작업을 끝까지 완성하면서 반복 설명·탐색·검증을 줄입니다.
 
 공개 페이지: <https://seung-won-yu.github.io/codex-agent-kit/>
+
+## 2026년 12월 업데이트
+
+- GPT-6.3 Astra가 작업을 통합하고 Terra와 Sol이 각각 탐색·검증과 심층 리뷰를 담당합니다. 세 역할 모두 상위 세션의 실제 권한을 따릅니다.
+- 기존 `design-flow`를 제품 구현과 시각 디자인으로 분리했습니다. `routing-doctor`는 설정 감사와 회귀 검사를 담당합니다. 일반 작업은 AGENTS.md에서 담당 스킬을 바로 선택합니다.
+- [전문 스킬 가이드](docs/specialists.md)에 선택 설치 6종, 외부 디자인·모션 스킬을 함께 쓰는 기준, 명시 호출 정책을 정리했습니다.
+- 한국어 요청 105개의 구조와 설치 상태를 검사합니다. 실제 모델 실행은 별도 선택 사항입니다. [검증 기록](docs/evaluations/2026-12-22.md)
 
 ## 한눈에 보기
 
@@ -21,19 +28,19 @@ GPT-6 Astra에 맞춘 개인 Codex 운영 설정입니다. 명확한 요청은 �
 
 | 영역 | 설정 |
 | --- | --- |
-| 기본 모델 | `gpt-6-astra` + `high` |
-| 선택형 추론 profile | `codex --profile xhigh` |
+| 기본 모델 | `gpt-6.3-astra` + `xhigh` |
+| 기존 호환 profile | `codex --profile xhigh` |
 | Custom agents | 3 |
-| Global personal skills | 37 |
+| Global personal skills | 37 + 선택 설치 6 |
 | Project-packed skills | 11 |
 | Project packs | `game`, `visual`, `supabase` |
 | Domain playbooks | 4 |
 | Connected plugins | 10 |
-| Routing regression cases | 53 |
+| Routing regression cases | 105 |
 
 ## 설치
 
-Codex desktop app과 CLI가 설치되고 로그인된 macOS 환경에서:
+Codex 앱과 CLI가 설치된 macOS에서 사용할 수 있습니다. 아래 전체 교체 명령은 새 환경용입니다. 기존 환경에서는 병합 설치를 권장합니다.
 
 ```bash
 git clone https://github.com/Seung-Won-Yu/codex-agent-kit.git
@@ -44,7 +51,7 @@ cd codex-agent-kit
 이 명령은 다음 personal layer를 설치합니다.
 
 - Global `AGENTS.md`
-- Astra high · workspace-write `config.toml`
+- Astra xhigh · workspace-write `config.toml`
 - `xhigh.config.toml`
 - 3 custom agents와 4 playbooks
 - 37 global skills
@@ -54,7 +61,7 @@ cd codex-agent-kit
 
 `--exact`는 기존 personal agents, global skills와 packs를 `$CODEX_HOME/backups/codex-agent-kit-<timestamp>/`로 옮긴 뒤 현재 구성을 설치합니다. Codex가 제공하는 `skills/.system`은 유지합니다.
 
-기존 구성에 병합만 하려면:
+기존 구성을 보존하면서 병합하려면 아래 명령을 사용하세요. 같은 이름의 파일은 백업 후 갱신되고 프로젝트 연결 목록은 유지됩니다.
 
 ```bash
 ./scripts/install.sh
@@ -66,7 +73,16 @@ config와 plugin까지 적용하되 기존 개인 스킬을 유지하려면:
 ./scripts/install.sh --with-config --plugins
 ```
 
-설치 후 프로젝트 위치가 다르면 `~/.codex/skill-packs/manifest.yaml`의 `scan_roots`와 `projects`만 맞춘 뒤 Codex를 다시 시작합니다.
+### 전문가 스킬 선택 설치
+
+`gh` 로그인과 Python 3가 필요합니다. 첫 번째 명령은 목록을 표시하고 두 번째 명령은 검토된 6종을 설치합니다. 기존 동명 스킬은 보존합니다.
+
+```bash
+python3 scripts/install-specialists.py
+python3 scripts/install-specialists.py --apply
+```
+
+프로젝트 팩은 기본적으로 연결되지 않습니다. [프로젝트 연결 방법](docs/specialists.md)을 참고하세요. 설치 후 새 대화에서 확인합니다.
 
 ```bash
 python3 "$HOME/.codex/scripts/validate-skills.py"
@@ -94,11 +110,11 @@ flowchart TD
 
 ## Custom agents
 
-| Agent | 모델·권한 | 역할 |
+| Agent | 모델·역할 | 역할 |
 | --- | --- | --- |
-| `explorer-fast` | GPT-5.6 Terra medium · read-only | 독립적인 코드 탐색과 현재 자료 리서치 |
-| `reviewer-deep` | GPT-5.6 Sol high · read-only | 중요한 변경의 정확성·회귀·보안 독립 리뷰 |
-| `verifier` | GPT-5.6 Terra medium · workspace-write | 테스트·lint·type check·build·browser flow 검증 |
+| `explorer-fast` | GPT-6.1 Terra medium · 탐색 전용 | 독립적인 코드 탐색과 현재 자료 리서치 |
+| `reviewer-deep` | GPT-6.2 Sol high · 검토 전용 | 중요한 변경의 정확성·회귀·보안 독립 리뷰 |
+| `verifier` | GPT-6.1 Terra medium · 검증 전용 | 테스트·lint·type check·build·browser flow 검증 |
 
 하위 에이전트는 최대 3개, 깊이 1이며 루트 에이전트가 항상 쓰기와 통합을 소유합니다.
 
@@ -109,7 +125,7 @@ flowchart TD
 | 영역 | Skills |
 | --- | --- |
 | 구현·검증 | `incremental-implementation`, `diagnose`, `frontend-ui-engineering`, `product-frontend-engineer`, `code-review-and-quality`, `playwright`, `webapp-testing` |
-| 제품·품질 | `design-flow`, `frontend-design-audit`, `accessibility`, `web-quality-audit` |
+| 제품·품질 | `frontend-design`, `frontend-design-audit`, `accessibility`, `web-quality-audit` |
 | 설계·보안 | `system-design`, `api-and-interface-design`, `database-schema-designer`, `security-and-hardening` |
 | 기획·전략 | `create-prd`, `product-strategy`, `planning-document-writer`, `ax-consulting-planner`, `risk-assessment` |
 | 리서치·문서 | `research-synthesizer`, `research-report-writer`, `technical-writer`, `documentation-and-adrs`, `runbook-generator`, `release-notes`, `handoff` |
@@ -164,6 +180,8 @@ Plugin만 설치하려면:
 ├── skill-packs/               # 11 project-packed skills
 ├── scripts/
 │   ├── install.sh
+│   ├── install-specialists.py
+│   ├── specialists.lock.json
 │   ├── install-plugins.sh
 │   └── validate-skills.py
 ├── docs/
@@ -178,21 +196,16 @@ Plugin만 설치하려면:
 - 확인한 자료는 재사용하고, 변경 부분과 필요한 오류 근거를 우선 읽습니다. 사용자 레퍼런스를 따르는 색·카드·효과를 일괄 금지하지 않습니다.
 - 이전 승인은 같은 대상·행위·목적에만 이어받습니다. 개인 설정 변경이 관련 저장소 수정이나 게시 승인으로 확대되지 않습니다.
 
-두 스킬(`design-flow`, `planning-document-writer`)의 본문을 포함한 SKILL.md 글자 수 합계는 10,205자에서 6,695자로 약 34% 줄었습니다. 이는 실제 작업 토큰 절감률이 아닙니다. 이번 정리는 정적·설치 검사로 확인했으며 추가 모델 벤치마크를 실행하지 않았습니다. 공개 모델 예시와 각 사용자의 개인 기본값은 별도로 관리합니다.
-
-2026-09-14에는 `intent-refiner`의 공통 권한·질문·검증 지침 중복을 줄이고, 의도를 완료 조건으로 구체화하는 방법에 집중했습니다. 설명은 387→175자, SKILL.md 전체는 3,784→2,263자로 약 40% 줄었습니다. 전역 `AGENTS.md`의 공통 원칙과 조건부 보정·직접 실행은 유지합니다. 이 변경은 정적 검사로 확인했으며 실제 작업 토큰 절감률이나 행동 개선을 새로 측정하지 않았습니다.
-
 ## 검증
 
 Python 3와 PyYAML이 필요합니다. 계정 연결이나 개인 프로젝트 경로 없이 저장소를 검사하려면:
 
 ```bash
 python3 scripts/validate-skills.py --root . --static
-python3 scripts/test_static_validation.py
-python3 scripts/test_efficiency_harness.py
+python3 -B -m unittest discover -s scripts -p 'test_*.py'
 ```
 
-설치된 환경과 연결 상태를 확인하려면:
+전체 설치 검사는 내장 skill-creator와 문서, PDF, 프레젠테이션, 스프레드시트 플러그인이 필요합니다. 최소 설치 상태에서는 위의 정적 검사를 사용하세요.
 
 ```bash
 python3 "$HOME/.codex/scripts/validate-skills.py"
@@ -201,13 +214,13 @@ python3 "$HOME/.codex/skills/routing-doctor/scripts/audit_routing.py"
 
 앱과 터미널의 Codex 버전이 다르면 두 검사 모두 `--codex /path/to/codex`로 검증할 실행 파일을 지정할 수 있습니다. 프로젝트를 이동하거나 삭제했다면 `skill-packs/manifest.yaml`의 연결도 정리하세요. `projects: []`인 스킬은 보관된 상태이며 필요한 프로젝트에 연결할 수 있습니다.
 
-Validator는 skill metadata, 내부 링크, canonical name 중복, project pack symlink, visible skill graph, legacy routing 잔존과 53개 한국어 routing case를 함께 확인합니다.
+Validator는 skill metadata, 내부 링크, canonical name 중복, project pack symlink, visible skill graph, legacy routing 잔존과 105개 한국어 routing case를 함께 확인합니다.
 
-보정 구조는 Astra high의 격리된 두 작업에서 확인했습니다. 명확한 오타 수정은 보정을 생략했고, 거친 교육 메모는 보정 후 준비·절차·성공 확인이 있는 안내문으로 완성했습니다. 이는 대표 동작 확인이며 전체 작업 품질이나 토큰 절감률의 벤치마크는 아닙니다.
+이전 버전의 보정 구조는 Astra high의 격리된 두 작업에서 확인했습니다. 명확한 오타 수정은 보정을 생략했고, 거친 교육 메모는 보정 후 준비·절차·성공 확인이 있는 안내문으로 완성했습니다. 이는 대표 동작 확인이며 전체 작업 품질이나 토큰 절감률의 벤치마크는 아닙니다.
 
 스킬 절차 완화는 추가로 6개 요청을 수정 전·후 각각 실행해 비교했습니다. 표본의 완료 품질과 권한 준수는 유지됐고 일부 도구 호출은 줄었지만, 입력 토큰은 감소하지 않았습니다. [실행 조건·사례별 결과·측정 한계](docs/evaluations/2026-09-09.md)를 확인하세요.
 
-설계 근거: [공식 Astra 행동 가이드](https://developers.openai.com/api/docs/guides/latest-model#gpt-6-astra-behavior).
+[모델 선택](https://learn.chatgpt.com/docs/models) · [스킬 로딩과 자동 호출](https://learn.chatgpt.com/docs/build-skills) · [에이전트 설정과 권한](https://learn.chatgpt.com/docs/agent-configuration/subagents)
 
 ## License
 

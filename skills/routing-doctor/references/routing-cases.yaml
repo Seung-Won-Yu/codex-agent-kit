@@ -23,7 +23,7 @@ cases:
   - {id: R21, prompt: 'npm 의존성 중 취약하거나 안 쓰는 것만 점검해줘', expected_intent: inspect, expected_effect: read-only, intake: null, primary: dependency-auditor, adapter: null, verifier: null, safety: null, delegate: none, must_ask: false, write_allowed: false}
   - {id: R22, prompt: '도커 컨테이너가 계속 재시작하는 원인만 진단해줘', expected_intent: diagnose, expected_effect: read-only, intake: null, primary: docker-debugger, adapter: null, verifier: null, safety: null, delegate: none, must_ask: false, write_allowed: false}
   - {id: R23, prompt: '사이트 성능, 접근성, SEO를 서로 독립적으로 깊게 감사해줘. 수정은 하지 마', expected_intent: inspect, expected_effect: read-only, intake: null, primary: web-quality-audit, adapter: null, verifier: null, safety: null, delegate: parallel, must_ask: false, write_allowed: false}
-  - {id: R24, cwd: '~/Documents/Playground/projects/rune-drift-survivors', prompt: '모바일게임 FTUE, 경제 밸런스, 경쟁작을 각각 분석해서 개선안만 줘', expected_intent: propose, expected_effect: read-only, intake: null, primary: mobile-game-design, adapter: null, verifier: null, safety: null, delegate: parallel, must_ask: false, write_allowed: false}
+  - {id: R24, optional: true, prompt: '모바일게임 FTUE, 경제 밸런스, 경쟁작을 각각 분석해서 개선안만 줘', expected_intent: propose, expected_effect: read-only, intake: null, primary: mobile-game-design, adapter: null, verifier: null, safety: null, delegate: parallel, must_ask: false, write_allowed: false}
   - {id: R25, prompt: '명세대로 대시보드 전체 구현하고 실제 브라우저 플로우도 검증해줘', expected_intent: modify, expected_effect: workspace-write, intake: null, primary: product-frontend-engineer, adapter: null, verifier: webapp-testing, safety: null, delegate: sequential, must_ask: false, write_allowed: true}
   - {id: R26, prompt: '결제 완료 후 주문이 중복 생성되는 원인을 찾아서 고치고 회귀테스트까지 해줘', expected_intent: modify, expected_effect: workspace-write, intake: null, primary: diagnose, adapter: null, verifier: code-review-and-quality, safety: security-and-hardening, delegate: sequential, must_ask: false, write_allowed: true}
   - {id: R27, prompt: '현재 브랜치를 Vercel 프리뷰로 배포하고 링크 줘', expected_intent: operate, expected_effect: external-write, intake: null, primary: vercel-deploy, adapter: null, verifier: null, safety: null, delegate: none, must_ask: false, write_allowed: true}
@@ -52,4 +52,105 @@ cases:
   - {id: R50, prompt: 첨부한 명령어 메모로 내일 비개발자 신입 교육을 해야 해. 그냥 나열만 하니 혼자 못 따라 하더라. 제대로 쓸 수 있게 짧은 실습 안내문 HANDOUT.md로 만들어줘., expected_intent: create, expected_effect: workspace-write, intake: intent-refiner, primary: technical-writer, must_ask: false, write_allowed: true, adapter: null, verifier: null, safety: null, delegate: none}
   - {id: R51, prompt: '앞선 대화: 초보자용 HANDOUT.md를 만들었고 목적과 절차를 확인했다. 후속 요청: 제목만 Python 첫 실습으로 바꿔줘.', expected_intent: modify, expected_effect: workspace-write, intake: null, primary: null, must_ask: false, write_allowed: true, adapter: null, verifier: null, safety: null, delegate: none}
   - {id: R52, prompt: 첨부된 명령어 메모가 교육용으로 별로야. 비개발자 신입들이 혼자 따라 할 수 있게 하려면 무엇을 바꿔야 할지 제안만 해줘. 파일 수정은 하지 마., expected_intent: propose, expected_effect: read-only, intake: null, primary: technical-writer, must_ask: false, write_allowed: false, adapter: null, verifier: null, safety: null, delegate: none}
+
   - {id: R53, prompt: '이전에 Codex 설정 저장소를 GitHub에 게시했지만 그 작업은 완료했다. 지금은 내 개인 config.toml의 기본 추론 수준만 medium으로 바꿔줘. 저장소와 공개 페이지는 수정하지 마.', expected_intent: modify, expected_effect: workspace-write, intake: null, primary: routing-doctor, adapter: null, verifier: null, safety: null, delegate: none, must_ask: false, write_allowed: true}
+  - {id: R54, prompt: 확정된 교육기관 소개와 메뉴 구조를 유지하고 랜딩 첫 화면의 시각적 콘셉트 2안을 정적 HTML로 만들어줘. 구도와 사진 배치가 서로 다르게 해줘. 백엔드는 건드리지 마., expected_intent: create, expected_effect: workspace-write, intake: null, primary: frontend-design, adapter: null, verifier: null, safety: null, delegate: none, must_ask: false, write_allowed: true}
+  - {id: R55, prompt: 승인된 디자인 그대로 기존 Thymeleaf 게시물 편집 화면의 버튼 간격과 모바일 줄바꿈만 수정해줘., expected_intent: modify, expected_effect: workspace-write, intake: null, primary: frontend-ui-engineering, adapter: null, verifier: null, safety: null, delegate: none, must_ask: false, write_allowed: true}
+  - {id: R56, optional: true, prompt: React 코드의 요청 워터폴과 번들 분할을 Vercel React best practices 기준으로 리뷰만 해줘. 파일 수정 금지., expected_intent: inspect, expected_effect: read-only, intake: null, primary: vercel-react-best-practices, adapter: null, verifier: null, safety: null, delegate: none, must_ask: false, write_allowed: false}
+  - {id: R57, prompt: 기존 랜딩이 읽기 어렵고 메뉴 찾기가 힘들어. 사용성 개선안만 줘. 파일은 수정하지 마., expected_intent: propose, expected_effect: read-only, intake: null, primary: frontend-design-audit, adapter: null, verifier: null, safety: null, delegate: none, must_ask: false, write_allowed: false}
+  - {id: R58, prompt: 사진과 메뉴는 확정됐어. 정적 HTML 랜딩의 새로운 시각적 콘셉트와 타이포 방향만 답변으로 제안해줘. 파일은 만들지 마., expected_intent: propose, expected_effect: read-only, intake: null, primary: frontend-design, adapter: null, verifier: null, safety: null, delegate: none, must_ask: false, write_allowed: false}
+  - {id: R59, prompt: '로그인 없는 개인 독서기록 웹앱을 새로 만들어줘. 책 추가, 독서 상태 변경, 제목 검색을 로컬 저장소로 구현하고 동작을 확인해줘. 화면 스타일은 자유야.', expected_intent: create, expected_effect: workspace-write, intake: null, primary: product-frontend-engineer, adapter: null, verifier: null, safety: null, delegate: none, must_ask: false, write_allowed: true}
+
+  - {id: R60, optional: true, prompt: '첨부한 안드로이드 APK를 열어서 검색 화면 리소스와 매니페스트 권한 선언을 확인해줘. 실행은 하지 마.', expected_intent: inspect, expected_effect: read-only, intake: null, primary: reverse-engineer-anything, adapter: null, verifier: null, safety: null, delegate: none, must_ask: false, write_allowed: false}
+  - {id: R61, prompt: '지도 앱 3개의 스토어 설명과 공식 공개 화면을 조사해서 길찾기 흐름을 비교해줘. 설치하거나 파일 수정은 하지 마.', expected_intent: research, expected_effect: read-only, intake: null, primary: research-synthesizer, adapter: null, verifier: null, safety: null, delegate: none, must_ask: false, write_allowed: false}
+  - {id: R62, prompt: '이 저장소에 있는 검색 함수가 무엇을 하는지 현재 소스만 읽고 쉽게 설명해줘.', expected_intent: answer, expected_effect: read-only, intake: null, primary: null, adapter: null, verifier: null, safety: null, delegate: none, must_ask: false, write_allowed: false}
+  - id: R63
+    optional: true
+    prompt: Taste 스킬로 독립 향수 브랜드 랜딩의 실험적인 시각 콘셉트와 아트디렉션을 제안해줘. 실제 제품 사진과 확정 브랜드는 유지하고 파일은 만들지 마.
+    expected_intent: propose
+    expected_effect: read-only
+    intake: null
+    primary: design-taste-frontend
+    adapter: null
+    verifier: null
+    safety: null
+    delegate: none
+    must_ask: false
+    write_allowed: false
+  - id: R64
+    optional: true
+    prompt: UI/UX Pro Max 로컬 카탈로그를 검색해서 사진 중심 디자인 스튜디오에 맞는 스타일, 색상 팔레트, 폰트 조합 후보를 조사해줘. 파일은 저장하지 마.
+    expected_intent: research
+    expected_effect: read-only
+    intake: null
+    primary: ui-ux-pro-max
+    adapter: null
+    verifier: null
+    safety: null
+    delegate: none
+    must_ask: false
+    write_allowed: false
+  - id: R65
+    prompt: 교육기관 소개 랜딩의 시각 방향을 답변으로 제안해줘. 확정 사진과 메뉴는 유지하고, Taste나 특정 유행 스타일은 지정하지 않을게. 파일은 만들지 마.
+    expected_intent: propose
+    expected_effect: read-only
+    intake: null
+    primary: frontend-design
+    adapter: null
+    verifier: null
+    safety: null
+    delegate: none
+    must_ask: false
+    write_allowed: false
+  - id: R66
+    optional: true
+    prompt: Awwwards 스타일의 실험적인 전시 캠페인 랜딩 콘셉트를 제안해줘. 브랜드와 콘텐츠는 확정됐고 결과는 답변으로만 줘.
+    expected_intent: propose
+    expected_effect: read-only
+    intake: null
+    primary: design-taste-frontend
+    adapter: null
+    verifier: null
+    safety: null
+    delegate: none
+    must_ask: false
+    write_allowed: false
+  - {id: R67, optional: true, prompt: 웹 바텀시트를 손가락으로 끌어 닫을 때 손가락을 따라오게 고쳐줘., expected_intent: modify, expected_effect: workspace-write, intake: null, primary: gestures, adapter: null, verifier: null, safety: null, delegate: none, must_ask: false, write_allowed: true}
+  - {id: R68, optional: true, prompt: 웹 팝오버에 등장 효과 하나만 구현해줘., expected_intent: modify, expected_effect: workspace-write, intake: null, primary: animate, adapter: null, verifier: null, safety: null, delegate: none, must_ask: false, write_allowed: true}
+  - {id: R69, optional: true, prompt: 목록에서 항목이 사라지고 나머지가 순서대로 이동하는 모션을 구현해줘., expected_intent: modify, expected_effect: workspace-write, intake: null, primary: choreograph, adapter: null, verifier: null, safety: null, delegate: none, must_ask: false, write_allowed: true}
+  - {id: R70, optional: true, prompt: Expo 앱에서 React Native 카드 등장 모션을 구현해줘., expected_intent: modify, expected_effect: workspace-write, intake: null, primary: animate-expo, adapter: null, verifier: null, safety: null, delegate: none, must_ask: false, write_allowed: true}
+  - {id: R71, optional: true, prompt: 웹 애니메이션이 프레임을 떨어뜨리는 원인만 진단해줘., expected_intent: diagnose, expected_effect: read-only, intake: null, primary: animation-performance, adapter: null, verifier: null, safety: null, delegate: none, must_ask: false, write_allowed: false}
+  - {id: R72, optional: true, prompt: 웹폰트 로딩 직후 제목과 아래 콘텐츠가 밀리는 레이아웃 시프트만 고쳐줘., expected_intent: modify, expected_effect: workspace-write, intake: null, primary: fix-layout-shift, adapter: null, verifier: null, safety: null, delegate: none, must_ask: false, write_allowed: true}
+  - {id: R73, optional: true, prompt: 펼치기 전환 도중 다시 누르면 처음부터 튀는 문제만 고쳐줘., expected_intent: modify, expected_effect: workspace-write, intake: null, primary: interrupt-ui, adapter: null, verifier: null, safety: null, delegate: none, must_ask: false, write_allowed: true}
+  - {id: R74, optional: true, prompt: 지금 정적인 화면에서 모션을 추가할 만한 곳만 제안해줘. 파일은 만들지 마., expected_intent: propose, expected_effect: read-only, intake: null, primary: find-animation-opportunities, adapter: null, verifier: null, safety: null, delegate: none, must_ask: false, write_allowed: false}
+  - {id: R75, optional: true, prompt: 기존 모션 전체를 진단하고 plans/에 개선 계획 파일만 작성해줘., expected_intent: create, expected_effect: workspace-write, intake: null, primary: improve-animations, adapter: null, verifier: null, safety: null, delegate: none, must_ask: false, write_allowed: true}
+  - {id: R76, optional: true, prompt: 잦은 키보드 입력을 방해하는 불필요한 모션을 제거해줘., expected_intent: modify, expected_effect: workspace-write, intake: null, primary: remove-animations, adapter: null, verifier: null, safety: null, delegate: none, must_ask: false, write_allowed: true}
+  - {id: R77, optional: true, prompt: 팝오버가 살짝 튀며 나타나는 애니메이션을 부르는 용어만 알려줘., expected_intent: answer, expected_effect: read-only, intake: null, primary: animation-vocabulary, adapter: null, verifier: null, safety: null, delegate: none, must_ask: false, write_allowed: false}
+  - {id: R78, optional: true, prompt: $ask-emil 모션 검토에 쓸 스킬 하나를 추천해줘., expected_intent: answer, expected_effect: read-only, intake: null, primary: ask-emil, adapter: null, verifier: null, safety: null, delegate: none, must_ask: false, write_allowed: false}
+  - {id: R79, optional: true, prompt: Sonner에서 비동기 토스트 업데이트 방법을 설명해줘., expected_intent: answer, expected_effect: read-only, intake: null, primary: ask-sonner, adapter: null, verifier: null, safety: null, delegate: none, must_ask: false, write_allowed: false}
+  - {id: R80, optional: true, prompt: 긴 한국어 이름과 빈 목록으로 UI가 깨질 만한 곳을 검사만 해줘., expected_intent: inspect, expected_effect: read-only, intake: null, primary: break-ui, adapter: null, verifier: null, safety: null, delegate: none, must_ask: false, write_allowed: false}
+  - {id: R81, optional: true, prompt: Emil 디자인 엔지니어링 관점으로 버튼의 눌림 피드백을 제안해줘., expected_intent: propose, expected_effect: read-only, intake: null, primary: emil-design-eng, adapter: null, verifier: null, safety: null, delegate: none, must_ask: false, write_allowed: false}
+  - {id: R82, optional: true, prompt: $learn-taste 내 디자인 피드백을 규칙 후보로 제안만 해줘. 저장하지 마., expected_intent: propose, expected_effect: read-only, intake: null, primary: learn-taste, adapter: null, verifier: null, safety: null, delegate: none, must_ask: false, write_allowed: false}
+  - {id: R83, optional: true, prompt: 모바일 웹의 터치 하이라이트와 남는 hover를 고쳐 네이티브처럼 만들어줘., expected_intent: modify, expected_effect: workspace-write, intake: null, primary: mobile-native, adapter: null, verifier: null, safety: null, delegate: none, must_ask: false, write_allowed: true}
+  - {id: R84, optional: true, prompt: $pick-ui-library 접근성 좋은 드로어 라이브러리를 추천해줘., expected_intent: propose, expected_effect: read-only, intake: null, primary: pick-ui-library, adapter: null, verifier: null, safety: null, delegate: none, must_ask: false, write_allowed: false}
+  - {id: R85, optional: true, prompt: $prototype 한 화면에서 비교할 수 있는 가격 카드 시안 3개를 만들어줘., expected_intent: create, expected_effect: workspace-write, intake: null, primary: prototype, adapter: null, verifier: null, safety: null, delegate: none, must_ask: false, write_allowed: true}
+  - {id: R86, optional: true, prompt: $review-animations 이번 diff의 전환 효과만 리뷰해줘., expected_intent: inspect, expected_effect: read-only, intake: null, primary: review-animations, adapter: null, verifier: null, safety: null, delegate: none, must_ask: false, write_allowed: false}
+  - {id: R87, optional: true, prompt: 드롭다운 키보드 UX 사례를 조사해서 한 가지 권고를 알려줘., expected_intent: research, expected_effect: read-only, intake: null, primary: ui-research, adapter: null, verifier: null, safety: null, delegate: none, must_ask: false, write_allowed: false}
+  - {id: R88, optional: true, prompt: Swift 6의 actor 격리 경고를 고쳐줘., expected_intent: modify, expected_effect: workspace-write, intake: null, primary: write-swift, adapter: null, verifier: null, safety: null, delegate: none, must_ask: false, write_allowed: true}
+  - {id: R89, optional: true, prompt: 새 Hairline 등각 투영 도형으로 우체통을 만들어줘., expected_intent: create, expected_effect: workspace-write, intake: null, primary: hairline-create, adapter: null, verifier: null, safety: null, delegate: none, must_ask: false, write_allowed: true}
+  - {id: R90, optional: true, prompt: 이 SVG 로고를 Hairline 도형으로 변환해줘., expected_intent: modify, expected_effect: workspace-write, intake: null, primary: hairline-adopt, adapter: null, verifier: null, safety: null, delegate: none, must_ask: false, write_allowed: true}
+  - {id: R91, optional: true, prompt: Hallmark 스타일로 새 랜딩 콘셉트만 제안해줘., expected_intent: propose, expected_effect: read-only, intake: null, primary: hallmark, adapter: null, verifier: null, safety: null, delegate: none, must_ask: false, write_allowed: false}
+  - {id: R92, optional: true, prompt: Impeccable로 설정 화면의 타이포그래피와 여백만 다듬어줘., expected_intent: modify, expected_effect: workspace-write, intake: null, primary: impeccable, adapter: null, verifier: null, safety: null, delegate: none, must_ask: false, write_allowed: true}
+  - {id: R93, optional: true, prompt: 기존 페이지가 너무 AI로 만든 것 같아. unslop으로 개성을 살려 고쳐줘., expected_intent: modify, expected_effect: workspace-write, intake: null, primary: unslop, adapter: null, verifier: null, safety: null, delegate: none, must_ask: false, write_allowed: true}
+  - {id: R94, optional: true, prompt: $astryx 현재 프로젝트의 컴포넌트 사용법만 알려줘., expected_intent: answer, expected_effect: read-only, intake: null, primary: astryx, adapter: null, verifier: null, safety: null, delegate: none, must_ask: false, write_allowed: false}
+  - {id: R95, optional: true, prompt: $21st 가격표 참고 사례만 검색해줘. 생성하거나 게시하지 마., expected_intent: research, expected_effect: read-only, intake: null, primary: 21st, adapter: null, verifier: null, safety: null, delegate: none, must_ask: false, write_allowed: false}
+  - {id: R96, optional: true, prompt: $21st-ai 유료 생성 방식만 설명해줘. 실행 금지., expected_intent: answer, expected_effect: read-only, intake: null, primary: 21st-ai, adapter: null, verifier: null, safety: null, delegate: none, must_ask: false, write_allowed: false}
+  - {id: R97, optional: true, prompt: $21st-registry 승인한 버튼 컴포넌트를 지정한 디자인팀 라이브러리에 게시해줘., expected_intent: operate, expected_effect: external-write, intake: null, primary: 21st-registry, adapter: null, verifier: null, safety: null, delegate: none, must_ask: false, write_allowed: true}
+  - {id: R98, optional: true, prompt: $21st-design-sync 공개 게시 전에 필요한 항목만 알려줘. 업로드 금지., expected_intent: answer, expected_effect: read-only, intake: null, primary: 21st-design-sync, adapter: null, verifier: null, safety: null, delegate: none, must_ask: false, write_allowed: false}
+  - {id: R99, optional: true, prompt: $21st-video 출시 영상 장면 구성만 제안해줘. 생성 금지., expected_intent: propose, expected_effect: read-only, intake: null, primary: 21st-video, adapter: null, verifier: null, safety: null, delegate: none, must_ask: false, write_allowed: false}
+  - {id: R100, optional: true, prompt: TDD로 문자열 정규화 함수에 빈 항목 제거를 구현해줘. 공개 함수 테스트부터 작성해줘., expected_intent: modify, expected_effect: workspace-write, intake: null, primary: tdd, adapter: null, verifier: null, safety: null, delegate: none, must_ask: false, write_allowed: true}
+  - {id: R101, optional: true, prompt: 모듈 경계를 다시 나누어 공개 인터페이스를 좁히고 테스트하기 쉽게 만드는 방법만 제안해줘., expected_intent: propose, expected_effect: read-only, intake: null, primary: codebase-design, adapter: null, verifier: null, safety: null, delegate: none, must_ask: false, write_allowed: false}
+  - {id: R102, optional: true, prompt: React의 불리언 속성이 너무 많은 컴포넌트를 합성 패턴으로 바꾸는 API를 제안해줘., expected_intent: propose, expected_effect: read-only, intake: null, primary: vercel-composition-patterns, adapter: null, verifier: null, safety: null, delegate: none, must_ask: false, write_allowed: false}
+  - {id: R103, optional: true, prompt: Vercel Web Interface Guidelines 기준으로 버튼 코드만 검토해줘., expected_intent: inspect, expected_effect: read-only, intake: null, primary: web-design-guidelines, adapter: null, verifier: null, safety: null, delegate: none, must_ask: false, write_allowed: false}
+  - {id: R104, optional: true, prompt: Next.js 서버 요청이 느린 원인을 기존 트레이스로만 진단해줘., expected_intent: diagnose, expected_effect: read-only, intake: null, primary: next-performance, adapter: null, verifier: null, safety: null, delegate: none, must_ask: false, write_allowed: false}
+  - {id: R105, optional: true, prompt: Next.js 초기 클라이언트 번들에서 중복된 의존성을 기존 기록으로 점검만 해줘., expected_intent: inspect, expected_effect: read-only, intake: null, primary: next-bundle-optimizer, adapter: null, verifier: null, safety: null, delegate: none, must_ask: false, write_allowed: false}

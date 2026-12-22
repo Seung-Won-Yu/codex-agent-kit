@@ -14,7 +14,7 @@
 | `create-prd` | 제품 목표, 사용자, 요구사항, 범위와 성공 조건을 갖춘 정식 PRD |
 | `database-schema-designer` | SQL·NoSQL 스키마, 관계, 제약, 인덱스, ERD와 migration 설계 |
 | `dependency-auditor` | npm 취약점, outdated·unused dependency 감사 |
-| `design-flow` | 신규 제품·대형 기능·리디자인의 기획→구현→검증 전체 흐름 |
+| `frontend-design` | 랜딩 페이지의 구도, 타이포그래피와 시각 방향 |
 | `diagnose` | 코드·로그 기반 원인 분리, 가능한 재현·검증, 승인 범위 안의 수정 |
 | `docker-debugger` | Dockerfile, container, Compose와 image 최적화 문제 해결 |
 | `documentation-and-adrs` | 아키텍처 결정, trade-off와 저장소 규칙을 ADR로 기록 |

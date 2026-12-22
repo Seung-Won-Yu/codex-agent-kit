@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="GPT-6 Astra를 위한 조건부 의도 보정과 직접 실행. 필요한 스킬만 읽고 중복 작업을 줄이는 개인 Codex 설정."
+      content="GPT-6.3 Astra를 위한 조건부 의도 보정과 직접 실행. 필요한 스킬만 읽고 중복 작업을 줄이는 개인 Codex 설정."
     />
     <meta id="themeColor" name="theme-color" content="#ffffff" />
     <meta property="og:type" content="website" />
@@ -14,14 +14,14 @@
     <meta property="og:title" content="Codex Agent Kit | 요청은 간단하게. 결과는 정확하게." />
     <meta
       property="og:description"
-      content="명확하면 바로 실행, 모호하면 한 번 보정. GPT-6 Astra high와 48개 스킬을 연결하는 개인 Codex 운영 설정."
+      content="명확하면 바로 실행, 모호하면 한 번 보정. GPT-6.3 Astra xhigh와 48개 스킬을 연결하는 개인 Codex 운영 설정."
     />
     <meta property="og:url" content="https://seung-won-yu.github.io/codex-agent-kit/" />
     <meta name="twitter:card" content="summary" />
     <meta name="twitter:title" content="Codex Agent Kit | 요청은 간단하게. 결과는 정확하게." />
     <meta
       name="twitter:description"
-      content="명확하면 바로 실행, 모호하면 한 번 보정. GPT-6 Astra high와 48개 스킬을 연결하는 개인 Codex 운영 설정."
+      content="명확하면 바로 실행, 모호하면 한 번 보정. GPT-6.3 Astra xhigh와 48개 스킬을 연결하는 개인 Codex 운영 설정."
     />
     <link rel="canonical" href="https://seung-won-yu.github.io/codex-agent-kit/" />
     <title>Codex Agent Kit | Installable Personal Setup</title>
@@ -142,7 +142,7 @@
             쓸 수 있는 결과까지 완성하는 개인 Codex 세팅.
           </p>
           <p class="lede" data-reveal>
-            GPT-6 Astra high를 중심으로 전역 규칙, 3개 전문 에이전트,
+            GPT-6.3 Astra xhigh를 중심으로 전역 규칙, 3개 전문 에이전트,
             48개 personal skill과 10개 plugin을 하나의 흐름으로 정리했습니다.
           </p>
           <div class="hero-actions" data-reveal>
@@ -313,14 +313,14 @@
         <div class="section-heading">
           <p class="eyebrow">Agent Orchestration</p>
           <h2 id="agents-title">세 역할만 두고<br />책임은 선명하게</h2>
-          <p class="section-note">최대 child 3개, 깊이 1, writing lane 1개.</p>
+          <p class="section-note">최대 3개, 깊이 1단계. 파일 변경과 통합은 메인 에이전트가 맡습니다.</p>
         </div>
         <div class="layer-list">
           <article class="layer-item">
             <span class="layer-index">01</span>
             <div>
               <h3>explorer-fast</h3>
-              <p>GPT-5.6 Terra medium · read-only</p>
+              <p>GPT-6.1 Terra medium · 탐색 전용</p>
               <dl>
                 <dt>역할</dt>
                 <dd>독립적인 코드 탐색, 현재 자료 리서치, 근거 수집</dd>
@@ -333,7 +333,7 @@
             <span class="layer-index">02</span>
             <div>
               <h3>reviewer-deep</h3>
-              <p>GPT-5.6 Sol high · read-only</p>
+              <p>GPT-6.2 Sol high · 검토 전용</p>
               <dl>
                 <dt>역할</dt>
                 <dd>중요 변경의 정확성, 회귀, 보안, 구조와 테스트 누락 리뷰</dd>
@@ -346,7 +346,7 @@
             <span class="layer-index">03</span>
             <div>
               <h3>verifier</h3>
-              <p>GPT-5.6 Terra medium · workspace-write</p>
+              <p>GPT-6.1 Terra medium · 검증 전용</p>
               <dl>
                 <dt>역할</dt>
                 <dd>테스트, lint, type check, build, 실제 브라우저 흐름 검증</dd>
@@ -363,7 +363,7 @@
           <p class="eyebrow">48 Personal Skills</p>
           <h2 id="skills-title">각 스킬이 맡는 일을 한눈에</h2>
           <p class="section-note">
-            37개 범용 스킬은 전역에서, game·visual·supabase 11개는 연결된 프로젝트에서만 자동 노출됩니다.
+            기본 37개와 프로젝트 전용 11개를 검색할 수 있습니다. <a href="https://github.com/Seung-Won-Yu/codex-agent-kit/blob/main/docs/specialists.md">전문 스킬 6개 선택 설치 ↗</a>
           </p>
         </div>
         <div>
@@ -407,8 +407,8 @@
       <section id="install" class="section-grid section-tint" aria-labelledby="install-title">
         <div class="section-heading">
           <p class="eyebrow">One-command Setup</p>
-          <h2 id="install-title">현재 세팅을<br />그대로 설치</h2>
-          <p class="section-note">Codex desktop app과 CLI가 설치되고 로그인된 macOS 환경을 기준으로 합니다.</p>
+          <h2 id="install-title">기본 구성과<br />전문 스킬 설치</h2>
+          <p class="section-note">새 macOS 환경에서 전체 교체하는 예시입니다. 기존 환경에서는 ./scripts/install.sh로 병합하세요.</p>
         </div>
         <div class="content-stack">
           <div class="install-meta" aria-label="설치 흐름 특징">
@@ -431,10 +431,10 @@ cd codex-agent-kit
             <article class="card accent-green">
               <h3>한 번에 적용되는 구성</h3>
               <ul>
-                <li>Global AGENTS.md와 Astra high · workspace-write config</li>
+                <li>Global AGENTS.md와 Astra xhigh · workspace-write config</li>
                 <li>3 custom agents와 4 domain playbooks</li>
                 <li>37 global + 11 packed personal skills</li>
-                <li>xhigh profile, validator, 10 plugins</li>
+                <li>한국어 라우팅 사례 105개와 플러그인 10개</li>
               </ul>
             </article>
             <article class="card accent-blue">
@@ -442,7 +442,7 @@ cd codex-agent-kit
               <ul>
                 <li><code>--exact</code>는 기존 personal layer를 timestamp 백업</li>
                 <li>Codex 기본 <code>.system</code> skills는 그대로 유지</li>
-                <li>프로젝트 경로만 manifest에서 맞춤</li>
+                <li>프로젝트 팩은 manifest와 링크로 연결</li>
                 <li>설치 뒤 validator로 skill graph 확인</li>
               </ul>
             </article>
@@ -470,7 +470,7 @@ codex --profile xhigh</code></pre>
         <a href="https://github.com/Seung-Won-Yu/codex-agent-kit">Source on GitHub</a>
       </nav>
     </footer>
-    <script src="assets/skills.js?v=catalog-v3"></script>
+    <script src="assets/skills.js?v=catalog-v4"></script>
     <script src="assets/app.js?v=astra-intake-v1"></script>
   </body>
 </html>

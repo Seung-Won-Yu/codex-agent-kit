@@ -16,13 +16,13 @@
 
 ## 2. Agents and playbooks
 
-`agents/`에는 세 개의 제한된 역할만 둡니다.
+`agents/`에는 세 역할을 정의합니다. 실제 권한은 부모 세션을 따릅니다. 탐색과 리뷰에는 읽기 전용 행동 지침을 적용합니다.
 
-| Agent | 권한 | 책임 |
+| Agent | 모델 | 책임 |
 | --- | --- | --- |
-| `explorer-fast` | read-only | 독립적인 코드 탐색과 리서치 |
-| `reviewer-deep` | read-only | 어려운 변경의 독립 리뷰 |
-| `verifier` | workspace-write | 테스트·빌드·브라우저 검증 |
+| `explorer-fast` | GPT-6.1 Terra medium | 독립적인 코드 탐색과 리서치 |
+| `reviewer-deep` | GPT-6.2 Sol high | 어려운 변경의 독립 리뷰 |
+| `verifier` | GPT-6.1 Terra medium | 테스트·빌드·브라우저 검증 |
 
 `agents/playbooks/`는 복합 작업에서만 읽는 frontend, backend, design-prototype, docs-research 지침입니다. 평범한 단일 작업의 선행 라우터가 아닙니다.
 
@@ -44,13 +44,13 @@
 
 ## 5. Local configuration
 
-`config/codex.config.sample.toml`은 GPT-6 Astra high, workspace-write, agent, plugin과 desktop 기본값을 담은 portable base입니다. 계정 정보와 기기별 실행 경로는 포함하지 않습니다. `--with-config` 설치에서 실제 `config.toml`로 적용됩니다.
+`config/codex.config.sample.toml`은 GPT-6.3 Astra xhigh, workspace-write, agent, plugin과 desktop 기본값을 담은 portable base입니다. 계정 정보와 기기별 실행 경로는 포함하지 않습니다. `--with-config` 설치에서 실제 `config.toml`로 적용됩니다.
 
-`config/xhigh.config.sample.toml`은 가장 어려운 작업에만 쓰는 선택형 profile입니다.
+`config/xhigh.config.sample.toml`은 기존 호출을 유지하는 호환 profile입니다. 기본값도 xhigh입니다.
 
 ## 6. Validation
 
-`python3 scripts/validate-skills.py --root . --static`은 저장소의 메타데이터·로컬 링크·pack 등록·53개 사례 구조를 검사합니다. 기본 설치 환경 검증은 다음도 함께 확인합니다.
+`python3 scripts/validate-skills.py --root . --static`은 저장소의 메타데이터·로컬 링크·pack 등록·105개 사례 구조를 검사합니다. 기본 설치 환경 검증은 다음도 함께 확인합니다.
 
 - global/packed skill metadata
 - canonical name 중복
@@ -60,7 +60,7 @@
 - legacy meta-router 잔존
 - routing regression corpus
 
-`skills/routing-doctor/references/routing-cases.yaml`에는 한국어 실사용형 요청 53개가 들어 있습니다.
+`skills/routing-doctor/references/routing-cases.yaml`에는 한국어 실사용형 요청 105개가 들어 있습니다.
 
 ## 7. Installation
 
@@ -70,7 +70,7 @@
 - `--with-config`: quality-first portable `config.toml` 적용
 - `--plugins`: 현재 사용하는 10개 plugin 설치·활성화
 
-Codex가 제공하는 `skills/.system`은 유지합니다. 프로젝트 pack 경로는 사용자명 없는 `~/...` 형식으로 저장하며 다른 머신에서는 manifest만 조정합니다.
+Codex가 제공하는 `skills/.system`은 유지합니다. 공개 manifest에는 개인 경로가 없고 기존 연결은 병합 설치에서 보존됩니다. [선택 스킬과 프로젝트 연결](specialists.md)을 확인하세요.
 
 ## 8. Effort And Completion
 

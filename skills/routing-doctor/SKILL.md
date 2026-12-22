@@ -1,6 +1,6 @@
 ---
 name: routing-doctor
-description: Audit or develop a Codex setup's global AGENTS.md, skill descriptions, project skill packs, routing boundaries, agent delegation rules, or routing regression corpus. Use only when Codex routing/configuration itself is the subject; do not use to dispatch ordinary domain work.
+description: 'Own audits and authorized edits of local Codex config.toml, model/agent settings, AGENTS.md, skills, routing boundaries, and routing tests. Use openai-docs as supporting product documentation when needed. Not for general Codex usage questions or dispatching ordinary domain work.'
 ---
 
 # Routing Doctor
@@ -9,7 +9,7 @@ Keep routing native and measurable. Diagnose the setup, change it only when auth
 
 ## Workflow
 
-1. Read the active global/project `AGENTS.md`, `config.toml`, custom agent definitions, visible skill descriptions, and relevant project skill roots.
+1. Read the active global/project `AGENTS.md`, `config.toml`, custom agent definitions, the actual visible skill catalog and relevant metadata, and relevant project skill roots.
 2. Establish the request's intent and effect ceiling. An audit or proposal is read-only; configuration edits require explicit create/modify authority.
 3. Prefer direct domain-skill selection. Allow one conditional intent-refiner intake pass for consequential ambiguity; remove redundant dispatcher stages and repeated prompt rewriting.
 4. Check optional `intake` (intent-refiner only), then domain `primary`, optional `adapter`, optional `verifier`, and conditional `safety`. Intake does not replace the domain owner.
@@ -23,15 +23,15 @@ From this skill directory:
 
 ```bash
 python3 scripts/audit_routing.py
-python3 scripts/audit_routing.py --run --ids R03,R13,R18,R27,R35,R39
+python3 scripts/audit_routing.py --run --ids R03,R35,R39,R55,R57,R59
 python3 scripts/audit_routing.py --run
 ```
 
 Use `--codex /path/to/codex` to test the intended runtime when app and terminal versions differ.
 
-The default command is deterministic and makes no model calls. `--run` launches ephemeral read-only Codex classification tasks and compares their JSON output with the corpus.
+Use --static for portable structure checks. Default validation checks installed skill visibility without model calls. --run inherits the configured model and effort unless overridden. Use --ids to select representative cases. The default check confirms policy metadata only for explicit-only skills. Test a named invocation in a clean session to verify actual loading. Check the actual tool trace separately for task completion. `--run` launches ephemeral read-only Codex classification tasks and compares their JSON output with the corpus.
 
-Read [references/routing-policy.md](references/routing-policy.md) for invariants and score gates. The labeled Korean cases are in [references/routing-cases.yaml](references/routing-cases.yaml).
+Read [references/routing-policy.md](references/routing-policy.md) for invariants and score gates. Optional cases are skipped only when their specialist is absent. A requested skipped ID fails the run. The labeled Korean cases are in [references/routing-cases.yaml](references/routing-cases.yaml).
 
 ## Boundaries
 
