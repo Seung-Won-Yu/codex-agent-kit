@@ -3,6 +3,7 @@ import hashlib
 import importlib.util
 import json
 import os
+import re
 from pathlib import Path
 import subprocess
 import tempfile
@@ -31,13 +32,41 @@ class KitTests(unittest.TestCase):
         self.assertEqual(105, len(cases))
         self.assertEqual(39, len({c["primary"] for c in cases[66:]}))
         locked = json.loads(specialists.LOCK.read_text())
-        self.assertEqual(set(locked), {c["primary"] for c in cases[99:]})
+        groups = {n:v["group"] for n,v in locked.items() if v.get("group")}
+        self.assertEqual(len(groups), 25)
+        for name, group in groups.items():
+            self.assertIn(group, specialists.GROUPS)
+            self.assertTrue(locked[name]["ko"])
+            self.assertTrue(locked[name]["guide"])
+            self.assertTrue(locked[name]["description"])
+            self.assertTrue(locked[name]["stars"] > 0)
+        self.assertEqual(set(groups.values()), specialists.GROUPS)
+        names = re.findall(r'name: "([^"]+)"', (ROOT/"assets/skills.js").read_text())
+        actual = {p.parent.name for d in ("skills", "skill-packs") for p in (ROOT/d).rglob("SKILL.md")}
+        self.assertCountEqual(names, actual | set(locked))
+        self.assertEqual(len(names), 79)
+        self.assertEqual(set(locked), set(groups) | {c["primary"] for c in cases[99:]} | set(specialists.FOCUS))
         self.assertFalse((ROOT / "skills/design-flow").exists())
         for spec in locked.values():
             self.assertRegex(spec["ref"], "^[a-f0-9]{40}$")
             self.assertIn("SKILL.md", spec["files"])
             for digest in spec["files"].values():
                 self.assertRegex(digest, "^[a-f0-9]{64}$")
+
+    def test_group_selection_and_reference_install(self):
+        script = ROOT/"scripts/install-specialists.py"
+        lock = json.loads(specialists.LOCK.read_text())
+        result = subprocess.check_output(["python3", str(script), "--group", "database", "games"], text=True)
+        self.assertCountEqual([line.split()[0] for line in result.splitlines()],
+                              [n for n, spec in lock.items() if spec.get("group") in {"games", "database"}])
+        raw = b"---\nname: original\ndescription: upstream\n---\n"
+        spec = dict(lock["vitest"], files={"SKILL.md": hashlib.sha256(raw).hexdigest()})
+        with tempfile.TemporaryDirectory() as tmp, patch.object(subprocess, "check_output", return_value=raw):
+            specialists.install("vitest", spec, Path(tmp))
+            folder = Path(tmp)/"vitest"
+            self.assertEqual((folder/"UPSTREAM.md").read_bytes(), raw)
+            self.assertIn(spec["guide"], (folder/"SKILL.md").read_text())
+            self.assertIn(spec["ref"], (folder/"SOURCE.md").read_text())
 
     def test_specialist_integrity_and_no_overwrite(self):
         data = b"---\nname: example\ndescription: example\n---\n"
@@ -85,7 +114,7 @@ class KitTests(unittest.TestCase):
             self.assertIn('model_reasoning_effort="high"', mock.call_args.args[0])
 
     def test_linked_target_stops_before_any_write(self):
-        for path in ("AGENTS.md", "config.toml", "skills/diagnose/SKILL.md"):
+        for path in ("AGENTS.md", "config.toml", "sol.config.toml", "astra.config.toml", "skills/diagnose/SKILL.md"):
             with self.subTest(path=path), tempfile.TemporaryDirectory() as tmp:
                 home = Path(tmp)/"home"
                 target = home/path
@@ -115,7 +144,11 @@ class KitTests(unittest.TestCase):
                                env={**os.environ, "CODEX_HOME":tmp}, check=True, capture_output=True)
             install("--with-config")
             self.assertIn('gpt-6.3-astra', (home/"config.toml").read_text())
-            self.assertEqual(len(list((home/"skills").glob("*/SKILL.md"))), 37)
+            self.assertEqual(len(list((home/"skills").glob("*/SKILL.md"))), 34)
+            for profile, model in (("astra","gpt-6.3-astra"), ("sol","gpt-6.2-sol")):
+                self.assertIn(f'model = "{model}"', (home/f"{profile}.config.toml").read_text())
+            for role in ("explorer-fast", "reviewer-deep", "verifier"):
+                self.assertIn('model = "gpt-6.2-sol"', (home/f"agents/{role}.toml").read_text())
             manifest = home/"skill-packs/manifest.yaml"
             self.assertFalse(yaml.safe_load(manifest.read_text())["scan_roots"])
             manifest.write_text("preserve my paths")

@@ -2,6 +2,9 @@
 from hashlib import sha256
 from html.parser import HTMLParser
 import json
+import sqlite3
+
+import compare_routing as report
 import unittest
 
 from build_showcase import build, ROOT, TARGET
@@ -58,19 +61,55 @@ class ShowcaseTests(unittest.TestCase):
     def test_route_map_matches_archive(self):
         rows = self.data["routes"]
         self.assertEqual(len({r["id"] for r in rows}), 105)
-        self.assertEqual(sum(r["tokens"] for r in rows), 1649942)
-        self.assertEqual(sum(r["must_ask"] for r in rows), 5)
-        self.assertEqual([(r["id"], r["errors"]) for r in rows if r["errors"]], [("R07", ["expected_intent"])])
+        cases = report.audit.load_cases()
+        preds, tokens, exact = report.summarize(report.read(report.REFRESH)["astra"], cases)
+        self.assertEqual(sum(r["tokens"] for r in rows), tokens["gross"])
+        self.assertEqual(sum(not r["errors"] for r in rows), exact)
+        for row, case in zip(rows, cases):
+            self.assertEqual(row["id"], case["id"])
+            errors = {k:case[k] for k in report.audit.FIELDS if preds[row["id"]][k] != case[k]}
+            self.assertEqual(row["errors"], list(errors))
+            self.assertEqual(row["expected"], errors)
         by_id = {r["id"]: r for r in rows}
         self.assertFalse(by_id["R07"]["write_allowed"])
         self.assertEqual(by_id["R81"]["primary"], "emil-design-eng")
+
+    def test_probe_coverage(self):
+        manifest = json.loads((ROOT / "scripts/specialists.lock.json").read_text())
+        groups = [manifest[s]["group"] for s in self.data["probes"] if s in manifest and "group" in manifest[s]]
+        self.assertCountEqual(groups, ["design","games","frontend","backend","database","analysis"])
+        for name, sample in self.data["probes"].items():
+            for profile in ("astra","sol"):
+                self.assertGreater(sample[profile]["tokens"], 0)
+                self.assertEqual(sample[profile]["reads"], [name])
+
+    def test_order_index_on_synthetic_data(self):
+        report = json.loads((ROOT / "docs/evaluations/refresh-2026-12-23.json").read_text())
+        sql = "CREATE INDEX idx_orders_feed ON orders (customer_id, created_at DESC, id DESC);"
+        self.assertEqual([r["sql"] for r in report["database"]["rows"]], [sql, sql])
+        db = sqlite3.connect(":memory:")
+        self.addCleanup(db.close)
+        db.execute("CREATE TABLE orders(id INTEGER PRIMARY KEY, customer_id INTEGER, created_at INTEGER)")
+        db.executemany("INSERT INTO orders VALUES(?,?,?)", ((i, i % 97, i // 200) for i in range(50000)))
+        query = "SELECT id FROM orders WHERE customer_id=? ORDER BY created_at DESC, id DESC LIMIT 20"
+        def plan():
+            return " ".join(row[-1] for row in db.execute("EXPLAIN QUERY PLAN " + query, (42,)))
+        def results():
+            return [db.execute(query, (i,)).fetchall() for i in (0, 42, 96, 97)]
+        self.assertIn("SCAN orders", plan())
+        self.assertIn("TEMP B-TREE", plan())
+        original = results()
+        db.execute(sql)
+        self.assertEqual(results(), original)
+        self.assertIn("SEARCH orders USING COVERING INDEX idx_orders_feed", plan())
+        self.assertNotIn("TEMP B-TREE", plan())
 
     def test_page_links_and_assets(self):
         page = Links()
         page.feed((ROOT / "index.html").read_text())
         self.assertEqual(len(page.ids), len(set(page.ids)))
         self.assertFalse(page.targets.difference(page.ids))
-        self.assertIn("assets/showcase-data.js", page.assets)
+        self.assertTrue({"assets/showcase-data.js", "assets/fullstack.js", "assets/fullstack.css"} <= page.assets)
         for path in page.assets:
             self.assertTrue((ROOT / path).is_file(), path)
 

@@ -8,6 +8,8 @@
 - Local changes: narrowed trigger description, added an application-scope section, and made the upstream design process conditional on authorized implementation. Proposal-only requests stop before file/code creation and do not require token tables or wireframes. Other upstream guidance remains beneath it. No upstream script execution or dependency installation.
 - Updates: review upstream differences and preserve/re-evaluate local integration; do not silently overwrite it.
 
+Rechecked against anthropics/skills c82f95bc9d46711013adb11f692bcd915f559ce0 on 2026-12-23. Kept the conditional process and added a product evidence check.
+
 ## Impeccable reference integration
 
 - Integrated: 2026-11-04 (Asia/Seoul).

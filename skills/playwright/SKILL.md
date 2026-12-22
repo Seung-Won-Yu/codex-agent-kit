@@ -1,35 +1,11 @@
 ---
-name: "playwright"
-description: 'Automate a real browser from the terminal for navigation, form filling, snapshots, screenshots, extraction, or UI-flow debugging with Playwright.'
+name: playwright
+description: Automate a repeated browser flow with Playwright or build a requested reusable browser test. Use the permitted browser surface.
 ---
 
+# Playwright automation
 
-# Playwright CLI Skill
-
-Drive a real browser from the terminal using `playwright-cli`. Prefer the bundled wrapper script so the CLI works even when it is not globally installed.
-Treat this skill as CLI-first automation. Do not pivot to `@playwright/test` unless the user explicitly asks for test files.
-
-## Prerequisite check (required)
-
-Before proposing commands, check whether `npx` is available (the wrapper depends on it):
-
-```bash
-command -v npx >/dev/null 2>&1
-```
-
-If it is not available, pause and ask the user to install Node.js/npm (which provides `npx`). Provide these steps verbatim:
-
-```bash
-# Verify Node/npm are installed
-node --version
-npm --version
-
-# If missing, install Node.js/npm, then:
-npm install -g @playwright/cli@latest
-playwright-cli --help
-```
-
-Once `npx` is present, proceed with the wrapper script. A global install of `playwright-cli` is optional.
+Prefer the project harness and installed versions. In the in-app browser use the provided Playwright surface. Use terminal examples below only when permitted and available. Do not install packages or request setup if an existing tool can verify the flow.
 
 ## Skill path (set once)
 

@@ -61,8 +61,8 @@ class MeasurementTests(unittest.TestCase):
     def test_published_numbers_match_model_outputs(self):
         readme = (report.ROOT / "README.md").read_text()
         page = (report.ROOT / "index.html").read_text()
-        for stage in ("before", "after"):
-            predictions, usage, exact = report.summarize(self.data[stage], self.cases)
+        for run in (self.data["after"], report.read(report.REFRESH)["astra"]):
+            predictions, usage, exact = report.summarize(run, self.cases)
             primary = sum(predictions[c["id"]]["primary"] == c["primary"] for c in self.cases)
             for count in (exact, primary):
                 self.assertIn(f"{count}/105", readme)
@@ -71,6 +71,15 @@ class MeasurementTests(unittest.TestCase):
                 self.assertIn(f'{usage["gross"]:,}', text)
         self.assertIn('id="benchmark"', page)
         self.assertNotIn('class="hero-copy" data-reveal', page)
+
+    def test_refresh_passes_unchanged_gates(self):
+        data = report.read(report.REFRESH)
+        with redirect_stdout(io.StringIO()):
+            self.assertEqual(report.replay_refresh(data), 0)
+        self.assertEqual(len(data["sol"]["rows"]), 18)
+        self.assertEqual(len(data["probes"]), 20)
+        for stage in ("pilot", "intermediate", "astra"):
+            report.validate(data[stage], self.cases)
 
     def test_previous_results_are_unchanged(self):
         previous = report.read(report.ARCHIVE.with_name("routing-105.json"))

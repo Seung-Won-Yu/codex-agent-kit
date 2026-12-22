@@ -13,6 +13,7 @@ sys.path.insert(0, str(ROOT / "skills/routing-doctor/scripts"))
 import audit_routing as audit
 
 ARCHIVE = ROOT / "docs/evaluations/routing-final.json"
+REFRESH = ARCHIVE.with_name("refresh-2026-12-23.json")
 TOKENS = {"input_tokens", "output_tokens", "cached_input_tokens",
           "cache_write_input_tokens", "reasoning_output_tokens"}
 
@@ -117,14 +118,38 @@ def compare(data, cases):
     return status
 
 
+def replay_refresh(data):
+    """Replay the complete Astra batches and report Sol samples separately."""
+    cases = audit.load_cases()
+    for name in ("pilot_sol", "intermediate_sol", "sol"):
+        run = data[name]
+        ids = {row["id"] for row in run["rows"]}
+        subset = [case for case in cases if case["id"] in ids]
+        preds, tokens, exact = summarize(run, subset)
+        print(f"{name}: {exact}/{len(subset)} exact, {tokens['gross']} tokens")
+        print(decision_errors(preds, subset))
+    for name in ("pilot_probes", "intermediate_probes", "probes"):
+        rows = data[name]
+        missing = [(r["profile"], r["expected"]) for r in rows
+                   if not r["answered"] or r["expected"] not in r["reads"]]
+        print(f"{name}: {len(rows)-len(missing)}/{len(rows)} reads, unconfirmed: {missing}")
+    return compare(dict(before=data["pilot"], intermediate=data["intermediate"],
+                        after=data["astra"]), cases)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--refresh", action="store_true", help="replay the Astra/Sol full-stack refresh")
     parser.add_argument("--runs", nargs=2, type=Path, metavar=("BEFORE", "AFTER"))
     parser.add_argument("--intermediate", type=Path, help="first trial between --runs")
     parser.add_argument("--revised", type=Path, help="second trial between --runs")
     parser.add_argument("--archive", type=Path, default=ARCHIVE)
     parser.add_argument("--save", action="store_true", help="create a new archive from --runs")
     args = parser.parse_args()
+    if args.refresh:
+        if args.runs or args.save or args.intermediate or args.revised or args.archive != ARCHIVE:
+            parser.error("use --refresh alone")
+        return replay_refresh(read(REFRESH))
     if (args.save or args.intermediate or args.revised) and not args.runs:
         parser.error("--save, --intermediate and --revised require --runs")
     data = dict(zip(("before", "after"), map(collect, args.runs))) if args.runs else read(args.archive)

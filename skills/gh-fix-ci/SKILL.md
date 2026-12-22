@@ -1,6 +1,6 @@
 ---
 name: "gh-fix-ci"
-description: 'Diagnose or fix failing GitHub PR checks in GitHub Actions using gh. Summarize evidence and plan before editing. External CI providers are out of scope except for reporting their details URL.'
+description: 'Diagnose or fix failing GitHub PR checks in GitHub Actions using gh. Keep diagnosis read-only unless a fix is authorized. External CI providers are out of scope except for reporting their details URL.'
 ---
 
 
@@ -8,8 +8,7 @@ description: 'Diagnose or fix failing GitHub PR checks in GitHub Actions using g
 
 ## Overview
 
-Use gh to locate failing PR checks, fetch GitHub Actions logs for actionable failures, summarize the failure snippet, then propose a fix plan and implement after explicit approval.
-- Draft a concise inline plan from the failure evidence and request approval before implementing.
+Use gh to locate failing PR checks, fetch GitHub Actions logs for actionable failures, summarize the failure snippet, then fix and verify only when authorized. Reuse existing approval for the same fix.
 
 Prereq: authenticate with the standard GitHub CLI once (for example, run `gh auth login`), then confirm with `gh auth status` (repo + workflow scopes are typically required).
 
@@ -50,10 +49,8 @@ Prereq: authenticate with the standard GitHub CLI once (for example, run `gh aut
 5. Summarize failures for the user.
    - Provide the failing check name, run URL (if any), and a concise log snippet.
    - Call out missing logs explicitly.
-6. Create a plan.
-   - Draft a concise plan covering the cause, files to change, and verification command, then request approval.
-7. Implement after approval.
-   - Apply the approved plan, summarize diffs/tests, and ask about opening a PR.
+6. For a diagnosis or proposal, report the cause and next check without edits.
+7. For an authorized fix, make the smallest change and verify. Publishing requires its own scope.
 8. Recheck status.
    - After changes, suggest re-running the relevant tests and `gh pr checks` to confirm.
 

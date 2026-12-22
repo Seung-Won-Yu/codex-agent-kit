@@ -1,8 +1,8 @@
 # Skill Catalog
 
-이 설정은 37개 global personal skill과 11개 project-packed specialist skill을 사용합니다. 명확한 요청은 바로 처리하고, 해석이 결과를 바꿀 때만 `intent-refiner`를 먼저 읽습니다. 이후 가장 좁은 primary 하나에서 시작하고, 실제 산출물 형식이나 독립 검증이 필요할 때만 adapter와 verifier를 추가합니다.
+이 설정은 34개 global personal skill과 11개 project-packed specialist skill을 사용합니다. 명확한 요청은 바로 처리하고, 해석이 결과를 바꿀 때만 `intent-refiner`를 먼저 읽습니다. 이후 가장 좁은 primary 하나에서 시작하고, 실제 산출물 형식이나 독립 검증이 필요할 때만 adapter와 verifier를 추가합니다.
 
-[선택 설치 6종과 별도 설치하는 Emil 스킬 22종의 사용법](specialists.md)도 확인할 수 있습니다.
+[선택 설치 34종과 별도 설치하는 Emil 스킬 23종의 사용법](specialists.md)도 확인할 수 있습니다.
 
 ## Global skills
 
@@ -19,14 +19,11 @@
 | `frontend-design` | 랜딩 페이지의 구도, 타이포그래피와 시각 방향 |
 | `diagnose` | 코드·로그 기반 원인 분리, 가능한 재현·검증, 승인 범위 안의 수정 |
 | `docker-debugger` | Dockerfile, container, Compose와 image 최적화 문제 해결 |
-| `documentation-and-adrs` | 아키텍처 결정, trade-off와 저장소 규칙을 ADR로 기록 |
-| `env-setup-wizard` | 환경 변수, `.env`와 환경별 configuration 관리 |
 | `frontend-design-audit` | 기존 UI의 사용성, 정보 위계, 일관성과 마찰 우선순위 감사 |
 | `frontend-ui-engineering` | 정해진 화면·컴포넌트·상태·상호작용의 production 구현 |
 | `gh-cli` | 인증된 GitHub CLI 기반 저장소·PR·이슈·API 작업 |
 | `gh-fix-ci` | GitHub Actions 실패 진단, 수정 계획, 적용과 재검증 |
-| `handoff` | 현재 상태, 결정, 검증 근거와 남은 일을 다음 에이전트용으로 압축 |
-| `incremental-implementation` | 전용 스킬이 없는 큰 기능·리팩터링을 얇은 slice로 구현 |
+| `incremental-implementation` | 환경 변수 연결, 전용 스킬이 없는 큰 기능·리팩터링을 얇은 slice로 구현 |
 | `intent-refiner` | 재작업 위험이 있는 요청만 목적·필수 조건·완료 기준으로 보정한 뒤 도메인 작업으로 진행 |
 | `media-image-director` | 이미지 생성·편집·variation의 prompt와 critique-regenerate 지휘 |
 | `planning-document-writer` | 기획서, 요구사항, 기능·화면 명세, IA, QA/UAT 문서 선택·작성 |
@@ -41,7 +38,7 @@
 | `runbook-generator` | 배포, 장애 대응, 유지보수와 복구 절차 runbook |
 | `security-and-hardening` | 인증, 권한, 비밀, 결제, webhook, tenant와 입력 경계 강화 |
 | `system-design` | 서비스 경계, 확장성, 신뢰성, 데이터 흐름과 전체 구조 설계 |
-| `technical-writer` | 가이드, 튜토리얼, 온보딩, API 설명과 기술 문서 |
+| `technical-writer` | ADR, 세션 인수인계, 가이드, 튜토리얼, 온보딩, API 설명과 기술 문서 |
 | `vercel-deploy` | Vercel preview·production 배포와 결과 URL 확인 |
 | `web-quality-audit` | 성능, Core Web Vitals, 접근성, SEO와 browser best practice 감사 |
 | `webapp-testing` | 로컬 웹앱의 사용자 흐름, console과 화면 상태 Playwright 검증 |

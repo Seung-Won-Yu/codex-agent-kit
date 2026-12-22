@@ -14,6 +14,8 @@ license: Complete terms in LICENSE.txt
 - Treat stylistic warnings below as diagnostic examples, not universal bans. Keep the user's chosen aesthetic. Use Korean-capable typefaces for Korean content and verify real text wrapping. Never invent testimonials, institutional facts, or success metrics; mark necessary placeholders.
 - Before delivery, inspect rendered desktop/mobile views for hierarchy, character, first-screen comprehension, navigation, and relevant interaction/accessibility. Mechanical checks alone do not establish visual quality. State if rendering could not be checked.
 
+For a showcase, put an actual product outcome in the first view. Compare equivalent inputs and disclose what changed. Preserve failures, costs and measurement scope. Verify interaction states against the source artifact.
+
 For unresolved hierarchy, typography, visitor mode, or design-token decisions, read the relevant part of [references/impeccable-quality.md](references/impeccable-quality.md). It supplements this owner without requiring an additional tool or workflow.
 
 When expressive landing-page art direction needs a specific missing idea, consult design-taste-frontend selectively when installed. Preserve the current owner and accepted brief. For unresolved style, palette, or font-pairing choices, use ui-ux-pro-max when installed as a local catalog lookup, not as another design workflow. Neither is required for an ordinary page or a settled visual direction.

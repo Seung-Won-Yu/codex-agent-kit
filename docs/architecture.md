@@ -20,17 +20,19 @@
 
 | Agent | 모델 | 책임 |
 | --- | --- | --- |
-| `explorer-fast` | GPT-6.1 Terra medium | 독립적인 코드 탐색과 리서치 |
+| `explorer-fast` | GPT-6.2 Sol medium | 독립적인 코드 탐색과 리서치 |
 | `reviewer-deep` | GPT-6.2 Sol high | 어려운 변경의 독립 리뷰 |
-| `verifier` | GPT-6.1 Terra medium | 테스트·빌드·브라우저 검증 |
+| `verifier` | GPT-6.2 Sol medium | 테스트·빌드·브라우저 검증 |
 
 `agents/playbooks/`는 복합 작업에서만 읽는 frontend, backend, design-prototype, docs-research 지침입니다. 평범한 단일 작업의 선행 라우터가 아닙니다.
 
 ## 3. Global skills
 
-`skills/`의 37개 personal skill은 여러 저장소에서 반복해서 쓰는 작업만 담당합니다. `intent-refiner`는 필요한 요청에만 사용하는 intake이며 도메인 primary를 대체하지 않습니다. 별도 모델 호출이나 dispatcher 없이 같은 모델이 보정 후 작업합니다. 명확한 점검·제안과 일상적인 후속 수정은 기존 맥락을 재사용합니다.
+`skills/`의 34개 personal skill은 여러 저장소에서 반복해서 쓰는 작업만 담당합니다. `intent-refiner`는 필요한 요청에만 사용하는 intake이며 도메인 primary를 대체하지 않습니다. 별도 모델 호출이나 dispatcher 없이 같은 모델이 보정 후 작업합니다. 명확한 점검·제안과 일상적인 후속 수정은 기존 맥락을 재사용합니다.
 
 `routing-doctor`는 일반 작업을 배정하지 않습니다. 전역 규칙, 스킬 설명, 에이전트 정책과 회귀 corpus 자체를 감사하거나 개발할 때만 사용합니다.
+
+선택 설치 34개는 [커밋과 해시](../scripts/specialists.lock.json)를 고정하고, `core` 9개와 개발 분야별 25개로 나눕니다. 후자는 짧은 지침에서 시작해 원본의 필요한 부분만 읽습니다. 설치가 끝나면 새 세션을 사용하세요.
 
 ## 4. Project packs
 
@@ -46,7 +48,7 @@
 
 `config/codex.config.sample.toml`은 GPT-6.3 Astra xhigh, workspace-write, agent, plugin과 desktop 기본값을 담은 portable base입니다. 계정 정보와 기기별 실행 경로는 포함하지 않습니다. `--with-config` 설치에서 실제 `config.toml`로 적용됩니다.
 
-`config/xhigh.config.sample.toml`은 기존 호출을 유지하는 호환 profile입니다. 기본값도 xhigh입니다.
+`config/xhigh.config.sample.toml`은 기존 호출을 유지하는 호환 profile입니다. 기본값도 xhigh입니다. astra와 sol 프로필은 각각 Astra high, Sol high를 명시합니다. 기본 설정과 두 프로필에서 review_model은 GPT-6.2 Sol입니다. 모델 전환은 사용자가 프로필로 선택하고, 담당 스킬은 현재 세션에서 결정합니다.
 
 ## 6. Validation
 
@@ -60,7 +62,7 @@
 - legacy meta-router 잔존
 - routing regression corpus
 
-`skills/routing-doctor/references/routing-cases.yaml`에는 한국어 실사용형 요청 105개가 들어 있습니다. [전체 모델 실측과 재현 방법](evaluations/2026-12-22-final.md)을 참고하세요.
+`skills/routing-doctor/references/routing-cases.yaml`에는 한국어 실사용형 요청 105개가 들어 있습니다. [전체 모델 실측과 재현 방법](evaluations/2026-12-23-refresh.md)을 참고하세요.
 
 ## 7. Installation
 

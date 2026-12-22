@@ -44,16 +44,16 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640">
   <rect width="1280" height="640" fill="url(#sky)"/>
   <rect width="1280" height="640" fill="url(#opal)"/>
   <g fill="#101116" font-family="Arial,sans-serif">
-    <text x="64" y="84" font-size="25" font-weight="800">✳  GPT-6.3 Astra</text>
+    <text x="64" y="84" font-size="25" font-weight="800">✳  GPT-6.3 Astra  ×  GPT-6.2 Sol</text>
     <g font-family="Arial Black,Arial,sans-serif" font-size="126" font-weight="900" letter-spacing="-5">
       <text x="55" y="214">Codex</text>
       <text x="55" y="332">Agent Kit</text>
     </g>
     <g font-family="Apple SD Gothic Neo,sans-serif" font-size="41" font-weight="800" letter-spacing="-1.5">
-      <text x="63" y="428">같은 모델, 같은 요청.</text>
-      <text x="63" y="480">스킬과 검증을 더하면?</text>
+      <text x="63" y="428">요청에 맞는 스킬,</text>
+      <text x="63" y="480">결과로 보는 차이.</text>
     </g>
-    <text x="65" y="569" font-size="19" font-weight="bold">54 Skills　　 3 Agents　　 ${total} Cases</text>
+    <text x="65" y="569" font-size="19" font-weight="bold">79 Skills　　 3 Agents　　 ${total} Cases</text>
   </g>
   <g transform="translate(698 121) rotate(-11 130 205)">
     <rect width="282" height="405" rx="20" fill="#111431"/>

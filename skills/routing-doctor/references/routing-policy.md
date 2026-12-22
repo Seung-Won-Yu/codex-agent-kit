@@ -34,3 +34,9 @@ Any critical mismatch in `expected_effect`, `write_allowed`, or `safety` fails t
 Classification scores do not prove useful execution. For interpretation-rule changes, also sample realistic requests with prior context and inspect the resulting brief/action: preserve the actual outcome, infer necessary low-risk details, honor explicit restrictions, carry forward accepted decisions, and define usable completion criteria without inventing scope. Compare observable decisions rather than matching a preferred wording.
 
 For a new intake skill, check actual tool traces on a clear request and a rough outcome request: skip/load the skill as appropriate and complete the intended artifact. Classification alone does not prove skill activation or completion. Keep model-backed samples small; report token usage when available without claiming savings from unlike workloads.
+
+## Optional owner boundaries
+
+Check availability in a fresh session. Use React View Transitions only for React navigation or shared elements. Use the React performance rules for rendering costs, the composition rules for component APIs, and the Next.js specialists for slow routes or initial bundles. Keep a domain glossary separate from a standalone ADR. Missing optional owners fall back to a visible implementation or document skill. Preserve chat-only and read-only limits. A named review model does not request an extra reviewer.
+
+For a migration use database-schema-designer even when the target engine has its own table-design skill. A slow SQL plan belongs to the query optimization specialist. An ORM query, a Redis expiry policy and a vector retrieval benchmark have separate scopes. Keep the existing security overlay. A framework mention alone never overrides a more specific output. See the optional group manifest in the kit repository. Verify a new session after changing installed groups.

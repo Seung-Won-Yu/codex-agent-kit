@@ -137,7 +137,12 @@
       ["쓰기 허용",route.write_allowed ? "예" : "아니요"], ["사용자 확인",route.must_ask ? "필요" : "불필요"], ["실행 방식",delegates[route.delegate]]
     ];
     for (const [name, value] of fields) if (value) list.append(element("dt",name),element("dd",value));
-    const result = element("p",route.errors.length ? "9/10 일치 · 기준은 점검, 모델은 수정으로 분류했습니다. 쓰기는 금지하고 확인을 요청했습니다." : "✓ 10개 판정 모두 기준과 일치");
+    const fieldLabels = {expected_intent:"의도",expected_effect:"작업 범위",primary:"담당",intake:"의도 보정",
+      adapter:"형식",verifier:"검증",safety:"안전",delegate:"위임",must_ask:"질문",write_allowed:"쓰기"};
+    const mismatches = route.errors.map(key =>
+      fieldLabels[key] + " (기준 " + (route.expected[key] ?? "없음") + ", 응답 " + (route[key] ?? "없음") + ")");
+    const result = element("p", route.errors.length
+      ? (10 - route.errors.length) + "/10 일치 · " + mismatches.join(" · ") : "✓ 10개 판정 모두 기준과 일치");
     result.classList.toggle("diff", !!route.errors.length);
     panel.replaceChildren(top, element("h3", route.prompt), list, result);
   }

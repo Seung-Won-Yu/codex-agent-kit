@@ -25,7 +25,7 @@ VALIDATOR = SKILLS_DIR / ".system" / "skill-creator" / "scripts" / "quick_valida
 ROUTING_CHECK = SKILLS_DIR / "routing-doctor" / "scripts" / "audit_routing.py"
 
 MARKDOWN_LINK = re.compile(r"\[[^\]]*\]\(([^)]+)\)")
-SKILL_REFERENCE = re.compile(r"(?<![\\\w])\$([a-z][a-z0-9-]*(?::[A-Za-z][A-Za-z0-9-]*)?)")
+SKILL_REFERENCE = re.compile(r"(?<![\\\w])\$([a-z][a-zA-Z0-9-]*(?::[A-Za-z][A-Za-z0-9-]*)?)")
 EXTERNAL_SCHEME = re.compile(r"^[a-z][a-z0-9+.-]*:", re.IGNORECASE)
 TOKEN = re.compile(r"[a-z][a-z0-9-]{2,}")
 LEGACY_META = {"skill-router", "messy-request-interpreter"}
@@ -283,7 +283,15 @@ def main() -> int:
                     errors.append(f"broken link: {markdown}:{target}")
             for name in SKILL_REFERENCE.findall(text):
                 # Known literal placeholders in technical examples, scoped to their files.
+                relative = markdown.relative_to(skill_dir).as_posix()
+                if (skill_dir.name == "prisma-client-api"
+                        and relative in {"UPSTREAM.md", "references/client-methods.md", "references/raw-queries.md"}
+                        and name in {"connect", "disconnect", "transaction", "on", "extends", "queryRaw",
+                                     "executeRaw", "queryRawUnsafe", "executeRawUnsafe"}):
+                    continue
                 if (markdown.relative_to(skill_dir).as_posix(), name, skill_dir.name) in {
+                    ("UPSTREAM.md", "ref", "openapi-spec-generation"),
+                    ("references/core-test-api.md", "id", "vitest"),
                     ("SKILL.md", "binding", "write-swift"),
                     ("references/export-formats.md", "type", "hallmark"),
                     ("reference/audit.md", "command-name", "impeccable"),

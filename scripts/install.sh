@@ -21,7 +21,7 @@ Options:
   --plugins      Install and enable the 10 plugins used by this setup.
   -h, --help     Show this help.
 
-Recommended full setup:
+Fresh environment only (replaces existing configuration):
   ./scripts/install.sh --exact --with-config --plugins
 EOF
 }
@@ -50,7 +50,7 @@ from pathlib import Path
 import sys
 source, home = map(Path, sys.argv[1:3])
 exact, config = sys.argv[3:]
-targets = ["AGENTS.md", "xhigh.config.toml", "scripts", "scripts/validate-skills.py",
+targets = ["AGENTS.md", "xhigh.config.toml", "sol.config.toml", "astra.config.toml", "scripts", "scripts/validate-skills.py",
            "backups", "agents", "skills", "skill-packs"]
 if config == "true":
     targets.append("config.toml")
@@ -79,7 +79,9 @@ backup_file() {
 }
 
 backup_file "$TARGET_CODEX_HOME/AGENTS.md" "AGENTS.md"
-backup_file "$TARGET_CODEX_HOME/xhigh.config.toml" "xhigh.config.toml"
+for profile in xhigh astra sol; do
+  backup_file "$TARGET_CODEX_HOME/$profile.config.toml" "$profile.config.toml"
+done
 
 if [ "$EXACT_INSTALL" = true ]; then
   mkdir -p "$BACKUP_ROOT/skills"
@@ -124,7 +126,9 @@ if [ ! -e "$TARGET_CODEX_HOME/skill-packs/manifest.yaml" ]; then
   cp "$ROOT_DIR/skill-packs/manifest.yaml" "$TARGET_CODEX_HOME/skill-packs/"
 fi
 cp "$ROOT_DIR/scripts/validate-skills.py" "$TARGET_CODEX_HOME/scripts/validate-skills.py"
-cp "$ROOT_DIR/config/xhigh.config.sample.toml" "$TARGET_CODEX_HOME/xhigh.config.toml"
+for profile in xhigh astra sol; do
+  cp "$ROOT_DIR/config/$profile.config.sample.toml" "$TARGET_CODEX_HOME/$profile.config.toml"
+done
 
 if [ "$INSTALL_CONFIG" = true ]; then
   backup_file "$TARGET_CODEX_HOME/config.toml" "config.toml"
@@ -138,8 +142,8 @@ fi
 echo
 echo "Codex Agent Kit installed into $TARGET_CODEX_HOME"
 echo "- AGENTS.md, 3 agents, 4 playbooks"
-echo "- 37 global skills, 11 packed skills"
-echo "- xhigh profile and validation scripts"
+echo "- 34 global skills, 11 packed skills"
+echo "- astra, sol and xhigh profiles and validation scripts"
 if [ "$INSTALL_CONFIG" = true ]; then
   echo "- portable quality-first config.toml"
 fi

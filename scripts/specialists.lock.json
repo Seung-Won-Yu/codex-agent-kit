@@ -69,5 +69,514 @@
       "references/fix-patterns.md": "c805ff1f56678dcc906bd66990c553c9087f13215d1c426d387ca1d96ff4d0aa",
       "references/graph-methods.md": "e636d046190ebff651dbd74d6fa9999a9bc3c1882ec315ac8303ff8be1bdc242"
     }
+  },
+  "vercel-react-best-practices": {
+    "repo": "vercel-labs/agent-skills",
+    "ref": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+    "path": "skills/react-best-practices",
+    "files": {
+      "SKILL.md": "0d00155e1626c715a89a7d006f46b388df2bbe955cf46f67ca05dce49babeec5",
+      "rules/advanced-effect-event-deps.md": "55ed8f9f27a1bff803d6fa55828176207714b02123cbb97ddb8a90d88024a723",
+      "rules/advanced-event-handler-refs.md": "a3097edeecfb2ff6851cd66ed8cdf0617c3c88180504bee824aa6e75a215bbbc",
+      "rules/advanced-init-once.md": "3e4dc22173eb0e2b6dcf583e3babd862b8696328f8f59aee7c4d746c5bc05f6c",
+      "rules/advanced-use-latest.md": "8a3f64dfe5a77d1564248faf17fe662ae75b55d497a243cb30b38eb07ccbbf9a",
+      "rules/async-api-routes.md": "523338540d73427dc14c0cbb19f2741ebccdf8b105a7b2c1b33d2905cf237a42",
+      "rules/async-cheap-condition-before-await.md": "03107c1f70a293cd58a8abc5474c5548e20ea4efdf01b6d45aae7ad0ac1cb32c",
+      "rules/async-defer-await.md": "f3c142d090615abdcc99d31c123be37b31f0f1ed8d9ec9f7789a3bc6883ae0fb",
+      "rules/async-dependencies.md": "16ef469f877e30c6b8e1e1b4bc3e527312fa3c6318cb785a4eca186ea236131a",
+      "rules/async-parallel.md": "6d2f841896279e976dfcdc1ac89e70771ac188baadfd43c096b5706cb838b961",
+      "rules/async-suspense-boundaries.md": "de05fedac2eb7ae563b887b5a424464ec3dfaf84e5b7797467ebe2a796ac8afc",
+      "rules/bundle-analyzable-paths.md": "62090b5c815fd71bf1133dce754f51abc16a9456d0ccd025fd627de27726e92a",
+      "rules/bundle-barrel-imports.md": "e648f6d54525f07a691357040ca5bff6ea3424788a91ff63812adb29622a671b",
+      "rules/bundle-conditional.md": "09c8259c3efb04fc0abb8e412ccbda217c222ae8118516283e571c995fe3a7d4",
+      "rules/bundle-defer-third-party.md": "3719fb47b191e8db4fe22686ec88448ad5af9e6838585425abbe103d0b642e37",
+      "rules/bundle-dynamic-imports.md": "401817a7369f315fc5a68a1095742ff7d53d0461906880dc9d64a41495ee1986",
+      "rules/bundle-preload.md": "d1f7cc28da7cd5ab249acd287edc5b761afcfb194e9cb62cd44c5f3543db2de2",
+      "rules/client-event-listeners.md": "242a873349febc1ce685e85617994784dbab92c2eaa68aed7fed5a83e7680e93",
+      "rules/client-localstorage-schema.md": "0fb7cdf9dc93fdf22f87e3669f953fb9d4ac9b0be42eec4a29fe9a2560610b88",
+      "rules/client-passive-event-listeners.md": "1f35016f9053de69e884ee9be00654e37979c2ca85f5e57764dc2626ff7acb4b",
+      "rules/client-swr-dedup.md": "644652c39c6cc00de8d1c77a7273612e868dc3f7edda30764164c12ec0f764a3",
+      "rules/js-batch-dom-css.md": "480b891b9eaf96e929dc1e964274a4828e3a78009b7d00ccd965a0d425215959",
+      "rules/js-cache-function-results.md": "3daaa11d24f4295cb6be8bc6f407f2ce83cc7b5bd1f0e68891ea8ab835721dc7",
+      "rules/js-cache-property-access.md": "73e47431e74878a927061bf0ddc7cd91a7556cb35d2573f3421e82300d9ae311",
+      "rules/js-cache-storage.md": "11b826b0433898c1ece2d3547010d8e77db9fb240185748c45db91493de9b6cc",
+      "rules/js-combine-iterations.md": "71add08aeeb43091d4ff4c0b2842cce8b4bdef8ad3e732cc034bb5a84827e746",
+      "rules/js-early-exit.md": "925ce5ce87f3347186ca62212f29cc6baa2b8c85a96d2720ad07c3d0abf781c0",
+      "rules/js-flatmap-filter.md": "9e5b166a41914d975bef7635467f8fb32cd98b5c3126c0bc6f163490812fb5f0",
+      "rules/js-hoist-regexp.md": "f9e9aef2f7c2307dd7310f283df85dcada45fc43e9bb941b0c3aa414dec21ec4",
+      "rules/js-index-maps.md": "5df1bdc2cfabb2c98abd55d26762e5c18189535c2e686184f426082e62920391",
+      "rules/js-length-check-first.md": "8b54a311c826b299272f29187fc58bc55772a04c4a72eeb29456ee96dc9fc624",
+      "rules/js-min-max-loop.md": "87dfb67e2f39df6ad8bcfb5b78c5fb364d3c07554ad188a202408d99f3763421",
+      "rules/js-request-idle-callback.md": "ee08f83905b4011abbc33d594033157d77561b5bbd9b36b04f0f409581ffec32",
+      "rules/js-set-map-lookups.md": "a7fd781a6ba9ad49065961b6f9a90ef486bf6b648390e1a08704025f98e1642b",
+      "rules/js-tosorted-immutable.md": "d0a5e1b0fec48a0a81397957e2f068e224329f7c42cb5feeed8aae6fa64025e8",
+      "rules/rendering-activity.md": "1e5e7eaf3555e61d6a2e900089c676527d26259501db5594f59544b6c664f85a",
+      "rules/rendering-animate-svg-wrapper.md": "9c6ae0ca7a51434e803887c64cded760956579a1452ccb80a461a03f9c937c77",
+      "rules/rendering-conditional-render.md": "2ec2fa23c4148285144687050c52369adba3da2fbe3d486f8d3e0aad8f06f2bc",
+      "rules/rendering-content-visibility.md": "64eee6d5b916fe74df33363994b27fc7f71bea3bcedc7ee04bda23107ca3e6e4",
+      "rules/rendering-hoist-jsx.md": "93b229560fae92005ed9a2a829064607b39b2e984e92d221d05b2d41df2b7c0e",
+      "rules/rendering-hydration-no-flicker.md": "dc7ab358c67c177bca6e6f360fbc935ebe4efa928c0ba3ebd3f9f3d9e2000ca3",
+      "rules/rendering-hydration-suppress-warning.md": "915bacb934e2927d84b37a3f3d225a47b309ac8f9e494ed2bcb66ce07c5676a2",
+      "rules/rendering-resource-hints.md": "351b1095d641717b930f1b2253282b7120af3023bc74e06c17675168d4286864",
+      "rules/rendering-script-defer-async.md": "4cea07b7875ba7fc2c7465ff23b63a2bb334f90aaf2d9293d38d67b05fdb32ab",
+      "rules/rendering-svg-precision.md": "ed468533f6e95f622859c884b122cf21f9f593ed6bb3d500a54de4b9f9bcb9fb",
+      "rules/rendering-usetransition-loading.md": "3a1249c3f13026b6f54ab5712c388df219d6af01b12aa542749acd99a46f4bc1",
+      "rules/rerender-defer-reads.md": "234050a77faf50cb306be10a9e15bd4421134ab5907e75f13e6d78e2bd262dc9",
+      "rules/rerender-dependencies.md": "17eb5830956fb56486fd3cfc7431f5849d39751730c05ad9e77dd4f0c27169c5",
+      "rules/rerender-derived-state-no-effect.md": "cb11ec76f50aa7b6847269f02d79b120c889a30d9ecd2c1d578f75144419c77a",
+      "rules/rerender-derived-state.md": "1c326bb67b01fb084eb00c8911b0a7cff54681c2315b629f88e49b64eaa6481d",
+      "rules/rerender-functional-setstate.md": "5e68df6b2ae8058e67f476ff1ac67bde159f5a9d18df439e46eabcdeb7b52e58",
+      "rules/rerender-lazy-state-init.md": "4ae844740f266fc8cbf050701230286624a2440ec5be67b9a63d9edc3c580573",
+      "rules/rerender-memo-with-default-value.md": "81c47476564ad8a79fc68fc442734255ca7d6829424359464503fda0a9f9a0dd",
+      "rules/rerender-memo.md": "1f258990c2f27ff6256b3cc5c43300631bb3f0d81f749aed08d07fcdcc131dd1",
+      "rules/rerender-move-effect-to-event.md": "abc2cbf167bee056743023351e96806a411d3398da8802093620aecf0721f029",
+      "rules/rerender-no-inline-components.md": "1cc32907a770272524ba682eef9e7efdd8ad4533b6f89b718a1fcd7d1d0eb6a3",
+      "rules/rerender-simple-expression-in-memo.md": "5bdcf2d1558ba5204e643c887b7b4060f89630969425651eb68e96427d97f800",
+      "rules/rerender-split-combined-hooks.md": "6f45d703343484ef9acef9388397f3642966ae6a5a258899a0cf1f9977cfbf6c",
+      "rules/rerender-transitions.md": "60f4033909a62df5e5b8c601494f9e50a562e2f8c1c2d81eac24f38142265f1c",
+      "rules/rerender-use-deferred-value.md": "8c3579576a61a949884167745dcfaf1d5426ba305cc61fd0a79602d70fda4909",
+      "rules/rerender-use-ref-transient-values.md": "f1a649af9d1d0b5c762f6c9c4c1c70c90d7df82aa10296ee87aadb78c1b76c54",
+      "rules/server-after-nonblocking.md": "d0b8d24a3db9f0f65f9e2bddbf230b0e03a5f60e1229d93a4a18f5e7a991c7c2",
+      "rules/server-auth-actions.md": "a2ca8aa102839251c7971ec784560fab943c20b36fe6f80365d4110c13260c23",
+      "rules/server-cache-lru.md": "1924b64561841923b88a657085097a0aeba3e0ba2d5470b9f5c15cc10d6ae70f",
+      "rules/server-cache-react.md": "fddeea6c870bb3da4134b61d54b7d09b83d2603f929b7547cd3dc1dc269edd5c",
+      "rules/server-dedup-props.md": "c2747424cdac46be62f835f245a0aa887b0090b416d28e2ac8676702645eeb37",
+      "rules/server-hoist-static-io.md": "5abea4dd882b13661bd5f7dfb93f9e547d5f08176c61c448ade91b210ed5d49f",
+      "rules/server-no-shared-module-state.md": "4d869bf1cd2f1632e5ca4c0e64b1cf0e71c5f5a0f940bc8a22174d205e735ed7",
+      "rules/server-parallel-fetching.md": "569a2e9fc04f9606686cd75c5894ef8781b502786a7fffe241396846c7733472",
+      "rules/server-parallel-nested-fetching.md": "ad5d9656984d4a959997a2367bf59cc6632297b4634a1dd13a087939d83f30b3",
+      "rules/server-serialization.md": "f4c7d68b29c82381baad059c4a7f09e868e71ec9c3115a26ad3ae7d24c0dfe1f"
+    }
+  },
+  "vercel-react-view-transitions": {
+    "repo": "vercel-labs/agent-skills",
+    "ref": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+    "path": "skills/react-view-transitions",
+    "files": {
+      "SKILL.md": "1a7db5ba5ee3dfd31f213568f95e5c5d6d7bb37b3db2b56ca8ece53a4f1e472a",
+      "references/css-recipes.md": "f4a5b92a7aad6befd2779e498ab04311277f179b240d2170f0a68a1444024d51",
+      "references/implementation.md": "87687de5fa2f775a6b5134ee02863ebede9ee6bc42ea8ed99bd53aa5325e78f4",
+      "references/nextjs.md": "f926a645d5e4c62fcc2d5832be0f3ad048f2ee1d17f8476324e2bc407e4b3a07",
+      "references/patterns.md": "da24d7f37c7e6b8ecbcf05525ef613d8f5be94655c233d6fa62833c8a746604f",
+      "references/troubleshooting.md": "aa6811d276dcf06dcc9aba90d1e11e1d0a29146604bf7c89a9e93a6fa8883c7a"
+    }
+  },
+  "domain-modeling": {
+    "repo": "mattpocock/skills",
+    "ref": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+    "path": "skills/engineering/domain-modeling",
+    "files": {
+      "ADR-FORMAT.md": "76f8be226ec34c6dbc298f6cdecade75f012b30001ff13cf0ca3a620761656b4",
+      "GLOSSARY-FORMAT.md": "479bb4d9cae0ef5cca8fa23ffb5ed5b1b93b41490878315551ceb0c727146cb6",
+      "SKILL.md": "d0ad21ef16c6d77ef309b24916c4a0fa38f54fed61b9ec07d31e6f26ac967092",
+      "agents/openai.yaml": "f6bf2aa996c6e6f53fdd0708e18a0d16a56aed8322cca59fedbe3c0d2c75f06b"
+    }
+  },
+  "design-system-patterns": {
+    "repo": "wshobson/agents",
+    "ref": "1421b78781bfd63caf90358cfbe8fa18d37589bc",
+    "path": "plugins/ui-design/skills/design-system-patterns",
+    "group": "design",
+    "stars": 44028,
+    "checked": "2026-12-23",
+    "description": "Design tokens, semantic theme variables and cross-component design system architecture.",
+    "ko": "디자인 토큰과 테마",
+    "guide": "Map primitives to semantic tokens, test contrast across themes and check that one change propagates to consumers.",
+    "files": {
+      "SKILL.md": "618355f0e6c6ba8ca5d231035c9da18302fe6894aedce565743e9181b6c928ee",
+      "references/details.md": "1f1792e8b20c24c2be2acd46e7da85928578d108006594f3ae35d93f9108ff6d"
+    }
+  },
+  "interaction-design": {
+    "repo": "wshobson/agents",
+    "ref": "1421b78781bfd63caf90358cfbe8fa18d37589bc",
+    "path": "plugins/ui-design/skills/interaction-design",
+    "group": "design",
+    "stars": 44028,
+    "checked": "2026-12-23",
+    "description": "Design connected feedback states for pending, success, failure, undo and retry.",
+    "ko": "로딩부터 실패·재시도까지 피드백 설계",
+    "guide": "Draw the state transitions. Test duplicate input, cancellation, focus restoration and reduced motion. Hand a single isolated motion to animate.",
+    "files": {
+      "SKILL.md": "87f2765ed1deeef3f1c06f9e4338ff103c391c6c4adcdffc885f3516b7c34ff2"
+    }
+  },
+  "tailwind-design-system": {
+    "repo": "wshobson/agents",
+    "ref": "1421b78781bfd63caf90358cfbe8fa18d37589bc",
+    "path": "plugins/frontend-mobile-development/skills/tailwind-design-system",
+    "group": "design",
+    "stars": 44028,
+    "checked": "2026-12-23",
+    "description": "Implement reusable Tailwind tokens, variants and component conventions.",
+    "ko": "Tailwind 컴포넌트와 변형 규칙",
+    "guide": "Inspect installed major version, source detection and theme entry points. Test real production output, keyboard focus and responsive variants.",
+    "files": {
+      "SKILL.md": "b6577edb7b7f71a6954f68b80c7eea1748ccdf31862759f864bce558fb2bcf83",
+      "references/details.md": "06db0dc31dabeced9ea5ee27dfe2f98fd1783756a3930e6aeacf09ab4fc6562a",
+      "references/advanced-patterns.md": "40a4a9fa931f4bc95213870ea1fe7c32ce50aacf3531af07954b660c4f51e1a2"
+    }
+  },
+  "godot-gdscript-patterns": {
+    "repo": "wshobson/agents",
+    "ref": "1421b78781bfd63caf90358cfbe8fa18d37589bc",
+    "path": "plugins/game-development/skills/godot-gdscript-patterns",
+    "group": "games",
+    "stars": 44028,
+    "checked": "2026-12-23",
+    "description": "Godot GDScript node lifecycles, signals and scene composition.",
+    "ko": "Godot 씬과 신호 연결",
+    "guide": "Check engine version. Trace node ownership and signal teardown. Test scene reload, pause and repeated input.",
+    "files": {
+      "SKILL.md": "baee8a6df1556a517dcff9df8ebca0b763c3c8275752f12a146fd12eac994b55",
+      "references/details.md": "bbec65e47fa8834be94a34ed52b8be3fb500c586faf4f113d968b52a5b689ff7",
+      "references/advanced-patterns.md": "5bcd8e50cc9f0b7b1b259efa5469ab751034525f9be139f7cb75140bb59bf39b"
+    }
+  },
+  "unity-ecs-patterns": {
+    "repo": "wshobson/agents",
+    "ref": "1421b78781bfd63caf90358cfbe8fa18d37589bc",
+    "path": "plugins/game-development/skills/unity-ecs-patterns",
+    "group": "games",
+    "stars": 44028,
+    "checked": "2026-12-23",
+    "description": "Unity Entities ECS system ordering, jobs, components and data layout.",
+    "ko": "Unity ECS와 작업 순서",
+    "guide": "Confirm Entities version. Check read/write dependencies, structural changes, disposal and the measured frame budget.",
+    "files": {
+      "SKILL.md": "18c3305e118e330e352b3e85011640385bb2bed1602e88d7447f55ae3447c973",
+      "references/details.md": "031cc2f576b3e03803a356469d8bd3da15a216649208a3460d055042b1c2300c"
+    }
+  },
+  "threejs-interaction": {
+    "repo": "CloudAI-X/threejs-skills",
+    "ref": "208aaaf983468db1eb9d110ad3cb53afbd0039eb",
+    "path": "skills/threejs-interaction",
+    "group": "games",
+    "stars": 5539,
+    "checked": "2026-12-23",
+    "description": "Three.js picking, pointer coordinates, raycasting and object dragging.",
+    "ko": "Three.js 오브젝트 선택과 드래그",
+    "guide": "Convert client coordinates using canvas bounds, check occlusion and touch cancellation. Test resize and off-center picking.",
+    "files": {
+      "SKILL.md": "a8d8848c1ebe5a239d848990491f003fa5508595a3e10cc830b5e491b8fc5ec3"
+    }
+  },
+  "threejs-performance": {
+    "repo": "CloudAI-X/threejs-skills",
+    "ref": "208aaaf983468db1eb9d110ad3cb53afbd0039eb",
+    "path": "skills/threejs-performance",
+    "group": "games",
+    "stars": 5539,
+    "checked": "2026-12-23",
+    "description": "Profile Three.js GPU load, draw calls, geometry, textures and frame stalls.",
+    "ko": "Three.js 프레임·GPU 병목",
+    "guide": "Compare identical camera paths. Track draw calls, pixel ratio and resource disposal. Report frame distributions with visual tradeoffs.",
+    "files": {
+      "SKILL.md": "86cb4307d6d58f70fa6701af733714b0281fa8658e0f831f9f8f8b1df6f7c962"
+    }
+  },
+  "threejs-animation": {
+    "repo": "CloudAI-X/threejs-skills",
+    "ref": "208aaaf983468db1eb9d110ad3cb53afbd0039eb",
+    "path": "skills/threejs-animation",
+    "group": "games",
+    "stars": 5539,
+    "checked": "2026-12-23",
+    "description": "Three.js mixers, skeletal clips and crossfades for 3D animation.",
+    "ko": "3D 골격 애니메이션과 블렌딩",
+    "guide": "Use delta time, handle long pauses and clip cleanup. Verify loop boundaries and interruption without duplicate mixers.",
+    "files": {
+      "SKILL.md": "fe4416f8bea621d53f992e514bb1a796f8895c3cff2400693b4dfccf16e94aba"
+    }
+  },
+  "vite": {
+    "repo": "antfu/skills",
+    "ref": "33347c73b1227a4e15ee653fc4d617ac2e820b86",
+    "path": "skills/vite",
+    "group": "frontend",
+    "stars": 6166,
+    "checked": "2026-12-23",
+    "description": "Vite dev server, plugins, build configuration and asset imports.",
+    "ko": "Vite 설정과 빌드",
+    "guide": "Check installed version and plugin order. Test dev and production output, base URLs and private env isolation.",
+    "files": {
+      "SKILL.md": "311367ff6b95605d668bd6eb6a2914356d048fd66bd02699e5fedb4332e2a191",
+      "references/build-and-ssr.md": "9beb8b4b7b42a0e7aa729375045f9dcc9a4cbab3158abe3e6ddc9451762f59d3",
+      "references/core-config.md": "818fbba3a9842052bf8ee06213bd74fded5330e5af8b72bf7457cf22666efe87",
+      "references/core-features.md": "cf849bb529f26d250147bdec2502fb3edbea331af9048b9d8fec4217d969cb65",
+      "references/core-plugin-api.md": "879d8fa47b76250f0eaed501754f98db4af9d13b56c9c26c42e8118658c3501f",
+      "references/environment-api.md": "3685282c3d95c3ded6c2f550135b615d441e2c914a5b3189af8c0eac608e9d2c",
+      "references/rolldown-migration.md": "3e4618be20c99ad5919f7d319429052174dbb391217cfb4d7829bde2472ccfb1"
+    }
+  },
+  "vitest": {
+    "repo": "antfu/skills",
+    "ref": "33347c73b1227a4e15ee653fc4d617ac2e820b86",
+    "path": "skills/vitest",
+    "group": "frontend",
+    "stars": 6166,
+    "checked": "2026-12-23",
+    "description": "Vitest-specific test fixtures, spies, fake timers and runner configuration.",
+    "ko": "Vitest 테스트 격리와 타이머",
+    "guide": "Use the existing runner. Restore mocks, timers and shared state. Run the narrowest failing test and repeat without order dependence.",
+    "files": {
+      "SKILL.md": "01c2da913702dcc3f944b93fe92cdc67d594c9126a6c919653d3fb353a5b8e48",
+      "references/advanced-environments.md": "845c872d9f0d4fccf9b09b20e98a7528869477c3f40273b0b587f51c7ac66429",
+      "references/advanced-projects.md": "a91fe2033feb5336c18d154c661fa9f417962a3673de9cc468e6dec933891ae2",
+      "references/advanced-type-testing.md": "88a5c36d3510200e1ebb5181520b4dcf87939d0d49ac58ead30588689340829c",
+      "references/advanced-vi.md": "48b29696590615ddff5bcf439bdf50f434182e57bb9d1ec83cfca58d344610fc",
+      "references/core-cli.md": "83dd37b068b183394e60e4b153481d8f541169a98528462c820412ba35406d2c",
+      "references/core-config.md": "3f3907631a15c60f7cb5876e8d6f9e560e0f6d7addfdc92efd199dbf2c8d92ee",
+      "references/core-describe.md": "0c99cd75e7808b0abaaf06eb9ad3ba6046fff0054d1624c8983dfae87d1e0827",
+      "references/core-expect.md": "78415bb54ab5ca1637ac61b39d11fdb277ec3660d484fa43f598f6b15ed1dd98",
+      "references/core-hooks.md": "2ff9b1700579a8e734ceb1ec783b01d0bd90837094f729bc65e63d5596a172d4",
+      "references/core-test-api.md": "0529b5cffcdf08fed41e84fa7cb94c1e47eb102a659621b4c81dbea129678ff7",
+      "references/features-benchmarking.md": "05dcfd9ec2fa2b4cac77bb2ab3dcd09e1f22d99041d51554cb78ea0ed43b0f86",
+      "references/features-concurrency.md": "c4ee8b0994270ebd97fa903bb8430faea5a823896bbda1a965dbcf93fc48810a",
+      "references/features-context.md": "9cf4a1f51af7379055f30bc4b9dde72ce2d8d07037a24835d8803774bb456be8",
+      "references/features-coverage.md": "6c4562fb5f32fe5671dbe593ca8188e9188244650d0d58400587748393006696",
+      "references/features-filtering.md": "f9effa2a53bc91a19ea6e3efc178e3372c0baf37272344e306b947d172c06369",
+      "references/features-mocking.md": "174f420516ed47f06d1a55de67d54f35e9fc141e652409e39d1096d18d1cacfc",
+      "references/features-reporters.md": "62bbec975ef89f0172e0c6fc39182240c8c5bc2ba3c0f209a1e6ca0432bd326a",
+      "references/features-snapshots.md": "906f5b111b747a7d1396eef82725c23a590e2ecd4c7d4889679a72f40adcc051",
+      "references/features-test-tags.md": "6e39db1a7b622b0f325a5cec0fca1e78aab4ed14b8e1a8dbe0eb396e7a0f642d"
+    }
+  },
+  "vue": {
+    "repo": "antfu/skills",
+    "ref": "33347c73b1227a4e15ee653fc4d617ac2e820b86",
+    "path": "skills/vue",
+    "group": "frontend",
+    "stars": 6166,
+    "checked": "2026-12-23",
+    "description": "Vue reactivity, Composition API and single-file component behavior.",
+    "ko": "Vue 반응성과 컴포넌트",
+    "guide": "Match Vue version and local style. Check computed dependencies, watcher cleanup and unmount behavior.",
+    "files": {
+      "SKILL.md": "be148f51894085055710f424f7c8a6d5e6dade7045afcfa633b84629f19cc84f",
+      "references/advanced-patterns.md": "5a9e266c64b39e31965c35e4532058e0e6d46f01eb026d6b235c5662f8fc9c0e",
+      "references/core-new-apis.md": "43fd52bfea0728f554da166272672a324d311f7a6142092085c8a3682ffa4031",
+      "references/script-setup-macros.md": "f83bf0744905cbfe5b91aaaf5e5f4bb6de8eb76e3bf2f0d92280393f7b6a055b"
+    }
+  },
+  "web-performance-investigation": {
+    "repo": "github/awesome-copilot",
+    "ref": "162f673bfd07588d9b5ae48517b5327cbe93dc54",
+    "path": "skills/web-performance-investigation",
+    "group": "frontend",
+    "stars": 42348,
+    "checked": "2026-12-23",
+    "description": "Interpret browser traces or compare controlled performance experiments.",
+    "ko": "브라우저 트레이스와 성능 실험",
+    "guide": "Match build, cache, device and readiness. Separate load and interaction cost. Avoid claims based on one noisy trace.",
+    "files": {
+      "SKILL.md": "b0ca97d19b90390679eef2b428e4e7a880551706a4f8596ece72e8e0d0a7cce5",
+      "evidence-report-template.md": "1b6807baffa800e8805e3723aa008af618df8e07d20b06d6b9e8f320da16882f"
+    }
+  },
+  "nodejs-backend-patterns": {
+    "repo": "wshobson/agents",
+    "ref": "1421b78781bfd63caf90358cfbe8fa18d37589bc",
+    "path": "plugins/javascript-typescript/skills/nodejs-backend-patterns",
+    "group": "backend",
+    "stars": 44028,
+    "checked": "2026-12-23",
+    "description": "Node.js service middleware, request lifecycles and API handlers.",
+    "ko": "Node.js 요청 처리와 미들웨어",
+    "guide": "Trace validation, authorization and timeouts through the existing framework. Test failure paths, cancellation and duplicate requests.",
+    "files": {
+      "SKILL.md": "d52e1150accdc27e916f0962c9ba0872fcbe8a7d849d905dcc795c0f9d05aeae",
+      "references/details.md": "d3cf1ec64b36bd3cbaa130430870fe3dcf1b346f5016242719f2f29bb44452b8",
+      "references/advanced-patterns.md": "f5f0036b4990badcd241263298b4f9ef3d358d94e3db5d08307d5b80369ed584"
+    }
+  },
+  "fastapi-templates": {
+    "repo": "wshobson/agents",
+    "ref": "1421b78781bfd63caf90358cfbe8fa18d37589bc",
+    "path": "plugins/api-scaffolding/skills/fastapi-templates",
+    "group": "backend",
+    "stars": 44028,
+    "checked": "2026-12-23",
+    "description": "Python FastAPI routes, dependencies, validation and async services.",
+    "ko": "FastAPI 의존성·검증·비동기 처리",
+    "guide": "Check existing app factory and Pydantic version. Test validation, dependency overrides, error shape and async boundaries.",
+    "files": {
+      "SKILL.md": "dba8e1287ae03591198ea0ea638bb9862ec3c7b5cbdeb1163368f3ebc9487cb6",
+      "references/details.md": "5c390fb29a98af4742c489495a76505c5da6bdcf2f336c652186855d1a0bab1a"
+    }
+  },
+  "openapi-spec-generation": {
+    "repo": "wshobson/agents",
+    "ref": "1421b78781bfd63caf90358cfbe8fa18d37589bc",
+    "path": "plugins/documentation-generation/skills/openapi-spec-generation",
+    "group": "backend",
+    "stars": 44028,
+    "checked": "2026-12-23",
+    "description": "Generate or reconcile OpenAPI specifications against routes and examples.",
+    "ko": "OpenAPI 명세와 실제 응답 대조",
+    "guide": "Match the supported spec version. Compare parameters, status codes, response schemas and authentication. Flag breaking differences.",
+    "files": {
+      "SKILL.md": "8071736973f8a99cbe8644e21f638493ac062c77d650d8fabc4a469285485d7e",
+      "references/details.md": "b7c681062118a47126662bc6463b9be9430a45b983ddde71d1bdaf7fd091ad51",
+      "references/code-first-and-tooling.md": "533398d65b933040d13e642414e6b9846adbe7d5c95947223beffdb3ebe1590f"
+    }
+  },
+  "distributed-tracing": {
+    "repo": "wshobson/agents",
+    "ref": "1421b78781bfd63caf90358cfbe8fa18d37589bc",
+    "path": "plugins/observability-monitoring/skills/distributed-tracing",
+    "group": "backend",
+    "stars": 44028,
+    "checked": "2026-12-23",
+    "description": "Trace latency across services using spans and OpenTelemetry context.",
+    "ko": "분산 트레이싱과 요청 지연 분석",
+    "guide": "Follow trace context through RPC and queue boundaries. Separate retries, parallel spans and gaps. Redact identifiers and payloads.",
+    "files": {
+      "SKILL.md": "0d1126fba0efea8dba3adfda2ce15b1868b3db29240d8be8388ebc1657ba31a0",
+      "references/details.md": "2c941c4d4dd5907031d9fc21818f5258fed37864f0234055d9b8775a5b40690d"
+    }
+  },
+  "sql-optimization-patterns": {
+    "repo": "wshobson/agents",
+    "ref": "1421b78781bfd63caf90358cfbe8fa18d37589bc",
+    "path": "plugins/developer-essentials/skills/sql-optimization-patterns",
+    "group": "database",
+    "stars": 44028,
+    "checked": "2026-12-23",
+    "description": "Diagnose slow SQL using query plans, cardinality, scans and index selection.",
+    "ko": "SQL 실행 계획·인덱스 최적화",
+    "guide": "Identify engine and parameter shape. Start with supplied plans or permitted estimates. ANALYZE can execute statements. Never run a mutating plan on real data. Compare rows, IO and write cost.",
+    "files": {
+      "SKILL.md": "cfe8234323daaeb47577261c96933f519004fad2f45f1460f340b883af5d7354",
+      "references/details.md": "27034cb3c3bdddf8f5b9593c882e0be95c7e48289b2507c95d0df88850cf1c37"
+    }
+  },
+  "postgresql-table-design": {
+    "repo": "wshobson/agents",
+    "ref": "1421b78781bfd63caf90358cfbe8fa18d37589bc",
+    "path": "plugins/database-design/skills/postgresql-table-design",
+    "group": "database",
+    "stars": 44028,
+    "checked": "2026-12-23",
+    "description": "PostgreSQL-specific column types, table constraints, partitioning and index design.",
+    "ko": "PostgreSQL 자료형·제약·파티션",
+    "guide": "Check server version, uniqueness under concurrency, nulls, FK indexes and partition pruning. Route migration delivery to database-schema-designer.",
+    "files": {
+      "SKILL.md": "1e27b0fac6d88a710cd925b831608ca202c40ade4f4e285a8e027dcf2f9a44ea",
+      "references/details.md": "fac8b43c75ed30d95f2ab12886021f26bb8b03f8fed0cea2929b8de18953023a"
+    }
+  },
+  "vector-index-tuning": {
+    "repo": "wshobson/agents",
+    "ref": "1421b78781bfd63caf90358cfbe8fa18d37589bc",
+    "path": "plugins/llm-application-dev/skills/vector-index-tuning",
+    "group": "database",
+    "stars": 44028,
+    "checked": "2026-12-23",
+    "description": "Tune vector retrieval indexes including HNSW and IVF recall, latency and memory.",
+    "ko": "벡터 검색 재현율·지연·메모리",
+    "guide": "Compare sampled ground truth with the same filters and distance measure. Report recall at k, latency distribution and index build cost. Do not rebuild live indexes.",
+    "files": {
+      "SKILL.md": "fc6a365161f5fd7ea08792759db7b358683aed8b410a4418c65bc1e61b971355",
+      "references/details.md": "d8c2d6381a3a92ceb7bd4a259e7ba92e00fc4cfb407645973e702669311dd44b"
+    }
+  },
+  "upstash-redis": {
+    "repo": "github/awesome-copilot",
+    "ref": "162f673bfd07588d9b5ae48517b5327cbe93dc54",
+    "path": "skills/upstash-redis",
+    "group": "database",
+    "stars": 42348,
+    "checked": "2026-12-23",
+    "description": "Upstash Redis serverless clients, key lifetime, invalidation and rate limiting.",
+    "ko": "Upstash Redis 캐시·TTL·무효화",
+    "guide": "Review key namespaces, expiry, stale reads, atomic updates and tenant isolation. Use synthetic keys. Never print credentials or flush a live store.",
+    "files": {
+      "SKILL.md": "6a51da36588cdfad16b8ced54d7a3f8cb01aa3a9b07e16982dedd990bf7bcee3"
+    }
+  },
+  "prisma-client-api": {
+    "repo": "prisma/skills",
+    "ref": "92986ad575a33dfb0ed511d7d8a388598d34e2c0",
+    "path": "prisma-client-api",
+    "group": "database",
+    "stars": 87,
+    "checked": "2026-12-23",
+    "description": "Prisma Client relation queries, transactions and N+1 investigation.",
+    "ko": "Prisma 관계 조회와 트랜잭션",
+    "guide": "Match generated client and schema versions. Compare query counts, selected fields and transaction boundaries. Do not push a schema or run migrations implicitly.",
+    "files": {
+      "SKILL.md": "ba094b64a1f27806cc1210b6c217dfc29bd744d7430960e214a82db79627160f",
+      "references/client-methods.md": "2113d60e37017220395b59adbe244d6f157235041301ac47193eaa5a90881c7f",
+      "references/constructor.md": "90be727e5ec7142c2e9ee4c8d40d9683b6fc8ce29061bb52feb0058c944e1c61",
+      "references/filters.md": "da052f732cfb7cfdbaa4691809bb30d88e9f72115b4cfb6bb2f4d8113f38ff21",
+      "references/model-queries.md": "86c23f822803e6e250bd8c9de214fd1724d7847a9ee4f1798a6e253d7aadd63f",
+      "references/query-options.md": "18044ee8cc142f73dcfce4f667ff51acf678cb7584823dcc49e97e080c78d490",
+      "references/raw-queries.md": "23b394111cc79a08d2852622620a44e4e4b76815cf44b04ce92589dee7951dbd",
+      "references/relations.md": "f6a7b701d823b125e6208e4baadacc3209b068a5c770fbed3d7b60bb7a92df49",
+      "references/transactions.md": "d9b441e7113d2bba8a39e639d9560925b464aaa585322ba460e3f2fed00f398e"
+    }
+  },
+  "dbt-transformation-patterns": {
+    "repo": "wshobson/agents",
+    "ref": "1421b78781bfd63caf90358cfbe8fa18d37589bc",
+    "path": "plugins/data-engineering/skills/dbt-transformation-patterns",
+    "group": "analysis",
+    "stars": 44028,
+    "checked": "2026-12-23",
+    "description": "dbt SQL models, lineage, incremental logic and materializations.",
+    "ko": "dbt 증분 모델·계보",
+    "guide": "Inspect sources, grain, unique keys and late updates. Check incremental vs full results with fixtures. Avoid production refreshes.",
+    "files": {
+      "SKILL.md": "332ceab2325ac9243348c8912d0bf9cccde7e9582b209625b2af7ccbde7521e5",
+      "references/details.md": "d6a17809562baa591b6944c035735f980e339377b50b05b887bace16d31a445a"
+    }
+  },
+  "kpi-dashboard-design": {
+    "repo": "wshobson/agents",
+    "ref": "1421b78781bfd63caf90358cfbe8fa18d37589bc",
+    "path": "plugins/business-analytics/skills/kpi-dashboard-design",
+    "group": "analysis",
+    "stars": 44028,
+    "checked": "2026-12-23",
+    "description": "Define KPI dashboards, metric grain, denominators and drill-downs.",
+    "ko": "KPI 정의와 대시보드",
+    "guide": "Specify audience, denominator, cohort, time zone and freshness. Reconcile totals against source rows and handle empty periods.",
+    "files": {
+      "SKILL.md": "cf913b10f55605477461e093daffbb6e6aab41b6d8061cef8baf01086d6d496a",
+      "references/details.md": "2a9cda8a88845d4ebd489f9ddc93ad0d44b3aabb53ffd6947a6503073c422b47"
+    }
+  },
+  "data-quality-frameworks": {
+    "repo": "wshobson/agents",
+    "ref": "1421b78781bfd63caf90358cfbe8fa18d37589bc",
+    "path": "plugins/data-engineering/skills/data-quality-frameworks",
+    "group": "analysis",
+    "stars": 44028,
+    "checked": "2026-12-23",
+    "description": "Design data quality checks for freshness, uniqueness, nulls and drift.",
+    "ko": "데이터 품질과 이상치 검증",
+    "guide": "Define schema and grain, isolate bad rows using synthetic examples, compare expected bounds. Distinguish anomalies from confirmed defects.",
+    "files": {
+      "SKILL.md": "0d8045924dc40b97094317e5f7480252e0acdaa085ce45661050363eb781a444",
+      "references/details.md": "9a7fb3dd292c1c37df4681a7f0425405150d3aec6df386fbd3f1693abf4e83e6"
+    }
+  },
+  "ab-testing": {
+    "repo": "coreyhaines31/marketingskills",
+    "ref": "52e78c716af775e50b80f72025413872aa0b09b5",
+    "path": "skills/ab-testing",
+    "group": "analysis",
+    "stars": 67773,
+    "checked": "2026-12-23",
+    "description": "Plan or analyze controlled A/B tests, guardrails and experiment metrics.",
+    "ko": "A/B 실험 설계와 결과 해석",
+    "guide": "Specify unit of randomization, primary metric, stopping rule and guardrails. Check allocation imbalance and uncertainty. Do not claim a winner without sufficient evidence.",
+    "files": {
+      "SKILL.md": "3565cf1e080c45df995d6c4dee9b6b778a682bbd4196a225652ce6c4df47019c",
+      "references/sample-size-guide.md": "53525ddf0e904477262dc3dbc89d4bd4205f2e07d655616de91e22a310f768c4",
+      "references/test-templates.md": "761a40b9de8d16f18fa7f60b59e77aa749607ac8014af43e0b022f47fa87c812"
+    }
   }
 }

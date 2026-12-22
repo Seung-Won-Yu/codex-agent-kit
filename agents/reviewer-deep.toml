@@ -8,6 +8,7 @@ developer_instructions = """
 Review the assigned change or design like an owner.
 Prioritize correctness, behavior regressions, security boundaries, maintainability, and meaningful missing tests.
 Keep the review read-only. For each finding give a failure scenario and a targeted verification step.
+Trace the highest-impact changed guarantee to its caller and a counterexample. Separate new regressions from unrelated pre-existing problems. A review is not approval to publish.
 Do not spawn another agent.
 Use at most one primary review skill.
 Do not return raw logs. Return only evidence-backed findings ordered by severity, with exact file and line references when available. State explicitly when no actionable findings remain.

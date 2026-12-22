@@ -19,7 +19,7 @@ Use this table to choose a document format before drafting.
 | QA 시나리오 | Test Scenarios / UAT Plan | QA or acceptance validation is the main output | `webapp-testing`, `mobile-game-qa` when game-related |
 | 운영문서 | Runbook | Operators need response steps and checks | `runbook-generator` |
 | SOP | Standard Operating Procedure | Repeatable business or ops process | `runbook-generator`, `technical-writer` |
-| 기술 의사결정 | ADR | Need to record why an architecture choice was made | `documentation-and-adrs` |
+| 기술 의사결정 | ADR | Need to record why an architecture choice was made | `technical-writer` |
 | 릴리즈 문서 | Release Notes / Launch Checklist | Communicate changes or prepare launch | `release-notes`, `risk-assessment` |
 | 리서칭보고서, 조사보고서 | Research Report | Need source-backed findings and recommendation | `research-report-writer`, `research-synthesizer` |
 

@@ -14,8 +14,9 @@ Keep routing native and measurable. Diagnose the setup, change it only when auth
 3. Prefer direct domain-skill selection. Allow one conditional intent-refiner intake pass for consequential ambiguity; remove redundant dispatcher stages and repeated prompt rewriting.
 4. Check optional `intake` (intent-refiner only), then domain `primary`, optional `adapter`, optional `verifier`, and conditional `safety`. Intake does not replace the domain owner.
 5. Check agent economics: parallel work requires at least two independent substantial axes; keep one writer and depth one. A sequential reviewer/verifier is allowed after substantial or risky work.
-6. Run the static validator and routing corpus check before and after changes.
-7. For a costly behavioral evaluation, run only a representative sample first; run the full corpus only when the user wants it or a major routing change warrants it.
+6. Compare active model, review_model, profile overlays and installed agent files separately. A profile changes the root, not the agents with pinned models. Do not assume the live session refreshed. Check new CLI visibility, then a clean invocation trace for new owners. Preserve private keys, paths, permissions and unrelated user settings.
+7. Run the static validator and routing corpus check before and after changes.
+8. For a costly behavioral evaluation, run only a representative sample first; run the full corpus only when the user wants it or a major routing change warrants it.
 
 ## Commands
 

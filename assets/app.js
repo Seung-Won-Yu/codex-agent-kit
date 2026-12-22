@@ -26,7 +26,7 @@ const demoStatus = document.querySelector("#demoStatus");
 const demoPhases = Array.from(document.querySelectorAll("[data-stage-phase]"));
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 const skillCatalog = Array.isArray(window.CODEX_SKILL_CATALOG) ? window.CODEX_SKILL_CATALOG : [];
-// External references stay outside the 54 installable skills and scope totals.
+// External references stay outside the 79 installable skills and scope totals.
 const emilReferences = [
   "emil-design-eng", "apple-design", "ui-research", "ask-sonner", "animate", "animate-expo",
   "choreograph", "gestures", "mobile-native", "write-swift", "animation-performance", "break-ui",
@@ -111,7 +111,7 @@ function updateSkillFilter() {
       !filtering && !isSkillCatalogExpanded
         ? `${skillCards.length}개 중 ${shownCards.length}개 미리보기`
         : matchingCards.length ? `${skillCards.length}개 중 ${matchingCards.length}개 표시`
-        : related.length ? "키트 54개에 포함되지 않은 외부 스킬입니다."
+        : related.length ? "키트 79개에 포함되지 않은 외부 스킬입니다."
         : "해당하는 스킬이 없습니다. 검색어나 설치 범위를 바꿔 보세요.";
   }
 

@@ -27,7 +27,7 @@ This means: every public behavior — including undocumented quirks, error messa
 
 - **Be intentional about what you expose.** Every observable behavior is a potential commitment.
 - **Don't leak implementation details.** If users can observe it, they will depend on it.
-- **Plan for deprecation at design time.** Record the decision with `$documentation-and-adrs`; use `$technical-writer` when consumers need a migration guide.
+- **Plan for deprecation at design time.** Record the decision with `$technical-writer`; use `$technical-writer` when consumers need a migration guide.
 - **Tests are not enough.** Even with perfect contract tests, Hyrum's Law means "safe" changes can break real users who depend on undocumented behavior.
 
 ### The One-Version Rule

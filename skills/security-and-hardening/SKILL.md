@@ -5,6 +5,8 @@ description: 'Review or harden auth, permissions, secrets, tenant isolation, pay
 
 # Security and Hardening
 
+For environment and credential work, inspect names and sinks without exposing values. Check ignore rules, server/client separation, missing-key handling and log redaction. Do not rotate, transmit or replace live credentials without specific authorization.
+
 ## Focused review
 
 Trace authorization from the trusted caller through each data access and output. For tenant isolation, check both permitted and excluded records and distinguish a missing guard from proven exposure in production. Use safe synthetic checks only within scope. Preserve files for review-only requests.
