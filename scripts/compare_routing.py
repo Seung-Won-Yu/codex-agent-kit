@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "skills/routing-doctor/scripts"))
 import audit_routing as audit
 
-ARCHIVE = ROOT / "docs/evaluations/routing-followup.json"
+ARCHIVE = ROOT / "docs/evaluations/routing-final.json"
 TOKENS = {"input_tokens", "output_tokens", "cached_input_tokens",
           "cache_write_input_tokens", "reasoning_output_tokens"}
 

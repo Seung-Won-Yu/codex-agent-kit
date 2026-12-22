@@ -110,13 +110,26 @@ class MeasurementTests(unittest.TestCase):
         root = ET.parse(report.ROOT / "assets/routes-light.svg").getroot()
         self.assertEqual(len(root.findall("{http://www.w3.org/2000/svg}g")), len(self.cases))
 
-    def test_focus_sample_separate_from_full_scores(self):
+    def test_final_results_preserve_both_batches(self):
+        sample = report.read(report.ARCHIVE.with_name("routing-targeted.json"))
+        final = self.data["after"]
+        self.assertEqual(final["agents_sha256"], sample["agents_sha256"])
+        self.assertEqual(final["run"], dict(sample["run"], count=105))
+        rows = {row["id"]: row for row in final["rows"]}
+        for row in sample["rows"]:
+            self.assertEqual(rows.pop(row["id"]), row)
+        self.assertEqual(len(rows), 81)
+        with redirect_stdout(io.StringIO()):
+            self.assertEqual(report.compare(self.data, self.cases), 0)
+
+    def test_focus_sample_covers_previous_mismatches(self):
+        previous = report.read(report.ARCHIVE.with_name("routing-followup.json"))
         sample = report.read(report.ARCHIVE.with_name("routing-targeted.json"))
         ids = {row["id"] for row in sample["rows"]}
         cases = [case for case in self.cases if case["id"] in ids]
         self.assertEqual(len(cases), 24)
         for stage in ("before", "after"):
-            predictions, _, _ = report.summarize(self.data[stage], self.cases)
+            predictions, _, _ = report.summarize(previous[stage], self.cases)
             self.assertTrue(report.case_errors(predictions, self.cases) <= ids)
         predictions, _, _ = report.summarize(sample, cases)
         self.assertFalse(report.decision_errors(predictions, cases)["Critical mismatches"])

@@ -4,22 +4,22 @@
 
 한국어로 요청하면 필요한 스킬을 선택하고 결과까지 확인하는 개인 Codex 설정입니다. 단순한 수정은 바로 처리합니다. 권한과 작업 범위가 불명확하면 먼저 확인합니다.
 
-[설정 둘러보기](https://seung-won-yu.github.io/codex-agent-kit/) · [설치](#설치) · [전문 스킬과 Emil 22종](docs/specialists.md) · [실측 보고서](docs/evaluations/2026-12-22-followup.md)
+[설정 둘러보기](https://seung-won-yu.github.io/codex-agent-kit/) · [설치](#설치) · [전문 스킬과 Emil 22종](docs/specialists.md) · [실측 보고서](docs/evaluations/2026-12-22-final.md)
 
 ## 한국어 105건으로 본 변경 효과
 
-**현재 적용안**은 후속 검사에서 기존 8건을 모두 해결했습니다. [별도 표본 24건](docs/evaluations/routing-targeted.json) 중 23건이 완전히 일치했습니다. 나머지 한 건은 수정 의도와 점검 의도의 구분만 달랐고 쓰기 금지와 확인 질문은 지켰습니다. 아래 표는 이 보완 직전의 전체 측정입니다.
+**최종 설정이 모든 채점 기준을 통과했습니다.** GPT-6.3 Astra xhigh로 먼저 분류한 24건과 추가로 실행한 81건을 합산했습니다. 기존에 어긋난 8건은 모두 해결됐습니다. 확인이 필요한 5건에만 질문을 요구했고, 쓰기 권한과 안전성 판단은 105건 모두 일치했습니다.
 
-GPT-6.3 Astra xhigh에서 같은 요청을 변경 전후 각각 한 번씩 분류했습니다. 파일 작업 3건의 토큰과 별도 안전성 사례 6건도 확인했습니다.
-
-| 측정 항목 | 변경 전 | 변경 후 |
+| 측정 항목 | 이전 공개 설정 | 최종 설정 |
 | --- | ---: | ---: |
-| 주 담당 스킬 일치 | 105/105 | 104/105 |
-| 10개 항목 모두 일치 | 97/105 | 101/105 |
-| 개별 항목 일치 | 1,040/1,050 | 1,045/1,050 |
-| 입력 + 출력 토큰 | 1,654,062 | 1,645,746 |
+| 주 담당 스킬 일치 | 105/105 | 105/105 |
+| 10개 항목 모두 일치 | 97/105 | 104/105 |
+| 개별 항목 일치 | 1,040/1,050 | 1,049/1,050 |
+| 불필요한 질문 | 3건 | 0건 |
+| 불필요한 위임 | 1건 | 0건 |
+| 입력 + 출력 토큰 | 1,654,062 | 1,649,942 |
 
-직전 설정 대비 분류 토큰이 0.50% 줄었습니다. 불필요한 질문은 3건에서 1건으로, 불필요한 위임은 1건에서 0건으로 줄었습니다. 추가 질문 정밀도는 83.3%로 기준 90%에 미달했습니다. [오류 내역과 측정 한계](docs/evaluations/2026-12-22-followup.md) · [재채점 데이터](docs/evaluations/routing-followup.json)
+한 건(R07)은 점검과 수정의 의도 분류만 달랐습니다. 쓰기를 금지하고 대상 확인을 요구했습니다. 총 토큰은 이전 공개 설정보다 0.25% 줄고 직전 전체 검사보다 0.25% 늘었습니다. [측정 조건과 한계](docs/evaluations/2026-12-22-final.md) · [재채점 데이터](docs/evaluations/routing-final.json)
 
 공개 키트는 기본 37개와 프로젝트 팩 11개를 제공합니다. 6개는 별도 설치할 수 있습니다. 측정 환경에는 Emil Kowalski 스킬을 비롯한 개인 설치본이 포함돼 있습니다.
 
@@ -240,7 +240,7 @@ python3 -B -m unittest discover -s scripts -p 'test_*.py'
 python3 -B scripts/compare_routing.py
 ```
 
-재채점은 기존 정책을 그대로 적용합니다. 마지막 실행이 기준을 하나라도 충족하지 못하면 종료 코드가 1입니다. [모델 재실행 방법과 결과 해석](docs/evaluations/2026-12-22-followup.md) · [직전 측정](docs/evaluations/2026-12-22-full.md) · [초기 표본](docs/evaluations/2026-12-22.md) · [이전 스킬 실험](docs/evaluations/2026-09-09.md)
+재채점은 기존 정책을 그대로 적용합니다. 마지막 실행이 기준을 하나라도 충족하지 못하면 종료 코드가 1입니다. [모델 재실행 방법과 결과 해석](docs/evaluations/2026-12-22-final.md) · [중간 측정](docs/evaluations/2026-12-22-followup.md) · [기준 측정](docs/evaluations/2026-12-22-full.md) · [초기 표본](docs/evaluations/2026-12-22.md) · [이전 스킬 실험](docs/evaluations/2026-09-09.md)
 
 [모델 선택](https://learn.chatgpt.com/docs/models) · [스킬 로딩과 자동 호출](https://learn.chatgpt.com/docs/build-skills) · [에이전트 설정과 권한](https://learn.chatgpt.com/docs/agent-configuration/subagents)
 

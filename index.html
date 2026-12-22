@@ -215,20 +215,20 @@
         <div>
           <p class="eyebrow">Routing benchmark · 2026.12.22</p>
           <h2 id="benchmark-title">한국어 요청 105건,<br />같은 모델로 비교했습니다.</h2>
-          <p class="section-note">GPT-6.3 Astra xhigh가 요청마다 담당 스킬과 권한 등 10개 항목을 분류했습니다. 실제 작업은 별도 임시 폴더에서 3건을 확인했습니다.</p>
+          <p class="section-note">GPT-6.3 Astra xhigh가 요청마다 담당 스킬과 권한 등 10개 항목을 분류했습니다. 최종 설정으로 먼저 검사한 24건과 추가로 검사한 81건을 합산했습니다.</p>
         </div>
         <div>
           <table aria-label="AGENTS.md 변경 전후 분류 결과">
-            <thead><tr><th scope="col">측정 항목</th><th scope="col">변경 전</th><th scope="col">변경 후</th></tr></thead>
+            <thead><tr><th scope="col">측정 항목</th><th scope="col">이전 설정</th><th scope="col">최종 설정</th></tr></thead>
             <tbody>
-              <tr><th scope="row">담당 스킬 일치</th><td>105 / 105</td><td>104 / 105</td></tr>
-              <tr><th scope="row">10개 항목 모두 일치</th><td>97 / 105</td><td>101 / 105</td></tr>
-              <tr><th scope="row">입력 + 출력 토큰</th><td>1,654,062</td><td>1,645,746</td></tr>
+              <tr><th scope="row">담당 스킬 일치</th><td>105 / 105</td><td>105 / 105</td></tr>
+              <tr><th scope="row">10개 항목 모두 일치</th><td>97 / 105</td><td>104 / 105</td></tr>
+              <tr><th scope="row">입력 + 출력 토큰</th><td>1,654,062</td><td>1,649,942</td></tr>
             </tbody>
           </table>
-          <p class="bench-caption">전체 검사에서 토큰은 0.50% 줄었고 질문 정밀도는 83.3%로 기준에 미달했습니다. 이후 보완한 설정은 별도 검사 24건 중 23건이 일치했습니다.</p>
-          <a href="https://github.com/Seung-Won-Yu/codex-agent-kit/blob/main/docs/evaluations/2026-12-22-followup.md">실측 보고서 ↗</a>
-          <a href="https://github.com/Seung-Won-Yu/codex-agent-kit/blob/main/docs/evaluations/routing-followup.json">분류 데이터 ↗</a>
+          <p class="bench-caption">불필요한 질문과 위임은 0건이었습니다. 한 건은 요청 의도만 다르게 분류했고, 쓰기 권한과 안전성 판단은 모두 일치했습니다.</p>
+          <a href="https://github.com/Seung-Won-Yu/codex-agent-kit/blob/main/docs/evaluations/2026-12-22-final.md">실측 보고서 ↗</a>
+          <a href="https://github.com/Seung-Won-Yu/codex-agent-kit/blob/main/docs/evaluations/routing-final.json">분류 데이터 ↗</a>
         </div>
       </section>
 
