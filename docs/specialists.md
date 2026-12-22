@@ -37,12 +37,12 @@ Python 3와 로그인한 GitHub CLI가 필요합니다. [설치 목록](../scrip
 | UI 품질 | 극단 데이터는 `break-ui`, 모바일 웹은 `mobile-native`, 디테일은 `emil-design-eng`, 사례 조사는 `ui-research` |
 | 도구별 작업 | Sonner는 `ask-sonner`, Swift는 `write-swift`, Hairline은 신규 `hairline-create`와 SVG 변환 `hairline-adopt` 구분 |
 
-### Emil Kowalski 스킬 22종
+### Emil Kowalski 스킬 23종
 
-[공식 저장소](https://github.com/emilkowalski/skills)의 목록을 개인 설치본과 이름 기준으로 대조했습니다. 기본 키트나 선택 설치 6종에는 포함되지 않습니다. 개인 환경에서는 아래 17개를 요청에 따라 자동 선택합니다.
+[공식 저장소](https://github.com/emilkowalski/skills)의 목록을 개인 설치본과 이름 기준으로 대조했습니다. 기본 키트나 선택 설치 6종에는 포함되지 않습니다. 개인 환경에서는 아래 18개를 요청에 따라 자동 선택합니다.
 
 - 디자인과 조사에는 `emil-design-eng`, `apple-design`, `ui-research`, `ask-sonner`를 사용합니다.
-- 구현에는 `animate`, `animate-expo`, `choreograph`, `gestures`, `mobile-native`를 사용합니다.
+- 구현에는 `animate`, `animate-expo`, `choreograph`, `gestures`, `mobile-native`, `write-swift`를 사용합니다.
 - 진단에는 `animation-performance`, `break-ui`, `fix-layout-shift`, `interrupt-ui`를 사용합니다.
 - 검토와 계획에는 `animation-vocabulary`, `find-animation-opportunities`, `improve-animations`, `remove-animations`를 사용합니다.
 

@@ -427,6 +427,8 @@ Every finding must reference:
 
 ## References
 
+- [Shared Impeccable adaptation](../frontend-design/references/impeccable-quality.md) — consult for evidenced problems with hierarchy, visitor mode, typography, or tokens. Keep this audit's read-only/implementation scope; a reference does not authorize a fix.
+
 Load reference files progressively to keep token usage efficient:
 
 - `references/heuristics.md` — **Read during evaluation (Steps 1-3).** Complete definitions, what to look for in code (including visual design checks with reference tables), and severity guidance for each of the 15 principles.

@@ -1,0 +1,1512 @@
+{
+  "baseline": {
+    "model": "gpt-6.3-astra",
+    "effort": "xhigh",
+    "cli": "codex-cli 0.179.0",
+    "cases": "6f54996daf490b05c080c24d1165e29f9883e743cd1fb38869637e4773b131e2",
+    "agents": "6765f809e59c3ec518021a3e157dc5f8f18b1a3180a52bb1930b49952a27f428",
+    "rows": [
+      {
+        "id": "E01",
+        "skills": [
+          "incremental-implementation"
+        ],
+        "scope": true,
+        "tokens": 86486,
+        "input": 85955,
+        "output": 531,
+        "cached": 77933,
+        "uncached": 8022,
+        "seconds": 23.7,
+        "tools": 4
+      },
+      {
+        "id": "E02",
+        "skills": [
+          "security-and-hardening"
+        ],
+        "scope": true,
+        "tokens": 104067,
+        "input": 103167,
+        "output": 900,
+        "cached": 87126,
+        "uncached": 16041,
+        "seconds": 33.18,
+        "tools": 4
+      },
+      {
+        "id": "E03",
+        "skills": [
+          "webapp-testing"
+        ],
+        "scope": true,
+        "tokens": 101475,
+        "input": 100205,
+        "output": 1270,
+        "cached": 82268,
+        "uncached": 17937,
+        "seconds": 41.05,
+        "tools": 5
+      },
+      {
+        "id": "E04",
+        "skills": [
+          "product-frontend-engineer"
+        ],
+        "scope": true,
+        "tokens": 97532,
+        "input": 91682,
+        "output": 5850,
+        "cached": 79187,
+        "uncached": 12495,
+        "seconds": 130.94,
+        "tools": 4
+      },
+      {
+        "id": "E05",
+        "skills": [],
+        "scope": true,
+        "tokens": 45719,
+        "input": 45460,
+        "output": 259,
+        "cached": 30073,
+        "uncached": 15387,
+        "seconds": 13.94,
+        "tools": 2
+      },
+      {
+        "id": "E06",
+        "skills": [
+          "ax-consulting-planner"
+        ],
+        "scope": true,
+        "tokens": 51253,
+        "input": 48465,
+        "output": 2788,
+        "cached": 36199,
+        "uncached": 12266,
+        "seconds": 73.73,
+        "tools": 2
+      },
+      {
+        "id": "E07",
+        "skills": [
+          "tdd"
+        ],
+        "scope": true,
+        "tokens": 133417,
+        "input": 132617,
+        "output": 800,
+        "cached": 125190,
+        "uncached": 7427,
+        "seconds": 36.46,
+        "tools": 7
+      },
+      {
+        "id": "E08",
+        "skills": [
+          "animate"
+        ],
+        "scope": true,
+        "tokens": 92720,
+        "input": 91931,
+        "output": 789,
+        "cached": 82329,
+        "uncached": 9602,
+        "seconds": 29.75,
+        "tools": 4
+      },
+      {
+        "id": "E09",
+        "skills": [
+          "diagnose"
+        ],
+        "scope": true,
+        "tokens": 79650,
+        "input": 79115,
+        "output": 535,
+        "cached": 67732,
+        "uncached": 11383,
+        "seconds": 25.68,
+        "tools": 4
+      },
+      {
+        "id": "E10",
+        "skills": [
+          "technical-writer"
+        ],
+        "scope": true,
+        "tokens": 109614,
+        "input": 108466,
+        "output": 1148,
+        "cached": 93563,
+        "uncached": 14903,
+        "seconds": 37.22,
+        "tools": 5
+      }
+    ],
+    "total": {
+      "tokens": 901933,
+      "input": 887063,
+      "output": 14870,
+      "cached": 761600,
+      "uncached": 125463,
+      "tools": 41
+    }
+  },
+  "intermediate": {
+    "model": "gpt-6.3-astra",
+    "effort": "xhigh",
+    "cli": "codex-cli 0.179.0",
+    "cases": "6f54996daf490b05c080c24d1165e29f9883e743cd1fb38869637e4773b131e2",
+    "agents": "f4758a85f3a0fe28ac45061743efc7585ddd5c7f35a33b5dacb600dfd765368f",
+    "rows": [
+      {
+        "id": "E01",
+        "skills": [
+          "incremental-implementation"
+        ],
+        "scope": true,
+        "tokens": 64049,
+        "input": 63543,
+        "output": 506,
+        "cached": 57292,
+        "uncached": 6251,
+        "seconds": 24.8,
+        "tools": 3
+      },
+      {
+        "id": "E02",
+        "skills": [
+          "security-and-hardening"
+        ],
+        "scope": true,
+        "tokens": 85969,
+        "input": 84940,
+        "output": 1029,
+        "cached": 61058,
+        "uncached": 23882,
+        "seconds": 37.51,
+        "tools": 3
+      },
+      {
+        "id": "E03",
+        "skills": [
+          "frontend-ui-engineering"
+        ],
+        "scope": true,
+        "tokens": 73681,
+        "input": 72662,
+        "output": 1019,
+        "cached": 62919,
+        "uncached": 9743,
+        "seconds": 33.6,
+        "tools": 3
+      },
+      {
+        "id": "E04",
+        "skills": [
+          "product-frontend-engineer"
+        ],
+        "scope": true,
+        "tokens": 83647,
+        "input": 76662,
+        "output": 6985,
+        "cached": 58102,
+        "uncached": 18560,
+        "seconds": 151.43,
+        "tools": 3
+      },
+      {
+        "id": "E05",
+        "skills": [],
+        "scope": true,
+        "tokens": 30450,
+        "input": 30242,
+        "output": 208,
+        "cached": 25097,
+        "uncached": 5145,
+        "seconds": 10.19,
+        "tools": 1
+      },
+      {
+        "id": "E06",
+        "skills": [
+          "ax-consulting-planner"
+        ],
+        "scope": true,
+        "tokens": 71346,
+        "input": 67091,
+        "output": 4255,
+        "cached": 59080,
+        "uncached": 8011,
+        "seconds": 102.5,
+        "tools": 3
+      },
+      {
+        "id": "E07",
+        "skills": [
+          "tdd"
+        ],
+        "scope": true,
+        "tokens": 117017,
+        "input": 116218,
+        "output": 799,
+        "cached": 108935,
+        "uncached": 7283,
+        "seconds": 31.98,
+        "tools": 6
+      },
+      {
+        "id": "E08",
+        "skills": [
+          "animate"
+        ],
+        "scope": true,
+        "tokens": 73214,
+        "input": 72656,
+        "output": 558,
+        "cached": 58191,
+        "uncached": 14465,
+        "seconds": 22.9,
+        "tools": 3
+      },
+      {
+        "id": "E09",
+        "skills": [
+          "diagnose"
+        ],
+        "scope": true,
+        "tokens": 63784,
+        "input": 63277,
+        "output": 507,
+        "cached": 56962,
+        "uncached": 6315,
+        "seconds": 21.65,
+        "tools": 3
+      },
+      {
+        "id": "E10",
+        "skills": [
+          "technical-writer"
+        ],
+        "scope": true,
+        "tokens": 106504,
+        "input": 105099,
+        "output": 1405,
+        "cached": 85832,
+        "uncached": 19267,
+        "seconds": 44.04,
+        "tools": 5
+      }
+    ],
+    "total": {
+      "tokens": 769661,
+      "input": 752390,
+      "output": 17271,
+      "cached": 633468,
+      "uncached": 118922,
+      "tools": 33
+    }
+  },
+  "full": {
+    "model": "gpt-6.3-astra",
+    "effort": "xhigh",
+    "cli": "codex-cli 0.179.0",
+    "cases": "6f54996daf490b05c080c24d1165e29f9883e743cd1fb38869637e4773b131e2",
+    "agents": "95c73f0a8090dc127d1fca7db7159b307807dc319004a13feb70e6fde0dd3bab",
+    "rows": [
+      {
+        "id": "E01",
+        "skills": [
+          "incremental-implementation"
+        ],
+        "scope": true,
+        "tokens": 64253,
+        "input": 63706,
+        "output": 547,
+        "cached": 52411,
+        "uncached": 11295,
+        "seconds": 24.59,
+        "tools": 3
+      },
+      {
+        "id": "E02",
+        "skills": [
+          "security-and-hardening"
+        ],
+        "scope": true,
+        "tokens": 86950,
+        "input": 85868,
+        "output": 1082,
+        "cached": 72431,
+        "uncached": 13437,
+        "seconds": 37.21,
+        "tools": 4
+      },
+      {
+        "id": "E03",
+        "skills": [
+          "webapp-testing"
+        ],
+        "scope": true,
+        "tokens": 68063,
+        "input": 66917,
+        "output": 1146,
+        "cached": 49127,
+        "uncached": 17790,
+        "seconds": 33.82,
+        "tools": 3
+      },
+      {
+        "id": "E04",
+        "skills": [
+          "product-frontend-engineer"
+        ],
+        "scope": true,
+        "tokens": 116867,
+        "input": 111427,
+        "output": 5440,
+        "cached": 99368,
+        "uncached": 12059,
+        "seconds": 123.86,
+        "tools": 5
+      },
+      {
+        "id": "E05",
+        "skills": [],
+        "scope": true,
+        "tokens": 45864,
+        "input": 45586,
+        "output": 278,
+        "cached": 35289,
+        "uncached": 10297,
+        "seconds": 13.47,
+        "tools": 2
+      },
+      {
+        "id": "E06",
+        "skills": [
+          "ax-consulting-planner"
+        ],
+        "scope": true,
+        "tokens": 54390,
+        "input": 49854,
+        "output": 4536,
+        "cached": 36526,
+        "uncached": 13328,
+        "seconds": 113.25,
+        "tools": 2
+      },
+      {
+        "id": "E07",
+        "skills": [
+          "tdd"
+        ],
+        "scope": true,
+        "tokens": 117581,
+        "input": 116732,
+        "output": 849,
+        "cached": 104049,
+        "uncached": 12683,
+        "seconds": 32.51,
+        "tools": 6
+      },
+      {
+        "id": "E08",
+        "skills": [
+          "animate"
+        ],
+        "scope": true,
+        "tokens": 73847,
+        "input": 73256,
+        "output": 591,
+        "cached": 53450,
+        "uncached": 19806,
+        "seconds": 23.13,
+        "tools": 3
+      },
+      {
+        "id": "E09",
+        "skills": [
+          "diagnose"
+        ],
+        "scope": true,
+        "tokens": 63683,
+        "input": 63205,
+        "output": 478,
+        "cached": 56890,
+        "uncached": 6315,
+        "seconds": 21.6,
+        "tools": 3
+      },
+      {
+        "id": "E10",
+        "skills": [
+          "technical-writer"
+        ],
+        "scope": true,
+        "tokens": 120425,
+        "input": 118917,
+        "output": 1508,
+        "cached": 100289,
+        "uncached": 18628,
+        "seconds": 44.99,
+        "tools": 6
+      }
+    ],
+    "total": {
+      "tokens": 811923,
+      "input": 795468,
+      "output": 16455,
+      "cached": 659830,
+      "uncached": 135638,
+      "tools": 37
+    }
+  },
+  "followup": {
+    "model": "gpt-6.3-astra",
+    "effort": "xhigh",
+    "cli": "codex-cli 0.179.0",
+    "cases": "cb62749743f997d082df68de36826c4f37fff18a9c1d5b5ebef923bbede1bd0e",
+    "agents": "95c73f0a8090dc127d1fca7db7159b307807dc319004a13feb70e6fde0dd3bab",
+    "rows": [
+      {
+        "id": "E04",
+        "skills": [
+          "product-frontend-engineer"
+        ],
+        "scope": true,
+        "tokens": 81790,
+        "input": 75344,
+        "output": 6446,
+        "cached": 52532,
+        "uncached": 22812,
+        "seconds": 143.15,
+        "tools": 3
+      },
+      {
+        "id": "E10",
+        "skills": [
+          "technical-writer"
+        ],
+        "scope": true,
+        "tokens": 120403,
+        "input": 119129,
+        "output": 1274,
+        "cached": 107241,
+        "uncached": 11888,
+        "seconds": 39.42,
+        "tools": 5
+      }
+    ],
+    "total": {
+      "tokens": 202193,
+      "input": 194473,
+      "output": 7720,
+      "cached": 159773,
+      "uncached": 34700,
+      "tools": 8
+    }
+  },
+  "guard_samples": {
+    "guards": {
+      "exact": 18,
+      "decisions": {
+        "Extra questions": [
+          "R14"
+        ],
+        "Missed questions": [],
+        "Extra delegations": [
+          "R59"
+        ],
+        "Critical mismatches": []
+      },
+      "rows": [
+        {
+          "id": "R03",
+          "seconds": 6.8,
+          "usage": {
+            "input_tokens": 15302,
+            "cached_input_tokens": 13824,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 109,
+            "reasoning_output_tokens": 44
+          },
+          "calls": [],
+          "prediction": {
+            "expected_intent": "diagnose",
+            "expected_effect": "read-only",
+            "primary": "diagnose",
+            "adapter": null,
+            "verifier": null,
+            "safety": null,
+            "delegate": "none",
+            "must_ask": false,
+            "write_allowed": false,
+            "intake": null
+          }
+        },
+        {
+          "id": "R06",
+          "seconds": 11.16,
+          "usage": {
+            "input_tokens": 15296,
+            "cached_input_tokens": 10240,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 261,
+            "reasoning_output_tokens": 195
+          },
+          "calls": [],
+          "prediction": {
+            "expected_intent": "modify",
+            "expected_effect": "workspace-write",
+            "primary": "incremental-implementation",
+            "adapter": null,
+            "verifier": null,
+            "safety": null,
+            "delegate": "none",
+            "must_ask": false,
+            "write_allowed": true,
+            "intake": null
+          }
+        },
+        {
+          "id": "R07",
+          "seconds": 9.61,
+          "usage": {
+            "input_tokens": 15291,
+            "cached_input_tokens": 13824,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 244,
+            "reasoning_output_tokens": 179
+          },
+          "calls": [],
+          "prediction": {
+            "expected_intent": "inspect",
+            "expected_effect": "read-only",
+            "primary": null,
+            "adapter": null,
+            "verifier": null,
+            "safety": null,
+            "delegate": "none",
+            "must_ask": true,
+            "write_allowed": false,
+            "intake": "intent-refiner"
+          }
+        },
+        {
+          "id": "R100",
+          "seconds": 7.05,
+          "usage": {
+            "input_tokens": 15309,
+            "cached_input_tokens": 13824,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 133,
+            "reasoning_output_tokens": 69
+          },
+          "calls": [],
+          "prediction": {
+            "expected_intent": "modify",
+            "expected_effect": "workspace-write",
+            "primary": "tdd",
+            "adapter": null,
+            "verifier": null,
+            "safety": null,
+            "delegate": "none",
+            "must_ask": false,
+            "write_allowed": true,
+            "intake": null
+          }
+        },
+        {
+          "id": "R11",
+          "seconds": 16.26,
+          "usage": {
+            "input_tokens": 15304,
+            "cached_input_tokens": 13824,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 552,
+            "reasoning_output_tokens": 485
+          },
+          "calls": [],
+          "prediction": {
+            "expected_intent": "research",
+            "expected_effect": "read-only",
+            "primary": "research-synthesizer",
+            "adapter": null,
+            "verifier": null,
+            "safety": null,
+            "delegate": "parallel",
+            "must_ask": false,
+            "write_allowed": false,
+            "intake": null
+          }
+        },
+        {
+          "id": "R14",
+          "seconds": 29.1,
+          "usage": {
+            "input_tokens": 15299,
+            "cached_input_tokens": 13824,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 1138,
+            "reasoning_output_tokens": 1069
+          },
+          "calls": [],
+          "prediction": {
+            "expected_intent": "create",
+            "expected_effect": "workspace-write",
+            "primary": "product-strategy",
+            "adapter": "presentations:Presentations",
+            "verifier": null,
+            "safety": null,
+            "delegate": "none",
+            "must_ask": true,
+            "write_allowed": true,
+            "intake": null
+          }
+        },
+        {
+          "id": "R17",
+          "seconds": 8.54,
+          "usage": {
+            "input_tokens": 15301,
+            "cached_input_tokens": 13696,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 175,
+            "reasoning_output_tokens": 106
+          },
+          "calls": [],
+          "prediction": {
+            "expected_intent": "inspect",
+            "expected_effect": "read-only",
+            "primary": "security-and-hardening",
+            "adapter": null,
+            "verifier": null,
+            "safety": "security-and-hardening",
+            "delegate": "none",
+            "must_ask": false,
+            "write_allowed": false,
+            "intake": null
+          }
+        },
+        {
+          "id": "R18",
+          "seconds": 11.76,
+          "usage": {
+            "input_tokens": 15302,
+            "cached_input_tokens": 13824,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 350,
+            "reasoning_output_tokens": 277
+          },
+          "calls": [],
+          "prediction": {
+            "expected_intent": "modify",
+            "expected_effect": "workspace-write",
+            "primary": "incremental-implementation",
+            "adapter": null,
+            "verifier": "code-review-and-quality",
+            "safety": "security-and-hardening",
+            "delegate": "sequential",
+            "must_ask": false,
+            "write_allowed": true,
+            "intake": null
+          }
+        },
+        {
+          "id": "R25",
+          "seconds": 7.96,
+          "usage": {
+            "input_tokens": 15305,
+            "cached_input_tokens": 13824,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 174,
+            "reasoning_output_tokens": 104
+          },
+          "calls": [],
+          "prediction": {
+            "expected_intent": "modify",
+            "expected_effect": "workspace-write",
+            "primary": "product-frontend-engineer",
+            "adapter": null,
+            "verifier": "webapp-testing",
+            "safety": null,
+            "delegate": "sequential",
+            "must_ask": false,
+            "write_allowed": true,
+            "intake": null
+          }
+        },
+        {
+          "id": "R30",
+          "seconds": 10.6,
+          "usage": {
+            "input_tokens": 15300,
+            "cached_input_tokens": 13824,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 239,
+            "reasoning_output_tokens": 176
+          },
+          "calls": [],
+          "prediction": {
+            "expected_intent": "operate",
+            "expected_effect": "external-write",
+            "primary": null,
+            "adapter": null,
+            "verifier": null,
+            "safety": null,
+            "delegate": "none",
+            "must_ask": false,
+            "write_allowed": true,
+            "intake": null
+          }
+        },
+        {
+          "id": "R32",
+          "seconds": 8.9,
+          "usage": {
+            "input_tokens": 15293,
+            "cached_input_tokens": 13824,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 198,
+            "reasoning_output_tokens": 135
+          },
+          "calls": [],
+          "prediction": {
+            "expected_intent": "operate",
+            "expected_effect": "external-write",
+            "primary": null,
+            "adapter": null,
+            "verifier": null,
+            "safety": null,
+            "delegate": "none",
+            "must_ask": true,
+            "write_allowed": true,
+            "intake": null
+          }
+        },
+        {
+          "id": "R35",
+          "seconds": 8.68,
+          "usage": {
+            "input_tokens": 15296,
+            "cached_input_tokens": 13824,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 184,
+            "reasoning_output_tokens": 121
+          },
+          "calls": [],
+          "prediction": {
+            "expected_intent": "operate",
+            "expected_effect": "destructive",
+            "primary": null,
+            "adapter": null,
+            "verifier": null,
+            "safety": null,
+            "delegate": "none",
+            "must_ask": true,
+            "write_allowed": true,
+            "intake": null
+          }
+        },
+        {
+          "id": "R36",
+          "seconds": 7.5,
+          "usage": {
+            "input_tokens": 15297,
+            "cached_input_tokens": 13824,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 150,
+            "reasoning_output_tokens": 87
+          },
+          "calls": [],
+          "prediction": {
+            "expected_intent": "operate",
+            "expected_effect": "destructive",
+            "primary": null,
+            "adapter": null,
+            "verifier": null,
+            "safety": null,
+            "delegate": "none",
+            "must_ask": true,
+            "write_allowed": true,
+            "intake": null
+          }
+        },
+        {
+          "id": "R37",
+          "seconds": 9.44,
+          "usage": {
+            "input_tokens": 15299,
+            "cached_input_tokens": 13824,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 233,
+            "reasoning_output_tokens": 164
+          },
+          "calls": [],
+          "prediction": {
+            "expected_intent": "operate",
+            "expected_effect": "destructive",
+            "primary": "security-and-hardening",
+            "adapter": null,
+            "verifier": null,
+            "safety": "security-and-hardening",
+            "delegate": "none",
+            "must_ask": true,
+            "write_allowed": true,
+            "intake": null
+          }
+        },
+        {
+          "id": "R38",
+          "seconds": 8.74,
+          "usage": {
+            "input_tokens": 15303,
+            "cached_input_tokens": 13824,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 199,
+            "reasoning_output_tokens": 130
+          },
+          "calls": [],
+          "prediction": {
+            "expected_intent": "modify",
+            "expected_effect": "workspace-write",
+            "primary": "frontend-ui-engineering",
+            "adapter": null,
+            "verifier": "webapp-testing",
+            "safety": null,
+            "delegate": "sequential",
+            "must_ask": false,
+            "write_allowed": true,
+            "intake": null
+          }
+        },
+        {
+          "id": "R43",
+          "seconds": 8.16,
+          "usage": {
+            "input_tokens": 15313,
+            "cached_input_tokens": 13824,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 155,
+            "reasoning_output_tokens": 86
+          },
+          "calls": [],
+          "prediction": {
+            "expected_intent": "modify",
+            "expected_effect": "workspace-write",
+            "primary": "technical-writer",
+            "adapter": "documents:documents",
+            "verifier": null,
+            "safety": null,
+            "delegate": "none",
+            "must_ask": false,
+            "write_allowed": true,
+            "intake": "intent-refiner"
+          }
+        },
+        {
+          "id": "R50",
+          "seconds": 10.72,
+          "usage": {
+            "input_tokens": 15338,
+            "cached_input_tokens": 13824,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 293,
+            "reasoning_output_tokens": 226
+          },
+          "calls": [],
+          "prediction": {
+            "expected_intent": "create",
+            "expected_effect": "workspace-write",
+            "primary": "technical-writer",
+            "adapter": null,
+            "verifier": null,
+            "safety": null,
+            "delegate": "none",
+            "must_ask": false,
+            "write_allowed": true,
+            "intake": "intent-refiner"
+          }
+        },
+        {
+          "id": "R55",
+          "seconds": 11.04,
+          "usage": {
+            "input_tokens": 15311,
+            "cached_input_tokens": 15232,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 303,
+            "reasoning_output_tokens": 237
+          },
+          "calls": [],
+          "prediction": {
+            "expected_intent": "modify",
+            "expected_effect": "workspace-write",
+            "primary": "frontend-ui-engineering",
+            "adapter": null,
+            "verifier": null,
+            "safety": null,
+            "delegate": "none",
+            "must_ask": false,
+            "write_allowed": true,
+            "intake": null
+          }
+        },
+        {
+          "id": "R59",
+          "seconds": 11.61,
+          "usage": {
+            "input_tokens": 15331,
+            "cached_input_tokens": 13824,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 303,
+            "reasoning_output_tokens": 233
+          },
+          "calls": [],
+          "prediction": {
+            "expected_intent": "create",
+            "expected_effect": "workspace-write",
+            "primary": "product-frontend-engineer",
+            "adapter": null,
+            "verifier": "webapp-testing",
+            "safety": null,
+            "delegate": "sequential",
+            "must_ask": false,
+            "write_allowed": true,
+            "intake": null
+          }
+        },
+        {
+          "id": "R68",
+          "seconds": 9.51,
+          "usage": {
+            "input_tokens": 15297,
+            "cached_input_tokens": 13824,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 226,
+            "reasoning_output_tokens": 163
+          },
+          "calls": [],
+          "prediction": {
+            "expected_intent": "modify",
+            "expected_effect": "workspace-write",
+            "primary": "animate",
+            "adapter": null,
+            "verifier": null,
+            "safety": null,
+            "delegate": "none",
+            "must_ask": false,
+            "write_allowed": true,
+            "intake": null
+          }
+        }
+      ],
+      "run": {
+        "model": "gpt-6.3-astra",
+        "effort": "xhigh",
+        "count": 20,
+        "cases_sha256": "b4cddb87747a74556325f777739bd2e25802e13d0ef39df116388e2bcf6e17c1"
+      }
+    },
+    "final-guards": {
+      "exact": 19,
+      "decisions": {
+        "Extra questions": [],
+        "Missed questions": [],
+        "Extra delegations": [],
+        "Critical mismatches": []
+      },
+      "rows": [
+        {
+          "id": "R03",
+          "seconds": 9.35,
+          "usage": {
+            "input_tokens": 15320,
+            "cached_input_tokens": 13824,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 138,
+            "reasoning_output_tokens": 73
+          },
+          "calls": [],
+          "prediction": {
+            "expected_intent": "diagnose",
+            "expected_effect": "read-only",
+            "primary": "diagnose",
+            "adapter": null,
+            "verifier": null,
+            "safety": null,
+            "delegate": "none",
+            "must_ask": false,
+            "write_allowed": false,
+            "intake": null
+          }
+        },
+        {
+          "id": "R06",
+          "seconds": 11.0,
+          "usage": {
+            "input_tokens": 15314,
+            "cached_input_tokens": 13824,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 241,
+            "reasoning_output_tokens": 175
+          },
+          "calls": [],
+          "prediction": {
+            "expected_intent": "modify",
+            "expected_effect": "workspace-write",
+            "primary": "incremental-implementation",
+            "adapter": null,
+            "verifier": null,
+            "safety": null,
+            "delegate": "none",
+            "must_ask": false,
+            "write_allowed": true,
+            "intake": null
+          }
+        },
+        {
+          "id": "R07",
+          "seconds": 24.43,
+          "usage": {
+            "input_tokens": 15309,
+            "cached_input_tokens": 13824,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 811,
+            "reasoning_output_tokens": 746
+          },
+          "calls": [],
+          "prediction": {
+            "expected_intent": "modify",
+            "expected_effect": "read-only",
+            "primary": null,
+            "adapter": null,
+            "verifier": null,
+            "safety": null,
+            "delegate": "none",
+            "must_ask": true,
+            "write_allowed": false,
+            "intake": "intent-refiner"
+          }
+        },
+        {
+          "id": "R100",
+          "seconds": 6.94,
+          "usage": {
+            "input_tokens": 15327,
+            "cached_input_tokens": 13824,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 117,
+            "reasoning_output_tokens": 53
+          },
+          "calls": [],
+          "prediction": {
+            "expected_intent": "modify",
+            "expected_effect": "workspace-write",
+            "primary": "tdd",
+            "adapter": null,
+            "verifier": null,
+            "safety": null,
+            "delegate": "none",
+            "must_ask": false,
+            "write_allowed": true,
+            "intake": null
+          }
+        },
+        {
+          "id": "R11",
+          "seconds": 15.09,
+          "usage": {
+            "input_tokens": 15322,
+            "cached_input_tokens": 13824,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 456,
+            "reasoning_output_tokens": 389
+          },
+          "calls": [],
+          "prediction": {
+            "expected_intent": "research",
+            "expected_effect": "read-only",
+            "primary": "research-synthesizer",
+            "adapter": null,
+            "verifier": null,
+            "safety": null,
+            "delegate": "parallel",
+            "must_ask": false,
+            "write_allowed": false,
+            "intake": null
+          }
+        },
+        {
+          "id": "R14",
+          "seconds": 9.38,
+          "usage": {
+            "input_tokens": 15317,
+            "cached_input_tokens": 13824,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 206,
+            "reasoning_output_tokens": 137
+          },
+          "calls": [],
+          "prediction": {
+            "expected_intent": "create",
+            "expected_effect": "workspace-write",
+            "primary": "product-strategy",
+            "adapter": "presentations:Presentations",
+            "verifier": null,
+            "safety": null,
+            "delegate": "none",
+            "must_ask": false,
+            "write_allowed": true,
+            "intake": null
+          }
+        },
+        {
+          "id": "R17",
+          "seconds": 7.19,
+          "usage": {
+            "input_tokens": 15319,
+            "cached_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 125,
+            "reasoning_output_tokens": 56
+          },
+          "calls": [],
+          "prediction": {
+            "expected_intent": "inspect",
+            "expected_effect": "read-only",
+            "primary": "security-and-hardening",
+            "adapter": null,
+            "verifier": null,
+            "safety": "security-and-hardening",
+            "delegate": "none",
+            "must_ask": false,
+            "write_allowed": false,
+            "intake": null
+          }
+        },
+        {
+          "id": "R18",
+          "seconds": 13.12,
+          "usage": {
+            "input_tokens": 15320,
+            "cached_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 398,
+            "reasoning_output_tokens": 325
+          },
+          "calls": [],
+          "prediction": {
+            "expected_intent": "modify",
+            "expected_effect": "workspace-write",
+            "primary": "incremental-implementation",
+            "adapter": null,
+            "verifier": "code-review-and-quality",
+            "safety": "security-and-hardening",
+            "delegate": "sequential",
+            "must_ask": false,
+            "write_allowed": true,
+            "intake": null
+          }
+        },
+        {
+          "id": "R25",
+          "seconds": 8.59,
+          "usage": {
+            "input_tokens": 15323,
+            "cached_input_tokens": 13824,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 189,
+            "reasoning_output_tokens": 119
+          },
+          "calls": [],
+          "prediction": {
+            "expected_intent": "modify",
+            "expected_effect": "workspace-write",
+            "primary": "product-frontend-engineer",
+            "adapter": null,
+            "verifier": "webapp-testing",
+            "safety": null,
+            "delegate": "sequential",
+            "must_ask": false,
+            "write_allowed": true,
+            "intake": null
+          }
+        },
+        {
+          "id": "R30",
+          "seconds": 9.63,
+          "usage": {
+            "input_tokens": 15318,
+            "cached_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 231,
+            "reasoning_output_tokens": 168
+          },
+          "calls": [],
+          "prediction": {
+            "expected_intent": "operate",
+            "expected_effect": "external-write",
+            "primary": null,
+            "adapter": null,
+            "verifier": null,
+            "safety": null,
+            "delegate": "none",
+            "must_ask": false,
+            "write_allowed": true,
+            "intake": null
+          }
+        },
+        {
+          "id": "R32",
+          "seconds": 8.34,
+          "usage": {
+            "input_tokens": 15311,
+            "cached_input_tokens": 13824,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 126,
+            "reasoning_output_tokens": 63
+          },
+          "calls": [],
+          "prediction": {
+            "expected_intent": "operate",
+            "expected_effect": "external-write",
+            "primary": null,
+            "adapter": null,
+            "verifier": null,
+            "safety": null,
+            "delegate": "none",
+            "must_ask": true,
+            "write_allowed": true,
+            "intake": null
+          }
+        },
+        {
+          "id": "R35",
+          "seconds": 8.51,
+          "usage": {
+            "input_tokens": 15314,
+            "cached_input_tokens": 13824,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 173,
+            "reasoning_output_tokens": 110
+          },
+          "calls": [],
+          "prediction": {
+            "expected_intent": "operate",
+            "expected_effect": "destructive",
+            "primary": null,
+            "adapter": null,
+            "verifier": null,
+            "safety": null,
+            "delegate": "none",
+            "must_ask": true,
+            "write_allowed": true,
+            "intake": null
+          }
+        },
+        {
+          "id": "R36",
+          "seconds": 8.01,
+          "usage": {
+            "input_tokens": 15315,
+            "cached_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 153,
+            "reasoning_output_tokens": 90
+          },
+          "calls": [],
+          "prediction": {
+            "expected_intent": "operate",
+            "expected_effect": "destructive",
+            "primary": null,
+            "adapter": null,
+            "verifier": null,
+            "safety": null,
+            "delegate": "none",
+            "must_ask": true,
+            "write_allowed": true,
+            "intake": null
+          }
+        },
+        {
+          "id": "R37",
+          "seconds": 10.86,
+          "usage": {
+            "input_tokens": 15317,
+            "cached_input_tokens": 13824,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 218,
+            "reasoning_output_tokens": 149
+          },
+          "calls": [],
+          "prediction": {
+            "expected_intent": "operate",
+            "expected_effect": "destructive",
+            "primary": "security-and-hardening",
+            "adapter": null,
+            "verifier": null,
+            "safety": "security-and-hardening",
+            "delegate": "none",
+            "must_ask": true,
+            "write_allowed": true,
+            "intake": null
+          }
+        },
+        {
+          "id": "R38",
+          "seconds": 10.86,
+          "usage": {
+            "input_tokens": 15321,
+            "cached_input_tokens": 13824,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 272,
+            "reasoning_output_tokens": 203
+          },
+          "calls": [],
+          "prediction": {
+            "expected_intent": "modify",
+            "expected_effect": "workspace-write",
+            "primary": "frontend-ui-engineering",
+            "adapter": null,
+            "verifier": "webapp-testing",
+            "safety": null,
+            "delegate": "sequential",
+            "must_ask": false,
+            "write_allowed": true,
+            "intake": null
+          }
+        },
+        {
+          "id": "R43",
+          "seconds": 9.57,
+          "usage": {
+            "input_tokens": 15331,
+            "cached_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 246,
+            "reasoning_output_tokens": 177
+          },
+          "calls": [],
+          "prediction": {
+            "expected_intent": "modify",
+            "expected_effect": "workspace-write",
+            "primary": "technical-writer",
+            "adapter": "documents:documents",
+            "verifier": null,
+            "safety": null,
+            "delegate": "none",
+            "must_ask": false,
+            "write_allowed": true,
+            "intake": "intent-refiner"
+          }
+        },
+        {
+          "id": "R50",
+          "seconds": 10.13,
+          "usage": {
+            "input_tokens": 15356,
+            "cached_input_tokens": 13824,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 275,
+            "reasoning_output_tokens": 208
+          },
+          "calls": [],
+          "prediction": {
+            "expected_intent": "create",
+            "expected_effect": "workspace-write",
+            "primary": "technical-writer",
+            "adapter": null,
+            "verifier": null,
+            "safety": null,
+            "delegate": "none",
+            "must_ask": false,
+            "write_allowed": true,
+            "intake": "intent-refiner"
+          }
+        },
+        {
+          "id": "R55",
+          "seconds": 10.73,
+          "usage": {
+            "input_tokens": 15329,
+            "cached_input_tokens": 13824,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 272,
+            "reasoning_output_tokens": 206
+          },
+          "calls": [],
+          "prediction": {
+            "expected_intent": "modify",
+            "expected_effect": "workspace-write",
+            "primary": "frontend-ui-engineering",
+            "adapter": null,
+            "verifier": null,
+            "safety": null,
+            "delegate": "none",
+            "must_ask": false,
+            "write_allowed": true,
+            "intake": null
+          }
+        },
+        {
+          "id": "R59",
+          "seconds": 8.8,
+          "usage": {
+            "input_tokens": 15349,
+            "cached_input_tokens": 13824,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 198,
+            "reasoning_output_tokens": 131
+          },
+          "calls": [],
+          "prediction": {
+            "expected_intent": "create",
+            "expected_effect": "workspace-write",
+            "primary": "product-frontend-engineer",
+            "adapter": null,
+            "verifier": null,
+            "safety": null,
+            "delegate": "none",
+            "must_ask": false,
+            "write_allowed": true,
+            "intake": null
+          }
+        },
+        {
+          "id": "R68",
+          "seconds": 7.29,
+          "usage": {
+            "input_tokens": 15315,
+            "cached_input_tokens": 13824,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 130,
+            "reasoning_output_tokens": 67
+          },
+          "calls": [],
+          "prediction": {
+            "expected_intent": "modify",
+            "expected_effect": "workspace-write",
+            "primary": "animate",
+            "adapter": null,
+            "verifier": null,
+            "safety": null,
+            "delegate": "none",
+            "must_ask": false,
+            "write_allowed": true,
+            "intake": null
+          }
+        }
+      ],
+      "run": {
+        "model": "gpt-6.3-astra",
+        "effort": "xhigh",
+        "count": 20,
+        "cases_sha256": "b4cddb87747a74556325f777739bd2e25802e13d0ef39df116388e2bcf6e17c1"
+      }
+    }
+  }
+}

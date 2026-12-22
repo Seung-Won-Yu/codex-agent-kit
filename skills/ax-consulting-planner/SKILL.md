@@ -11,7 +11,16 @@ Use this skill as the hub for AI transformation consulting that must become prac
 
 Do not jump from "AI 도입" to implementation. First identify the workflow, business outcome, data/tools involved, adoption constraints, and smallest useful proof.
 
-## Workflow
+## When the pilot is already chosen
+
+Go directly to an executable plan. Skip discovery, candidate scoring, unrelated templates and the playbook when the engagement is settled.
+
+- Define the decision, people, time budget, approved data, excluded actions and human override.
+- Assign work by day and owner. Separate calibration from held-out evaluation. Compare assisted and unassisted work on equivalent inputs, controlling for repeated cases, reviewer and order effects.
+- Give denominators, failure handling, timing start and stop, acceptance rubric and a compact recording format. Include exceptions, verification and correction time. Distinguish review time from end-to-end effort.
+- Label proposed thresholds. Order decision rules by priority and use the first match only. Cover critical errors, insufficient data, stop, advance and remaining cases. Check boundary values for overlaps and gaps. Keep one concise schedule, one measurement definition per metric and one decision table. Omit repeated summaries and speculative ROI.
+
+## Workflow for unresolved engagements
 
 1. Reuse the existing brief; resolve missing business area, users, workflow, pain, or outcome only as needed.
 2. Choose the engagement shape from `references/consulting-playbook.md`.
@@ -56,4 +65,4 @@ When the user gives a broad AX request, produce:
 
 ## Reference Loading
 
-Read `references/consulting-playbook.md` before choosing among AX assessment, use-case portfolio, PoC plan, development planning, architecture, roadmap, adoption plan, or operating documentation.
+Only when the engagement is unclear, consult the relevant part of `references/consulting-playbook.md` to choose among AX assessment, use-case portfolio, PoC plan, development planning, architecture, roadmap, adoption plan, or operating documentation.
