@@ -5,32 +5,32 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="GPT-6.3 Astra를 위한 조건부 의도 보정과 직접 실행. 필요한 스킬만 읽고 중복 작업을 줄이는 개인 Codex 설정."
+      content="한국어 한 줄로 시작하는 Codex Agent Kit. 스킬 54개와 전문 에이전트 3종을 살펴보고 실제 결과물과 요청 105건의 검증 기록을 확인하세요."
     />
     <meta id="themeColor" name="theme-color" content="#ffffff" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Codex Agent Kit" />
     <meta property="og:locale" content="ko_KR" />
-    <meta property="og:title" content="Codex Agent Kit | 요청은 간단하게. 결과는 정확하게." />
+    <meta property="og:title" content="Codex Agent Kit | 한 줄로 시키면, 팀처럼 움직이는 Codex." />
     <meta
       property="og:description"
       content="GPT-6.3 Astra와 전문 에이전트 3개를 위한 설정. 한국어 요청 105건의 스킬 선택과 실무 10건의 결과물·토큰을 검증했습니다."
     />
     <meta property="og:url" content="https://seung-won-yu.github.io/codex-agent-kit/" />
-    <meta property="og:image" content="https://seung-won-yu.github.io/codex-agent-kit/assets/cover.png" />
+    <meta property="og:image" content="https://seung-won-yu.github.io/codex-agent-kit/assets/cover.png?v=pop3" />
     <meta property="og:image:width" content="1280" />
     <meta property="og:image:height" content="640" />
     <meta property="og:image:alt" content="Codex Agent Kit. GPT-6.3 Astra, 전문 에이전트 3개, 한국어 라우팅 사례 105건" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:image" content="https://seung-won-yu.github.io/codex-agent-kit/assets/cover.png" />
-    <meta name="twitter:title" content="Codex Agent Kit | 요청은 간단하게. 결과는 정확하게." />
+    <meta name="twitter:image" content="https://seung-won-yu.github.io/codex-agent-kit/assets/cover.png?v=pop3" />
+    <meta name="twitter:title" content="Codex Agent Kit | 한 줄로 시키면, 팀처럼 움직이는 Codex." />
     <meta
       name="twitter:description"
       content="GPT-6.3 Astra와 전문 에이전트 3개를 위한 설정. 한국어 요청 105건의 스킬 선택과 실무 10건의 결과물·토큰을 검증했습니다."
     />
     <link rel="canonical" href="https://seung-won-yu.github.io/codex-agent-kit/" />
     <title>Codex Agent Kit | 한국어 요청으로 검증한 Codex 설정</title>
-    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="assets/favicon.svg?v=pop3" type="image/svg+xml" />
     <script>
       (() => {
         try {
@@ -49,27 +49,41 @@
     </script>
     <noscript>
       <style>
-        .showcase, .kit-scopes, a[href="#routing"] { display: none !important; }
+        .draw-tag, .showcase, .kit-scopes, a[href="#routing"] { display: none !important; }
         .story-chapter {
           opacity: 1 !important;
           transform: none !important;
         }
       </style>
     </noscript>
-    <link rel="stylesheet" href="assets/app.css?v=show-1" />
-    <link rel="stylesheet" href="assets/showcase.css?v=1" />
+    <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="assets/app.css?v=pop3" />
+    <link rel="stylesheet" href="assets/showcase.css?v=pop3" />
+    <link rel="stylesheet" href="assets/brand.css?v=pop3" />
   </head>
   <body>
     <a class="skip-link" href="#main-content">본문으로 건너뛰기</a>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <symbol viewBox="0 0 32 32" id="burst"><path d="M16 0v32M0 16h32M4.7 4.7l22.6 22.6M4.7 27.3 27.3 4.7" fill="none" stroke="currentColor" stroke-width="6"/></symbol>
+        <symbol viewBox="0 0 24 24" id="die"><rect x="2" y="2" width="20" height="20" rx="5" fill="currentColor"/><path d="M7 7h.01M17 7h.01M12 12h.01M7 17h.01M17 17h.01" stroke="var(--lime)" stroke-width="3" stroke-linecap="round"/></symbol>
+        <symbol id="go" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14" fill="none" stroke="currentColor" stroke-width="2.4"/></symbol>
+        <symbol id="spark" viewBox="0 0 100 100"><path d="M50 0Q55 45 100 50Q55 55 50 100Q45 55 0 50Q45 45 50 0" fill="currentColor"/></symbol>
+      </defs>
+    </svg>
     <header class="topbar">
       <a class="brand" href="#top" aria-label="Codex Agent Kit 홈">
-        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m7 9 7 7-7 7m10 0h8"/></svg></span>
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 36 22"><path d="M2 14v-4h4V6h4v4h4v4m8 0v-4h4V6h4v4h4v4" stroke="currentColor" stroke-width="3.8" fill="none"/></svg></span>
         <span>Codex Agent Kit</span>
       </a>
-      <nav class="topnav" aria-label="주요 섹션">
+      <button id="nav-toggle" type="button" aria-controls="sections" aria-label="섹션 메뉴" aria-expanded="false">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 7h18M3 16h18"/></svg>
+      </button>
+      <nav id="sections" class="topnav" aria-label="주요 섹션">
         <a href="#showroom">체험</a>
         <a href="#work-results">실측</a>
         <a href="#routing">라우팅</a>
+        <a class="setup-link" href="#setup">작동 원리</a>
         <a href="#agents">에이전트</a>
         <a href="#skills">스킬</a>
         <a href="#plugins">플러그인</a>
@@ -100,7 +114,7 @@
             <path d="M20 15.2A8 8 0 0 1 8.8 4a8.1 8.1 0 1 0 11.2 11.2Z"></path>
           </svg>
         </button>
-        <a class="repo-link" href="https://github.com/Seung-Won-Yu/codex-agent-kit">GitHub</a>
+        <a class="repo-link" href="https://github.com/Seung-Won-Yu/codex-agent-kit"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .7a11.5 11.5 0 0 0-3.64 22.42c.57.1.79-.25.79-.55v-2.15c-3.2.7-3.87-1.35-3.87-1.35-.53-1.33-1.28-1.68-1.28-1.68-1.04-.72.08-.7.08-.7 1.16.08 1.77 1.18 1.77 1.18 1.03 1.76 2.7 1.26 3.36.97.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.12-3.05 0 0 .97-.31 3.16 1.18a11.25 11.25 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.64 1.59.24 2.76.12 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.25 5.68.42.36.78 1.06.78 2.14v3.15c0 .3.22.66.79.55A11.5 11.5 0 0 0 12 .7Z"/></svg><span>GitHub</span></a>
       </div>
       <div class="reading-progress" aria-hidden="true"><span id="readingProgress"></span></div>
     </header>
@@ -130,37 +144,63 @@
       <div id="top" aria-hidden="true"></div>
       <section class="hero" aria-labelledby="hero-title">
         <div class="hero-copy">
-          <p class="eyebrow hero-kicker"><i></i> GPT-6.3 ASTRA <span>/</span> XHIGH</p>
-          <h1 id="hero-title">Codex<br />Agent Kit<span>.</span></h1>
-          <p class="hero-line">요청 하나로, 스킬 선택부터 결과 검증까지.</p>
-          <p class="lede">코드 수정부터 UI 구현과 문서 작성까지.<br />내 작업에 맞춰 쓰는 한국어 Codex 설정입니다.</p>
+          <p class="hero-kicker"><i></i> GPT-6.3 ASTRA <span>×</span> XHIGH</p>
+          <h1 id="hero-title">Codex<svg class="title-flash" viewBox="0 0 75 76" aria-hidden="true"><path d="M6 45Q10 20 17 6M23 52Q40 26 54 18M34 68Q53 58 69 57" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round"/></svg><br /><span>Agent Kit</span></h1>
+          <p class="hero-line">한 줄로 시키면, 팀처럼 움직이는 Codex.</p>
+          <p class="lede">한국어로 요청하면 필요한 스킬을 고르고,<br />코드 수정부터 화면 구현, 결과 검증까지 맡습니다.</p>
           <div class="hero-actions">
-            <a class="button primary" href="#showroom">결과물 체험하기 <span aria-hidden="true">↘</span></a>
-            <a class="button secondary" href="#install">설치 방법 <span aria-hidden="true">↓</span></a>
+            <a class="button primary" href="#showroom"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 3q0-2 2-1l12 7q1.7 1 0 2L6 18q-2 1-2-1Z" fill="currentColor"/></svg>결과물 체험하기</a>
+            <a class="button secondary" href="#install">설치 가이드 <svg aria-hidden="true"><use href="#go"/></svg></a>
           </div>
         </div>
-        <figure class="hero-figure">
-          <div class="route-art">
-            <canvas id="knot" width="840" height="840" aria-label="105개 요청을 나타내는 입체 매듭"></canvas>
-            <div class="orbit-controls">
-              <button type="button" id="spin">일시정지</button>
-              <button type="button" id="recenter" aria-label="매듭을 처음 각도로 복원">↺</button>
-            </div>
-          </div>
-          <figcaption><span>FIG. 01 &nbsp; / &nbsp; 105 REQUESTS</span><span class="drag-note">↔ 드래그로 회전</span></figcaption>
-        </figure>
+        <div class="key-visual">
+          <svg aria-hidden="true" class="loops" viewBox="0 0 640 610" fill="none">
+            <path d="M44 466C-22 392 204 219 398 149C619 69 699 148 540 310S50 585 24 475C8 406 111 307 223 240" stroke="currentColor" stroke-width="2.7" stroke-linecap="round"/>
+            <path d="M588 320C539 377 446 429 390 457" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+          <svg class="pop-star pop-one" aria-hidden="true"><use href="#burst"/></svg>
+          <svg class="pop-star pop-two" aria-hidden="true"><use href="#spark"/></svg>
+          <svg class="pop-star pop-three" aria-hidden="true"><use href="#spark"/></svg>
+          <svg class="pop-star pop-four" aria-hidden="true"><use href="#spark"/></svg>
+          <button class="draw-skill" type="button" aria-haspopup="dialog" aria-controls="skill-draw" aria-label="스킬 카드 뽑기">
+            <img class="bot" src="assets/kit-bot.webp" width="1254" height="1254" fetchpriority="high" alt="파란 헤드폰을 쓴 Codex Agent Kit 마스코트" draggable="false" />
+            <span class="draw-tag"><svg aria-hidden="true"><use href="#die"/></svg>스킬 뽑기</span>
+          </button>
+        </div>
         <nav class="proof-strip" aria-label="주요 성과와 근거">
           <a href="#skills"><strong>54</strong><span>스킬 카탈로그</span></a>
+          <svg aria-hidden="true"><use href="#burst"/></svg>
           <a href="#agents"><strong>3</strong><span>전문 에이전트</span></a>
-          <a href="#routing"><strong>105<small>/105</small></strong><span>담당 스킬 판정 일치</span></a>
+          <svg aria-hidden="true"><use href="#burst"/></svg>
+          <a href="#routing"><strong>105<small>/105</small></strong><span>담당 스킬 일치</span></a>
+          <svg aria-hidden="true"><use href="#burst"/></svg>
           <a href="#work-results"><strong>−9.98<small>%</small></strong><span>실무 10건 총 토큰</span></a>
         </nav>
       </section>
 
+      <dialog id="skill-draw" aria-labelledby="draw-name">
+        <button type="button" id="draw-close" aria-label="스킬 카드 닫기">×</button>
+        <div class="collectible" aria-live="polite">
+          <div class="card-label">CODEX AGENT KIT <span id="draw-number"></span></div>
+          <div class="sticker-art" aria-hidden="true">
+            <svg><use href="#burst"/></svg><img src="assets/kit-bot.webp" alt="" width="240" height="240" />
+          </div>
+          <div class="draw-content">
+            <span id="draw-category"></span>
+            <h2 id="draw-name"></h2>
+            <p id="draw-body"></p>
+          </div>
+        </div>
+        <div class="draw-actions">
+          <button type="button" id="draw-next"><svg aria-hidden="true"><use href="#die"/></svg>다시 뽑기</button>
+          <a id="draw-more" href="#skills">스킬 찾아보기</a>
+        </div>
+      </dialog>
+
       <section id="showroom" class="lab" aria-labelledby="showroom-title">
         <div class="lab-head">
-          <div><p class="eyebrow">01 / IN ACTION</p><h2 id="showroom-title">직접 써보는 결과물</h2></div>
-          <p class="section-note">같은 모델이 만든 문의함과 버튼을 직접 조작하고, 초보자를 위해 쓴 안내서를 읽어보세요.</p>
+          <div><p class="eyebrow">01 / PLAYGROUND</p><h2 id="showroom-title">어디까지 만들었을까?</h2></div>
+          <p class="section-note">같은 모델이 세 가지 스킬로 만든 결과물입니다. 문의함 필터를 바꾸거나 버튼을 꾹 눌러보세요.</p>
         </div>
         <noscript><a href="https://github.com/Seung-Won-Yu/codex-agent-kit/blob/main/docs/evaluations/2026-12-22-work.md">실습 결과 보고서 읽기 ↗</a></noscript>
         <div class="showcase">
@@ -229,17 +269,33 @@
 
       <section id="routing" class="lab" aria-labelledby="routes-title" hidden>
         <div class="lab-head">
-          <div><p class="eyebrow">03 / ROUTING EXPLORER</p><h2 id="routes-title">105개 요청을 열어보세요.</h2></div>
-          <p class="section-note">개인 설치 스킬이 포함된 이전 설정의 기록입니다. 칸을 고르면 담당 스킬과 작업 범위가 나타납니다.</p>
+          <div><p class="eyebrow">03 / ROUTING EXPLORER</p><h2 id="routes-title">요청 105개, 누구에게 갔을까?</h2></div>
+          <p class="section-note">매듭의 조각 하나가 요청 한 건입니다. 조각을 눌러 선택한 스킬과 권한을 확인하세요. 개인 스킬을 포함한 이전 설정의 기록입니다.</p>
         </div>
         <div class="route-console">
           <div class="route-index">
-            <input id="find-route" type="search" placeholder="요청이나 스킬 검색" aria-label="105건 내 요청과 스킬 검색" />
-            <div class="switches" role="group" aria-label="기록 필터">
-              <button data-filter-route="all" aria-pressed="true">전체</button><button data-filter-route="confirm" aria-pressed="false">확인 필요</button><button data-filter-route="safety" aria-pressed="false">안전 검토</button><button data-filter-route="diff" aria-pressed="false">불일치</button>
+            <div class="switches route-modes" role="group" aria-label="탐색 방식">
+              <button data-view="orbit" aria-pressed="false" hidden>3D 매듭</button>
+              <button data-view="grid" aria-pressed="true">검색 · 필터</button>
             </div>
-            <div class="case-map" id="case-map" role="group" aria-label="요청 선택. 방향키로 이동"></div>
-            <div class="map-key"><span id="route-count" role="status"></span><span>일치</span><span>불일치</span></div>
+            <figure class="orbit" hidden>
+              <div class="route-art">
+                <canvas id="knot" width="840" height="840" aria-label="105개 요청을 나타내는 입체 매듭"></canvas>
+                <div class="orbit-controls">
+                  <button type="button" id="spin">일시정지</button>
+                  <button type="button" id="recenter" aria-label="매듭을 처음 각도로 복원">↺</button>
+                </div>
+              </div>
+              <figcaption>드래그로 회전 · 클릭으로 선택 · 좌우 방향키로 탐색</figcaption>
+            </figure>
+            <div id="route-grid">
+              <input id="find-route" type="search" placeholder="요청이나 스킬 검색" aria-label="105건 내 요청과 스킬 검색" />
+              <div class="switches" role="group" aria-label="기록 필터">
+                <button data-filter-route="all" aria-pressed="true">전체</button><button data-filter-route="confirm" aria-pressed="false">확인 필요</button><button data-filter-route="safety" aria-pressed="false">안전 검토</button><button data-filter-route="diff" aria-pressed="false">불일치</button>
+              </div>
+              <div class="case-map" id="case-map" role="group" aria-label="요청 선택. 방향키로 이동"></div>
+              <div class="map-key"><span id="route-count" role="status"></span><span>일치</span><span>불일치</span></div>
+            </div>
           </div>
           <article id="route-info">
             <div id="case-details" aria-live="polite"></div>
@@ -334,7 +390,7 @@
 
       <section id="setup" class="system-story" aria-labelledby="story-title">
         <div class="story-intro">
-          <p class="eyebrow">The operating contract</p>
+          <p class="eyebrow">04 / HOW IT WORKS</p>
           <h2 id="story-title">어디까지 맡길지,<br />요청이 정합니다.</h2>
           <p>
             목적과 완료 기준을 필요한 만큼만 정리합니다. 반복 설명·재탐색·불필요한 검증을 줄이고,
@@ -416,8 +472,8 @@
 
       <section id="agents" class="section-grid" aria-labelledby="agents-title">
         <div class="section-heading">
-          <p class="eyebrow">Agent Orchestration</p>
-          <h2 id="agents-title">세 역할만 두고<br />책임은 선명하게</h2>
+          <p class="eyebrow">05 / AGENTS</p>
+          <h2 id="agents-title">전문 에이전트 3종</h2>
           <p class="section-note">최대 3개, 깊이 1단계. 파일 변경과 통합은 메인 에이전트가 맡습니다.</p>
         </div>
         <div class="layer-list">
@@ -465,13 +521,13 @@
 
       <section id="skills" class="section-grid section-tint" aria-labelledby="skills-title">
         <div class="section-heading">
-          <p class="eyebrow">54 Personal Skills</p>
+          <p class="eyebrow">06 / SKILLS</p>
           <h2 id="skills-title">54가지 스킬의 쓰임새</h2>
           <p class="section-note">
             기본 37개, 프로젝트 전용 11개, 선택 설치 6개를 검색할 수 있습니다. <a href="https://github.com/Seung-Won-Yu/codex-agent-kit/blob/main/docs/specialists.md">설치 방법과 Emil 스킬 23종 안내 ↗</a>
           </p>
         </div>
-        <div>
+        <div class="catalog-body">
           <div class="toolbar">
             <label for="skillSearch">이름·영역·설명 검색</label>
             <input id="skillSearch" type="search" placeholder="예: 프론트엔드, 리서치, Supabase, 검증" />
@@ -494,8 +550,8 @@
 
       <section id="plugins" class="section-grid" aria-labelledby="plugins-title">
         <div class="section-heading">
-          <p class="eyebrow">10 Connected Plugins</p>
-          <h2 id="plugins-title">스킬에서 실제 작업까지<br />끊김 없이</h2>
+          <p class="eyebrow">07 / PLUGINS</p>
+          <h2 id="plugins-title">작업을 잇는 플러그인 10종</h2>
           <p class="section-note">문서, 브라우저, 데스크톱과 배포 도구를 필요한 순간에만 연결합니다.</p>
         </div>
         <div class="catalog-grid">
@@ -514,8 +570,8 @@
 
       <section id="install" class="section-grid section-tint" aria-labelledby="install-title">
         <div class="section-heading">
-          <p class="eyebrow">One-command Setup</p>
-          <h2 id="install-title">기본 구성과<br />선택 스킬 설치</h2>
+          <p class="eyebrow">08 / INSTALL</p>
+          <h2 id="install-title">내 Codex에 설치하기</h2>
           <p class="section-note">아래 명령은 새 macOS 환경에서 기존 구성을 백업하고 교체합니다. 병합하려면 옵션 없이 ./scripts/install.sh를 실행하세요.</p>
         </div>
         <div class="content-stack">
@@ -537,21 +593,21 @@ cd codex-agent-kit
 
           <div class="principle-grid">
             <article class="card accent-green">
-              <h3>한 번에 적용되는 구성</h3>
+              <h3>기본 설치 구성</h3>
               <ul>
-                <li>Global AGENTS.md와 Astra xhigh · workspace-write config</li>
-                <li>3 custom agents와 4 domain playbooks</li>
-                <li>37 global + 11 packed personal skills</li>
+                <li>전역 AGENTS.md와 Astra xhigh 작업 공간 설정</li>
+                <li>전문 에이전트 3종과 분야별 작업 지침 4종</li>
+                <li>기본 스킬 37개와 프로젝트별 스킬 11개</li>
                 <li>한국어 라우팅 사례 105개와 플러그인 10개</li>
               </ul>
             </article>
             <article class="card accent-blue">
-              <h3>기존 세팅도 되돌릴 수 있게</h3>
+              <h3>기존 설정 보호</h3>
               <ul>
-                <li><code>--exact</code>는 기존 personal layer를 timestamp 백업</li>
-                <li>Codex 기본 <code>.system</code> skills는 그대로 유지</li>
+                <li><code>--exact</code>는 기존 개인 설정을 시각별로 백업</li>
+                <li>Codex 기본 <code>.system</code> 스킬 유지</li>
                 <li>프로젝트 팩은 manifest와 링크로 연결</li>
-                <li>설치 뒤 validator로 skill graph 확인</li>
+                <li>설치 후 검증 도구로 스킬 연결 상태 확인</li>
               </ul>
             </article>
           </div>
@@ -570,9 +626,9 @@ codex --profile xhigh</code></pre>
     </main>
 
     <footer class="footer">
-      <div>
-        <strong>요청은 간단하게. 결과는 정확하게.</strong>
-        <span>Codex Agent Kit · installable personal source of truth</span>
+      <div class="signoff">
+        <strong>Codex Agent Kit<svg aria-hidden="true"><use href="#burst"/></svg></strong>
+        <span>한 줄로 시키면, 팀처럼 움직이는 Codex.</span>
       </div>
       <nav aria-label="푸터 링크">
         <a href="#top">맨 위로</a>
@@ -580,10 +636,11 @@ codex --profile xhigh</code></pre>
       </nav>
     </footer>
     <script src="assets/skills.js?v=catalog-v5"></script>
-    <script src="assets/app.js?v=show-1"></script>
+    <script src="assets/app.js?v=pop3"></script>
     <script src="assets/showcase-data.js?v=1"></script>
     <script src="assets/examples/inbox.js?v=1"></script>
-    <script src="assets/showcase.js?v=1"></script>
-    <script src="assets/knot.js?v=1"></script>
+    <script src="assets/showcase.js?v=pop3"></script>
+    <script src="assets/drop.js?v=pop3"></script>
+    <script src="assets/knot.js?v=pop3"></script>
   </body>
 </html>

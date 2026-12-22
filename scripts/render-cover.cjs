@@ -27,24 +27,39 @@ const rings = Array.from({length: total}, (_, i) => {
   const stroke = 'rgb('+color.join(',')+')';
   return {z, svg:'<ellipse cx="0" cy="0" rx="'+r.toFixed(2)+'" ry="'+Math.max(1,Math.abs(r*Math.sin(pitch))).toFixed(2)+'" transform="translate('+cx+' '+cy+') rotate('+angle.toFixed(2)+')" stroke="'+stroke+'" fill="#09131e" fill-opacity=".62" stroke-width="2.4" stroke-opacity="'+(0.8+z*.2).toFixed(2)+'"/>'};
 }).sort((a,b)=>a.z-b.z).map(r=>r.svg).join('\n');
-const art = '<g transform="translate(974,310)">'+rings+'</g>';
+// Match the site masthead at GitHub's 2:1 social preview ratio.
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640">
 <defs>
- <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#25435c"/></pattern>
- <linearGradient id="ink"><stop stop-color="#080f18"/><stop offset="1" stop-color="#0c1b2a"/></linearGradient>
+  <pattern id="dots" width="15" height="15" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r="1" fill="#263bff"/></pattern>
+  <g id="star" fill="none" stroke-width="6">
+    <path d="M0 -16V16M-16 0H16M-11 -11 11 11M-11 11 11 -11"/>
+  </g>
 </defs>
-<rect width="1280" height="640" fill="url(#ink)"/>
-<rect x="624" width="656" height="640" fill="url(#dots)" opacity=".7"/>
-<g fill="#f6fafc" font-family="Helvetica Neue,Arial,sans-serif">
-<g transform="translate(74 66)" fill="none" stroke="#5fe9c2" stroke-width="5.5"><path d="M0 0l14 13L0 26M22 26h23"/></g>
-<text x="141" y="87" fill="#8beacf" font-size="19" font-weight="600" letter-spacing="2">GPT-6.3 ASTRA</text>
-<text x="65" y="255" font-size="124" font-weight="700" letter-spacing="-5">Codex</text>
-<text x="62" y="383" font-size="124" font-weight="700" letter-spacing="-5">Agent Kit<tspan fill="#5fe9c2">.</tspan></text>
-<text x="76" y="478" font-family="Apple SD Gothic Neo,sans-serif" font-size="29" font-weight="500" fill="#cedce9" letter-spacing="-1">요청에 맞춰 스킬을 고르고 결과를 검증합니다</text>
-<path d="M77 523H580" stroke="#405567"/>
-<text x="76" y="573" fill="#a8bed2" font-family="Menlo,monospace" font-size="19">03 AGENTS   /   48 + 6 SKILLS   /   ${total} CASES</text>
+<rect width="1280" height="640" fill="#fdfcf7"/>
+<rect x="658" y="34" width="564" height="476" fill="url(#dots)" opacity=".16"/>
+<ellipse cx="935" cy="275" rx="333" ry="99" transform="rotate(-27 935 275)" stroke="#263bff" stroke-width="3" fill="none"/>
+<use href="#star" transform="translate(1158 89) rotate(12) scale(2.4)" stroke="#bbef12"/>
+<path d="M650 98Q655 129 686 134Q655 139 650 170Q645 139 614 134Q645 129 650 98M1185 314Q1190 344 1220 349Q1190 354 1185 384Q1180 354 1150 349Q1180 344 1185 314" fill="#101114"/>
+<g fill="#101114" font-family="Helvetica Neue,Arial,sans-serif">
+  <circle cx="78" cy="85" r="8" fill="#ceff29" stroke="#101114" stroke-width="2"/>
+  <text x="100" y="92" font-family="Menlo,monospace" font-size="21" font-weight="700" letter-spacing="1">GPT-6.3 ASTRA × XHIGH</text>
+  <g font-family="Arial Black,Helvetica Neue,sans-serif" font-weight="900" font-size="120" letter-spacing="-5">
+    <text x="63" y="239">Codex</text>
+    <text x="60" y="361" fill="#263bff">Agent Kit</text>
+  </g>
+  <path d="M462 173l9 -32M481 180l28 -27M495 199l31 -9" stroke="#263bff" stroke-width="8" stroke-linecap="round"/>
+  <text x="70" y="462" font-family="Apple SD Gothic Neo,sans-serif" font-weight="700" font-size="31" letter-spacing="-1">한 줄로 시키면, 팀처럼 움직이는 Codex.</text>
 </g>
-${art}
+<rect x="0" y="545" width="1280" height="95" fill="#263bff"/>
+<g font-family="Helvetica Neue,Arial,sans-serif" fill="white" font-weight="700" font-size="29">
+  <text x="70" y="604">54 SKILLS</text>
+  <text x="342" y="604">3 AGENTS</text>
+  <text x="630" y="604">${total} CASES</text>
+  <text x="964" y="604">10 REAL TASKS</text>
+</g>
+<g stroke="#ceff29">
+  <use href="#star" x="276" y="593"/><use href="#star" x="562" y="593"/><use href="#star" x="881" y="593"/>
+</g>
 </svg>`;
 // The light version uses translucent discs. Paint the far rim first, then the
 // near edge and its white highlight. Depth order preserves the knot crossings.
@@ -77,10 +92,13 @@ function daylight() {
 }
 
 async function render() {
-  fs.writeFileSync("assets/routes-light.svg", daylight());
+  if (!process.argv.includes("--cover-only")) fs.writeFileSync("assets/routes-light.svg", daylight());
   if (process.argv.includes("--light-only")) return;
   const sharp = require("sharp");
-  await sharp(Buffer.from(svg),{density:144}).resize(1280).png().toFile("assets/cover.png");
+  const mascot = await sharp("assets/kit-bot.webp").resize(506).png().toBuffer();
+  await sharp(Buffer.from(svg), {density:144}).resize(1280)
+    .composite([{input:mascot, left:676, top:18}]).png().toFile("assets/cover.png");
+  if (process.argv.includes("--cover-only")) return;
   const knot = '<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="-300 -300 600 600">'+rings+'</svg>';
   await sharp(Buffer.from(knot),{density:144}).webp({lossless:true}).toFile("assets/routes.webp");
 }

@@ -112,6 +112,7 @@
   };
   function select(route) {
     active = route;
+    get("#knot").dataset.selected = routes.indexOf(route);
     share.textContent = route.id + " 링크 복사";
     link.hidden = true;
     for (const button of map.children) {
@@ -165,6 +166,19 @@
   };
   choose("[data-filter-route]", option => {filter = option.filterRoute; showRoutes();});
   search.oninput = showRoutes;
+  const orbit = get(".orbit");
+  const grid = get("#route-grid");
+  const knot = get("#knot");
+  choose("[data-view]", ({view}) => {
+    orbit.hidden = view !== "orbit";
+    grid.hidden = !orbit.hidden;
+    if (grid.hidden) {
+      // The orbit always represents the entire archive.
+      search.value = "";
+      get("[data-filter-route=all]").click();
+    }
+  });
+  knot.addEventListener("pick-route", event => select(routes[event.detail]));
   get("#routing").hidden = false;
   showRoutes();
 })();

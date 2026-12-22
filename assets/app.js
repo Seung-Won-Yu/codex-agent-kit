@@ -101,11 +101,13 @@ function updateSkillFilter() {
     if (filtering && shownCards.includes(card)) card.classList.add("is-visible");
   });
 
+  skillCloud?.classList.toggle("one-result", shownCards.length === 1);
   if (skillMeta) {
     skillMeta.textContent =
       !filtering && !isSkillCatalogExpanded
         ? `${skillCards.length}개 중 ${shownCards.length}개 미리보기`
-        : `${skillCards.length}개 중 ${matchingCards.length}개 표시`;
+        : matchingCards.length ? `${skillCards.length}개 중 ${matchingCards.length}개 표시`
+        : "해당하는 스킬이 없습니다. 검색어나 설치 범위를 바꿔 보세요.";
   }
 
   if (skillToggle) {
@@ -133,7 +135,7 @@ function updateThemeControl() {
   const isDark = root.dataset.theme === "dark";
   themeToggle.setAttribute("aria-pressed", String(isDark));
   themeToggle.setAttribute("aria-label", isDark ? "라이트 모드로 전환" : "다크 모드로 전환");
-  if (themeColor) themeColor.setAttribute("content", isDark ? "#050506" : "#ffffff");
+  if (themeColor) themeColor.setAttribute("content", isDark ? "#101114" : "#fdfcf7");
 }
 
 updateThemeControl();
@@ -552,6 +554,7 @@ document.addEventListener("keydown", (event) => {
     return;
   }
 
+  if (document.getElementById("skill-draw")?.open) return;
   if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
     event.preventDefault();
     if (searchDialog?.open) {
@@ -567,33 +570,46 @@ const navTargets = navLinks
   .map((link) => document.querySelector(link.getAttribute("href")))
   .filter(Boolean);
 
-if ("IntersectionObserver" in window && navTargets.length) {
-  const sectionObserver = new IntersectionObserver(
-    (entries) => {
-      const current = entries
-        .filter((entry) => entry.isIntersecting)
-        .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-      if (!current) {
-        if (window.scrollY < navTargets[0].offsetTop - window.innerHeight * .5) {
-          navLinks.forEach(link => link.removeAttribute("aria-current"));
-        }
-        return;
-      }
-
-      navLinks.forEach((link) => {
-        if (link.getAttribute("href") === `#${current.target.id}`) {
-          link.setAttribute("aria-current", "location");
-        } else {
-          link.removeAttribute("aria-current");
-        }
-      });
-    },
-    { rootMargin: "-28% 0px -62% 0px", threshold: [0, 0.2, 0.6] },
-  );
-  navTargets.forEach((section) => sectionObserver.observe(section));
+const menu = document.querySelector("#nav-toggle");
+const nav = document.querySelector(".topnav");
+const narrow = matchMedia("(max-width: 960px)");
+function toggleMenu(open) {
+  menu.setAttribute("aria-expanded", String(open));
+  nav.classList.toggle("expanded", open);
+}
+menu.onclick = () => toggleMenu(!nav.classList.contains("expanded"));
+narrow.addEventListener("change", () => toggleMenu(false));
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape" && nav.classList.contains("expanded")) {
+    toggleMenu(false);
+    menu.focus();
+  }
+});
+for (const type of ["pointerdown", "focusin"]) {
+  document.addEventListener(type, event => {
+    if (nav.classList.contains("expanded") && !menu.contains(event.target) && !nav.contains(event.target)) toggleMenu(false);
+  });
+}
+nav.addEventListener("click", event => {
+  if (event.target.closest("a") && nav.classList.contains("expanded")) {
+    toggleMenu(false);
+    menu.focus({preventScroll: true});
+  }
+});
+let activeSection;
+function trackSection() {
+  const line = Math.min(window.innerHeight * .32, 260);
+  const current = navTargets.filter(section => !section.hidden && section.getBoundingClientRect().top <= line).at(-1);
+  if (activeSection === current) return;
+  activeSection = current;
+  for (const link of navLinks) {
+    if (current && link.hash === "#" + current.id) link.setAttribute("aria-current", "location");
+    else link.removeAttribute("aria-current");
+  }
 }
 
 function updateReadingProgress() {
+  trackSection();
   if (!readingProgress) return;
   const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
   const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
@@ -606,6 +622,7 @@ window.addEventListener("resize", updateReadingProgress);
 
 document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
   anchor.addEventListener("click", (event) => {
+    if (!anchor.getAttribute("href").startsWith("#")) return;
     const target = document.querySelector(anchor.getAttribute("href"));
     if (!target || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();

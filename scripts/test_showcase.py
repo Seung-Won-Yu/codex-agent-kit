@@ -17,6 +17,8 @@ class Links(HTMLParser):
         attrs = dict(attrs)
         if "id" in attrs:
             self.ids.append(attrs["id"])
+        for attribute in ("aria-controls", "aria-labelledby", "for"):
+            self.targets.update(attrs.get(attribute, "").split())
         if attrs.get("href", "").startswith("#"):
             self.targets.add(attrs["href"][1:])
         if tag in ("script", "link", "img"):

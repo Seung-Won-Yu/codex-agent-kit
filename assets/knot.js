@@ -3,8 +3,19 @@
   const canvas = document.querySelector("#knot");
   const toggle = document.querySelector("#spin");
   const reset = document.querySelector("#recenter");
+  const orbit = document.querySelector('[data-view="orbit"]');
+  const grid = document.querySelector('[data-view="grid"]');
+  const count = window.KIT_RESULTS?.routes.length;
+  const explanation = document.querySelector("#routing .section-note");
+  function fallback() {
+    orbit.hidden = true;
+    grid.click();
+    grid.parentElement.hidden = true;
+    explanation.textContent = "칸을 누르면 담당 스킬과 작업 범위가 나타납니다. 개인 스킬을 포함한 이전 설정의 기록입니다.";
+  }
+  if (!count) return;
   const gl = canvas.getContext("webgl2", { alpha: true, antialias: true, powerPreference: "low-power" });
-  if (!gl) return;
+  if (!gl) return fallback();
   const program = gl.createProgram();
   function shader(kind, source) {
     const obj = gl.createShader(kind);
@@ -22,6 +33,7 @@
   out vec3 normal;
   out vec3 world;
   out float along;
+  flat out int route;
   out float rim;
   mat2 rot(float a){float c=cos(a),s=sin(a);return mat2(c,s,-s,c);}
   vec3 rotate(vec3 p){
@@ -32,7 +44,8 @@
   }
   void main() {
     const float tau=6.28318531;
-    float t=float(gl_InstanceID)*tau/105.;
+    route=gl_InstanceID;
+    float t=float(route)*tau/${count}.;
     vec3 center=vec3(sin(t)+2.*sin(2.*t),cos(t)-2.*cos(2.*t),-1.15*sin(3.*t));
     vec3 tangent=normalize(vec3(cos(t)+4.*cos(2.*t),-sin(t)+4.*sin(2.*t),-3.45*cos(3.*t)));
     vec3 u=normalize(cross(tangent,vec3(0,0,1)));
@@ -54,12 +67,19 @@
   in vec3 normal;
   in vec3 world;
   in float along;
+  flat in int route;
+  uniform int selected;
+  uniform bool picking;
   in float rim;
   uniform float clock;
   uniform float dark;
   out vec4 color;
   float band(float x,float w){return exp(-x*x/w);}
   void main(){
+    if (picking) {
+      color=vec4(float(route+1)/255.,1.,0.,1.);
+      return;
+    }
     vec3 n=normalize(normal);
     if(n.z<0.)n=-n;
     vec3 r=reflect(vec3(0,0,-1),n);
@@ -79,10 +99,11 @@
     pigment+=.22*vec3(.72,.88,1.)*band(r.z+.03,.05);
     pigment+=base*.13*dark;
     pigment=mix(pigment,vec3(.75,.85,1.),(1.-dark)*.21*smoothstep(.7,2.,-world.z));
+    if(route==selected) pigment=mix(vec3(.77,1.,.02), vec3(1.),.24*edge);
     color=vec4(pigment,1.);
   }`);
   gl.linkProgram(program);
-  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return;
+  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return fallback();
   gl.useProgram(program);
   const mesh = [], sides = 56, steps = 16;
   for (let j=0; j<steps; j++) {
@@ -102,12 +123,16 @@
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
   let running = !motion.matches, inView = true, id, last = 0, time = 0;
   let drag, x = 0, y = 0, hoverX = 0, hoverY = 0, tiltX = 0, tiltY = 0;
-  function draw() {
+  const selected = gl.getUniformLocation(program,"selected");
+  const picking = gl.getUniformLocation(program,"picking");
+  function draw(hitTest = false) {
+    gl.uniform1i(selected, Number(canvas.dataset.selected));
+    gl.uniform1i(picking, Number(hitTest));
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     gl.uniform3f(rot, .23+x+tiltX+.14*Math.sin(time*.49), -.14+y+tiltY+.24*Math.sin(time*.32), -.29+.08*time);
     gl.uniform1f(clock,time);
     gl.uniform1f(theme, document.documentElement.dataset.theme === "dark" ? 1 : 0);
-    gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,mesh.length/2,105);
+    gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,mesh.length/2,count);
   }
   function frame(now) {
     id = 0;
@@ -144,9 +169,29 @@
     canvas.setPointerCapture(e.pointerId);
     drag={x:e.clientX,y:e.clientY,u:y,v:x};
   });
+  function pick(index) {
+    canvas.dispatchEvent(new CustomEvent("pick-route", {detail:index}));
+    wake();
+  }
+
+  // Only on tap, render IDs at the exact displayed rotation, sample the front
+  // segment, then restore the shaded pass before the browser paints.
+  canvas.addEventListener("pointerup", e => {
+    if (!e.isPrimary || !drag || drag.moved || gl.isContextLost()) return;
+    const rect = canvas.getBoundingClientRect();
+    const px = Math.floor((e.clientX - rect.left) * canvas.width / rect.width);
+    const py = canvas.height - 1 - Math.floor((e.clientY - rect.top) * canvas.height / rect.height);
+    const pixel = new Uint8Array(4);
+    draw(true);
+    gl.readPixels(px, py, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, pixel);
+    if (pixel[1] === 255 && pixel[0] > 0 && pixel[0] <= count) pick(pixel[0]-1);
+    draw();
+  });
   canvas.addEventListener("lostpointercapture",()=>{drag=null;hoverX=hoverY=0;wake();});
   canvas.addEventListener("pointermove",e=>{
     if (drag && e.isPrimary) {
+      if (!drag.moved && Math.hypot(e.clientX-drag.x,e.clientY-drag.y) < 6) return;
+      drag.moved = true;
       y=drag.u+(e.clientX-drag.x)*.009;
       x=drag.v+(e.clientY-drag.y)*.009;
       wake();
@@ -162,8 +207,10 @@
     e.preventDefault();
     if(e.key==="ArrowUp") x-=.24;
     if(e.key==="ArrowDown") x+=.24;
-    if(e.key==="ArrowLeft") y-=.24;
-    if(e.key==="ArrowRight") y+=.24;
+    if(e.key==="ArrowLeft" || e.key==="ArrowRight") {
+      const step = e.key === "ArrowRight" ? 1 : -1;
+      pick((Number(canvas.dataset.selected) + step + count) % count);
+    }
     wake();
   };
   motion.addEventListener("change",()=>{hoverX=hoverY=0;playback(!motion.matches);});
@@ -174,11 +221,14 @@
   const label = canvas.getAttribute("aria-label");
   canvas.onwebglcontextlost=()=>{
     canvas.parentElement.classList.remove("rendered");
+    fallback();
     canvas.tabIndex = -1;
     canvas.setAttribute("aria-label", label);
   };
+  orbit.hidden = false;
+  orbit.click();
   canvas.tabIndex = 0;
-  canvas.setAttribute("aria-label", label + ". 드래그하거나 방향키로 돌려 보세요.");
+  canvas.setAttribute("aria-label", label + ". 드래그로 회전하고 좌우 방향키로 요청을 선택하세요.");
   resize();
   playback(running);
   draw();
