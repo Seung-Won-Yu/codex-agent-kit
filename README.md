@@ -1,10 +1,10 @@
-[![Codex Agent Kit — 요청부터 검증까지 네 개의 키로 체험하기](assets/cover.png)](https://seung-won-yu.github.io/codex-agent-kit/)
+[![Codex Agent Kit — 한 줄 넣고, 결과 뽑기](assets/cover.png)](https://seung-won-yu.github.io/codex-agent-kit/)
 
 # Codex Agent Kit
 
 한국어로 요청하면 작업에 맞는 스킬을 고르고, 필요할 때 탐색·리뷰·검증을 나눠 맡기는 개인용 Codex 설정입니다.
 
-**[사용법 체험하기](https://seung-won-yu.github.io/codex-agent-kit/)** · [결과물 전후 비교](https://seung-won-yu.github.io/codex-agent-kit/#showroom) · [스킬 122개](https://seung-won-yu.github.io/codex-agent-kit/#skills) · [설치](#설치)
+**[작업 티켓 뽑기](https://seung-won-yu.github.io/codex-agent-kit/)** · [결과물 전후 비교](https://seung-won-yu.github.io/codex-agent-kit/#showroom) · [스킬 122개](https://seung-won-yu.github.io/codex-agent-kit/#skills) · [설치](#설치)
 
 ## 이렇게 씁니다
 

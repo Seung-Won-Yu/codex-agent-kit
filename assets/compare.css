@@ -11,11 +11,6 @@
 #samples summary span { font-size:14px; color:var(--muted); font-weight:500; }
 #samples summary::after { content:"＋"; margin-left:auto; }
 #samples[open] summary::after { content:"−"; }
-.team-art { position:relative; overflow:hidden; container-type:size; background:var(--sun); color:#141317; transition:background-color .22s; }
-.team-art b { position:absolute; bottom:3%; left:4%; font:820 min(19cqw,32cqh)/1 var(--display); letter-spacing:-.056em; }
-.team-art span { position:absolute; top:6%; left:5%; font:630 16px var(--mono); }
-.team-art svg { width:92%; height:92%; position:absolute; right:-9%; top:-17%; }
-.team-art g { transform-box:fill-box; transform-origin:center; }
 .chapter { padding-block:clamp(72px,8vw,138px) 0; }
 .chapter .eyebrow { font-weight:780; letter-spacing:-.042em; }
 .chapter .next-stop { display:none; }
@@ -93,7 +88,6 @@
 #test-brief h3 { font-size:24px; }
 #test-brief p { margin-top:18px; line-height:1.7; white-space:pre-line; }
 #protocol { border-top:1px solid var(--line); padding-top:16px; color:var(--muted); }
-.team-art g { transition:transform .36s var(--ease-premium); }
 @media (prefers-reduced-motion:no-preference) {
   .launch:active,.modes button:active { transform:scale(.95); }
 }

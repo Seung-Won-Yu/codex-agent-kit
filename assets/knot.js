@@ -11,7 +11,7 @@
     orbit.hidden = true;
     grid.click();
     grid.parentElement.hidden = true;
-    explanation.textContent = "칸을 누르면 담당 스킬과 작업 범위가 나타납니다. 개인 스킬을 포함한 이전 설정의 기록입니다.";
+    explanation.textContent = "칸을 누르면 담당 스킬과 작업 범위가 나타납니다. 복원 직후와 개선 후의 토큰 사용량도 비교할 수 있습니다.";
   }
   if (!count) return;
   const gl = canvas.getContext("webgl2", { alpha: true, antialias: true, powerPreference: "low-power" });

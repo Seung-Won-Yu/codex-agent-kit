@@ -1,5 +1,5 @@
 // Replay documented outcomes. The request text comes from the same record as the comparison.
-function setupKeypad(examples, display) {
+function setupPrinter(examples, display) {
   const get = selector => document.querySelector(selector);
   const pad = get(".pad");
   const keys = [...pad.querySelectorAll("button")];
@@ -7,8 +7,8 @@ function setupKeypad(examples, display) {
   const choices = [...tour.querySelectorAll("[data-story]")];
   const stages = [...tour.querySelectorAll("[data-step]")];
   const names = ["요청 작성", "스킬 선택", "결과물 제작", "결과 검증"];
-  const next = get("#tour-next"), launch = get(".launch"), copy = get("#tour-copy-button");
-  const select = get("#tour-select"), caption = get(".pad-caption span");
+  const next = get("#tour-next"), launch = get("#start-tour"), copy = get("#tour-copy-button");
+  const select = get("#tour-select"), ticket = get("#ticket");
   const stories = {
     festival: [
       ["내 공연만 골라보기", "여섯 팀의 공연을 한 화면에 담고 시간이 겹치면 알려주는 모바일 시간표를 요청했습니다.", "공연 시간표  /  요청 원문 복사 가능"],
@@ -30,9 +30,79 @@ function setupKeypad(examples, display) {
     ]
   };
   let job = "festival", step = 0, origin, revision = 0;
-  function hint() {
-    caption.textContent = tour.hidden ? "키를 눌러보세요" : names[step] + " · " + (step+1) + " / 4";
+  const labels = {
+    festival: ["밤섬 사운드", "서울 인디 음악 페스티벌 · 공연 시간표", "frontend-design × verifier"],
+    inbox: ["열린 문의함", "목록에 한 건을 더하면 숫자도 바뀔까?", "product-frontend-engineer"],
+    layout: ["390px의 여백", "모바일에서 잘리던 업무 목록 고치기", "frontend-ui-engineering"]
+  };
+  const motion = (el, frames, duration, easing = "cubic-bezier(.22,.8,.23,1)") => {
+    el.getAnimations().forEach(a => a.cancel());
+    if (!reduceMotion.matches) return el.animate(frames,{duration,easing});
+  };
+  const stock = get(".stock"), machine = get(".machine");
+  let opened = 0;
+  function print(name) {
+    job = name;
+    const index = keys.findIndex(b => b.dataset.key === job);
+    const [title, desc, route] = labels[job];
+    keys.forEach((k,i) => k.setAttribute("aria-pressed", i === index));
+    ticket.dataset.job = job;
+    ticket.setAttribute("aria-label",title+" 결과물 비교하기");
+    get("#print-name").textContent = title;
+    get("#print-sub").textContent = desc;
+    get("#print-route").textContent = route;
+    get("#serial").textContent = "Nº 00"+(index+1);
+    get(".readout b").textContent = "0"+(index+1)+" / 03";
+    get("#job-status").textContent = title+" · "+route+". 티켓을 누르면 두 결과물을 볼 수 있습니다.";
+    motion(stock,[{transform:"translateY(-97%)"},{transform:"translateY(-61%)",offset:.27},
+      {transform:"translateY(-59%)",offset:.35},{transform:"translateY(-12%)",offset:.73},
+      {transform:"translateY(-12%)",offset:.8},{transform:"translateY(0)"}],520,"linear");
+    motion(pad,[{translate:"0 0"},{translate:"0 2px"},{translate:"0 0"}],155);
   }
+  function compare(from = "0px") {
+    const id = ++opened;
+    const go = () => {
+      if (id !== opened) return;
+      display(job);
+      rememberPage("#showroom");
+      visit(get("#showroom"));
+    };
+    const leave = motion(stock,[{transform:"translateY("+from+")"},{transform:"translate(2%,27%) rotate(4deg)",opacity:0}],180);
+    if (!leave) return go();
+    leave.onfinish = () => {
+      go();
+      motion(stock,[{transform:"translateY(-96%)"},{transform:"translateY(0)"}],440);
+    };
+  }
+  print(job);
+  get(".launch").onclick = () => compare();
+  // Touch drags on the paper follow the roll. Everything around it scrolls normally.
+  let drag, moved = false;
+  ticket.onpointerdown = e => {
+    if (!e.isPrimary || e.button !== 0) return;
+    ticket.setPointerCapture(e.pointerId);
+    drag = {y:e.clientY, id:e.pointerId, distance:0};
+    moved = false;
+    stock.getAnimations().forEach(a=>a.cancel());
+  };
+  ticket.onpointermove = e => {
+    if (drag?.id !== e.pointerId) return;
+    drag.distance = e.clientY - drag.y;
+    if (Math.abs(drag.distance)>6) moved=true;
+    if (moved && !reduceMotion.matches)
+      ticket.style.setProperty("--pull", Math.max(-16,Math.min(drag.distance*.63,70))+"px");
+  };
+  function release(e) {
+    if (drag?.id !== e.pointerId) return;
+    const tear = e.type === "pointerup" && drag.distance > 44;
+    drag = null;
+    const y = ticket.style.getPropertyValue("--pull") || "0px";
+    if (tear) compare(y);
+    else if (moved) motion(stock,[{transform:"translateY("+y+")"},{transform:"translateY(0)"}],210);
+    ticket.style.removeProperty("--pull");
+  }
+  ticket.onpointerup=ticket.onpointercancel=ticket.onlostpointercapture=release;
+  ticket.onclick=e => { if (!moved || e.detail === 0) compare(); moved=false; };
   function render(index, source) {
     if (tour.hidden) origin = source;
     intro.hidden = true;
@@ -47,8 +117,8 @@ function setupKeypad(examples, display) {
     get("#tour-result").textContent = detail;
     next.textContent = step === 3 ? "실제 결과 비교하기 ↘" : names[step + 1] + " →";
     choices.forEach(b => b.setAttribute("aria-pressed", b.dataset.story === job));
-    for (const buttons of [stages, keys]) buttons.forEach((b,i) => b.setAttribute("aria-pressed", i === step));
-    hint();
+    stages.forEach((b,i) => b.setAttribute("aria-pressed", i === step));
+
     if (source === launch) next.focus({preventScroll:true});
     if (!reduceMotion.matches) {
       const story = get("#tour-story");
@@ -61,24 +131,21 @@ function setupKeypad(examples, display) {
     revision++;
     intro.hidden = false;
     tour.hidden = true;
-    keys.forEach(b => b.setAttribute("aria-pressed","false"));
-    hint();
+
+
     origin?.focus({preventScroll:true});
   }
   launch.onclick = () => render(0,launch);
   get("#tour-close").onclick = close;
-  choices.forEach(b => b.onclick = () => { job = b.dataset.story; render(0,b); });
+  choices.forEach(b => b.onclick = () => { print(b.dataset.story); render(0,b); });
   stages.forEach((b,i) => b.onclick = () => render(i,b));
-  keys.forEach((b,i) => {
-    b.onclick = () => render(i,b);
-    b.onpointerenter = e => { if (e.pointerType === "mouse") caption.textContent = names[i] + " ↗"; };
-    b.onpointerleave = hint;
+  keys.forEach(b => b.onclick = () => {
+    print(b.dataset.key);
+    if (!tour.hidden) render(0,b);
   });
   next.onclick = () => {
     if (step < 3) return render(step+1,next);
-    display(job);
-    rememberPage("#showroom");
-    visit(get("#showroom"));
+    compare();
   };
   copy.onclick = async () => {
     const version = ++revision;
@@ -97,23 +164,29 @@ function setupKeypad(examples, display) {
     }
   };
   get(".studio").addEventListener("keydown", event => {
-    if (tour.hidden || event.target === select) return;
-    if (event.key === "Escape") close();
-    if (["ArrowLeft","ArrowRight"].includes(event.key)) {
+    if (event.target === select) return;
+    if (!tour.hidden && event.key === "Escape") return close();
+    if (!["ArrowLeft","ArrowRight"].includes(event.key)) return;
+    const dir = event.key === "ArrowRight" ? 1 : -1;
+    if (keys.includes(event.target)) {
       event.preventDefault();
-      render((step + (event.key === "ArrowRight" ? 1 : 3)) % 4);
-      (keys.includes(event.target) ? keys : stages)[step].focus({preventScroll:true});
+      const key=keys[(keys.indexOf(event.target)+dir+keys.length)%keys.length];
+      key.focus({preventScroll:true});
+      key.click();
+    } else if (!tour.hidden) {
+      event.preventDefault();
+      render((step+dir+4)%4);
+      stages[step].focus({preventScroll:true});
     }
   });
-  const instrument = get(".instrument");
-  instrument.onpointermove = e => {
-    if (reduceMotion.matches || e.pointerType !== "mouse") return;
-    const box = instrument.getBoundingClientRect();
-    pad.style.setProperty("--tx", (e.clientX - box.left - box.width/2) / box.width * 9 + "deg");
-    pad.style.setProperty("--ty", (box.top + box.height/2 - e.clientY) / box.height * 9 + "deg");
+  machine.onpointermove = e => {
+    if (reduceMotion.matches || e.pointerType !== "mouse" || drag) return;
+    const box = machine.getBoundingClientRect();
+    machine.style.setProperty("--roll", ((e.clientX-box.left)/box.width-.5)*5+"deg");
+    machine.style.setProperty("--tilt", (.5-(e.clientY-box.top)/box.height)*7+"deg");
   };
-  instrument.onpointerleave = () => {
-    pad.style.removeProperty("--tx");
-    pad.style.removeProperty("--ty");
+  machine.onpointerleave = () => {
+    machine.style.removeProperty("--roll");
+    machine.style.removeProperty("--tilt");
   };
 }

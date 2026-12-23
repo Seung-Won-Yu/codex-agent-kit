@@ -11,7 +11,7 @@
   const deck = [];
   let last, turn, card;
 
-  function draw() {
+  function pick() {
     if (!deck.length) {
       catalog.forEach((skill, i) => deck.push(i));
       for (let i = deck.length - 1; i > 0; i--) {
@@ -20,27 +20,38 @@
       }
       if (deck.at(-1) === last) deck.reverse();
     }
-    last = deck.pop();
+    return deck.pop();
+  }
+
+  function draw(index = pick()) {
+    last = index;
     card = catalog[last];
-    $(".sticker-art img").src = "assets/" + ["bloom","knot","coil"][last%3] + ".webp";
+
     const example = window.KIT_RESULTS?.routes.find(route => route.primary === card.name);
     $("#draw-number").textContent = String(last + 1).padStart(2, "0") + " / " + catalog.length;
-    $("#draw-category").textContent = card.category + " · " + card.scope;
+    $("#draw-category").textContent = card.category + " · " + skillCards[last].querySelector(".skill-scope").textContent;
+    $("#draw-call").textContent = "$" + card.name;
     $("#draw-name").textContent = card.name;
     $("#draw-body").textContent = card.description;
+    const probe = window.KIT_RESULTS?.probes[card.name];
+    $(".draw-example b").textContent = example ? example.id+" · 실제 분류 요청" : probe ? "Astra × Sol · 실제 과제" : "이름으로 직접 호출";
+    $(".draw-example p").textContent = example?.prompt || probe?.prompt || "아래 호출어 뒤에 할 일을 적어 주세요.";
     more.href = example ? "?case=" + example.id + "#routing" : "#skills";
     more.textContent = example ? "실측 사례 보기" : "목록에서 보기";
     dialog.style.setProperty("--foil", palette[last % palette.length]);
     turn?.cancel();
     if (dialog.open && !motion.matches) {
       turn = $(".collectible").animate([
-        {transform:"perspective(850px) rotateY(-30deg) scale(.94)",opacity:.45},
-        {transform:"perspective(850px) rotateY(0) scale(1)",opacity:1}
+        {transform:"translateY(-24px) rotate(-3deg)",opacity:.45},
+        {transform:"none",opacity:1}
       ], {duration:260,easing:"cubic-bezier(.2,.8,.3,1)"});
     }
   }
   launch.onclick = () => { draw(); dialog.showModal(); };
-  $("#draw-next").onclick = draw;
+  skillCards.forEach((row, index) => {
+    row.querySelector(".skill-print").onclick = () => { draw(index); dialog.showModal(); };
+  });
+  $("#draw-next").onclick = () => draw();
   $("#draw-close").onclick = () => dialog.close();
   dialog.onclick = event => {
     const box = dialog.getBoundingClientRect();

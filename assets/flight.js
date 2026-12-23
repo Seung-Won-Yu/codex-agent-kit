@@ -11,37 +11,39 @@
     "방금 수정한 가입 화면을 verifier로 확인해줘. 작은 화면과 키보드만 쓰는 경우를 테스트하고 실패한 단계와 재현 방법을 알려줘."
   ];
   const mission = get("#mission-route");
-  const file = get(".team-art svg");
-  const poster = get(".team-art");
-  // A scanning field, two superimposed grids and a stack of checkmarks.
-  function drawLines(index) {
-    const lines = document.createDocumentFragment();
-    for (let i=0; i<26; i++) {
-      const path=document.createElementNS("http://www.w3.org/2000/svg","path");
-      const offset=i*4;
-      const d=[
-        "M0 -143 A57 143 0 1 0 .1 -143Z",
-        "M-115 -115H115V115H-115Z",
-        "M-136 "+(offset-58)+"l81 79 178 -151"
-      ][index];
-      path.setAttribute("d",d);
-      path.setAttribute("transform",[
-        "rotate("+i*6.9+")",
-        "rotate("+i*3.5+") scale("+(1-i*.028)+")",
-        "translate(0 "+(i*1.8)+")"
-      ][index]);
-      lines.append(path);
+  const deck = get(".pass-stack");
+  const cards = [...deck.querySelectorAll(".pass")];
+  let swipe, dragged = false;
+  deck.onpointerdown = e => {
+    if (e.button !== 0 || !e.isPrimary) return;
+    deck.setPointerCapture(e.pointerId);
+    dragged=false;
+    swipe = {x:e.clientX,id:e.pointerId};
+  };
+  deck.onpointermove = e => {
+    if (swipe?.id!==e.pointerId) return;
+    const dx = Math.max(-100, Math.min(100,e.clientX - swipe.x));
+    if (Math.abs(dx)>7) dragged=true;
+    if (!reduceMotion.matches && dragged) {
+      cards[active].style.translate = dx+"px";
+      cards[active].style.rotate = dx/9+"deg";
     }
-    file.querySelector("g").replaceChildren(lines);
-    get(".team-art b").textContent=roles[index];
-    get(".team-art span").textContent="0"+(index+1)+" / 03";
+  };
+  function end(e) {
+    if (swipe?.id!==e.pointerId) return;
+    const dx = e.clientX - swipe.x;
+    swipe=null;
+    cards[active].style.translate="";
+    cards[active].style.rotate="";
+    if (e.type==="pointerup" && Math.abs(dx)>34) choose(active+(dx<0 ? 1:-1));
   }
-  poster.addEventListener("pointermove",e=>{
-    if(reduceMotion.matches || e.pointerType!=="mouse")return;
-    const rect=poster.getBoundingClientRect();
-    file.querySelector("g").style.transform="rotate("+((e.clientX-rect.left)/rect.width-.5)*48+"deg)";
-  });
-  poster.addEventListener("pointerleave",()=>file.querySelector("g").style.transform="");
+  deck.onpointerup=deck.onpointercancel=deck.onlostpointercapture=end;
+  deck.onclick = e => { if (!dragged || !e.detail) choose(active+1); dragged=false; };
+  deck.onkeydown = e => {
+    if (!["ArrowLeft","ArrowRight"].includes(e.key)) return;
+    e.preventDefault();
+    choose(active+(e.key==="ArrowRight" ? 1 : -1));
+  };
   let active = 0;
   function choose(index) {
     const previous = active;
@@ -51,17 +53,22 @@
       control.setAttribute("aria-pressed",i === active);
       members[i].hidden = i !== active;
     });
-    drawLines(active);
+    cards.forEach((card,i) => {card.dataset.place = (i-active+cards.length)%cards.length;});
+    deck.setAttribute("aria-label",roles[active]+" · 다음 에이전트 작업증 보기");
     get("#role-example").textContent = requests[active];
     const [label, id] = missions[active];
     const tag = document.createElement("span");
     tag.textContent = id+" ↗";
     mission.href = "?case=" + id + "#routing";
     mission.replaceChildren(label+" ",tag);
-    file.getAnimations().forEach(anim => anim.cancel());
     if (previous !== active && !reduceMotion.matches) {
-      file.animate([{transform:"translateX(6%)",opacity:.2},{transform:"none",opacity:1}],
-        {duration:245,easing:"cubic-bezier(.16,.85,.26,1)"});
+      cards.forEach(c=>c.getAnimations().forEach(a=>a.cancel()));
+      const dir = active===(previous+1)%cards.length ? -1:1;
+      cards[active].animate([
+        {transform:"translateX("+(-dir*18)+"%) rotate("+(-dir*11)+"deg)",opacity:.6},
+        {transform:"none",opacity:1}
+      ],{duration:340,easing:"cubic-bezier(.2,.8,.2,1)"});
+      cards[previous].animate([{transform:"none"},{transform:"translateX("+(dir*48)+"%) rotate("+(dir*17)+"deg)",offset:.48},{}],{duration:390,easing:"ease-in-out"});
     }
   }
   choose(0);

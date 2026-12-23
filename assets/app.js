@@ -49,7 +49,13 @@ if (skillCloud) {
     header.className = "skill-card-head";
 
     const name = document.createElement("h3");
-    name.textContent = skill.name;
+    const ticketButton = document.createElement("button");
+    ticketButton.type = "button";
+    ticketButton.className = "skill-print";
+    ticketButton.textContent = skill.name;
+    ticketButton.setAttribute("aria-label", skill.name + " 스킬 티켓 보기");
+    ticketButton.setAttribute("aria-haspopup", "dialog");
+    name.append(ticketButton);
 
     const scope = document.createElement("span");
     scope.className = "skill-scope";

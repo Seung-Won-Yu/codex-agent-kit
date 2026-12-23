@@ -19,9 +19,13 @@ class Links(HTMLParser):
         self.samples = []
         self.shortcuts = []
         self.frames = []
+        self.controls = {key: [] for key in ("data-key", "data-story", "data-example", "data-place")}
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
+        for key in self.controls:
+            if key in attrs:
+                self.controls[key].append(attrs[key])
         if "data-sample" in attrs:
             self.samples.append((attrs["data-sample"], attrs["aria-pressed"]))
         if "aria-keyshortcuts" in attrs:
@@ -122,6 +126,17 @@ class ShowcaseTests(unittest.TestCase):
             self.assertTrue((ROOT / path).is_file(), path)
 
 
+    def test_printer_tasks_and_passes(self):
+        page = Links()
+        page.feed((ROOT / "index.html").read_text())
+        jobs = page.controls["data-key"]
+        self.assertEqual(jobs, ["festival", "inbox", "layout"])
+        self.assertEqual(jobs, page.controls["data-story"])
+        self.assertTrue(set(jobs) <= set(page.controls["data-example"]))
+        self.assertEqual(page.controls["data-place"], ["0", "1", "2"])
+        self.assertTrue({"draw-call", "draw-name", "ticket", "job-status"} <= set(page.ids))
+        self.assertTrue({"assets/bamseom.svg", "assets/explore.webp", "assets/review.webp", "assets/verify.webp"} <= page.assets)
+
     def test_comparison_and_playground_shortcuts(self):
         page = Links()
         page.feed((ROOT / "index.html").read_text())
@@ -142,9 +157,9 @@ class ShowcaseTests(unittest.TestCase):
         page = Links()
         page.feed((ROOT / "index.html").read_text())
         self.assertTrue({"assets/compare.js", "assets/compare.css"} <= page.assets)
-        self.assertTrue({"bench", "again", "watch", "test-both", "replay-log", "device-size", "add-row", "panel-width", "test-brief"} <= set(page.ids))
+        self.assertTrue({"bench", "again", "ticket", "start-tour", "test-both", "replay-log", "device-size", "add-row", "panel-width", "test-brief"} <= set(page.ids))
         self.assertEqual(len(page.frames), 2)
-        self.assertTrue({"assets/keypad.webp", "assets/studio.css", "assets/keypad.js"} <= page.assets)
+        self.assertTrue({"assets/printer.webp", "assets/studio.css", "assets/printer.js"} <= page.assets)
         self.assertTrue({"walkthrough","tour-next","tour-close","role-example"} <= set(page.ids))
         for frame in page.frames:
             self.assertEqual(frame["sandbox"], "allow-scripts")

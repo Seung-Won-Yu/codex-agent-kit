@@ -170,7 +170,7 @@
       mode(bench.dataset.mode);
     }
     replay=null;
-    run.textContent="▶ 동시 검증";
+    run.textContent="▶ 8초 동시 검증";
     pair.classList.remove("checking");
   }
   function deadline(){
@@ -252,13 +252,6 @@
     }
   };
 
-  $("#watch").onclick=()=>{
-    if(key!=="festival") display("festival");
-    if(replay) reset();
-    rememberPage("#showroom");
-    run.focus({preventScroll:true});
-    run.click();
-  };
   const dialog=$("#test-brief");
   $("#read-brief").onclick=()=>dialog.showModal();
   function display(example){
@@ -297,5 +290,5 @@
     }
   });
   display(key);
-  setupKeypad(examples, display);
+  setupPrinter(examples, display);
 })();
