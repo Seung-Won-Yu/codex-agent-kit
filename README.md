@@ -4,7 +4,7 @@
 
 한국어로 요청하면 작업에 맞는 스킬을 고르고, 필요할 때 탐색·리뷰·검증을 나눠 맡기는 개인용 Codex 설정입니다.
 
-**[사용법 체험하기](https://seung-won-yu.github.io/codex-agent-kit/)** · [결과물 전후 비교](https://seung-won-yu.github.io/codex-agent-kit/#showroom) · [스킬 79개](https://seung-won-yu.github.io/codex-agent-kit/#skills) · [설치](#설치)
+**[사용법 체험하기](https://seung-won-yu.github.io/codex-agent-kit/)** · [결과물 전후 비교](https://seung-won-yu.github.io/codex-agent-kit/#showroom) · [스킬 122개](https://seung-won-yu.github.io/codex-agent-kit/#skills) · [설치](#설치)
 
 ## 이렇게 씁니다
 
@@ -18,34 +18,38 @@
 
 ## 설치
 
-macOS에서 Codex를 설치한 뒤 실행하세요. 기본 설치는 개인 설정에 병합합니다. 같은 이름의 파일은 백업 후 갱신하고 기존 `config.toml`은 유지합니다.
+**새 Mac 전체 복원** · Codex 앱을 한 번 실행하고 종료하세요. Codex CLI, Git, 로그인한 GitHub CLI, Python 3.11과 pip, Node 22.18 이상과 npm이 필요합니다.
 
 ```bash
-git clone https://github.com/Seung-Won-Yu/codex-agent-kit.git
-cd codex-agent-kit
-./scripts/install.sh
-codex --profile astra
+git clone --depth 1 https://github.com/Seung-Won-Yu/codex-agent-kit.git && cd codex-agent-kit && python3.11 -B scripts/restore.py
 ```
 
-기본 스킬 **34개**와 프로젝트용 **11개**가 포함됩니다. 프로젝트 팩은 [연결한 저장소](docs/specialists.md)에서만 보입니다. 선택 스킬 **34개**는 Python 3와 로그인한 GitHub CLI로 필요한 분야만 추가하세요.
+| 설치되는 구성 | 내용 |
+|---|---|
+| 전역 스킬 111개 | 기본 34개, 선택 34개, [확장 43개](docs/skill-catalog.md#전체-복원-추가-43종) |
+| 프로젝트 전용 11개 | 게임·시각 디자인·Supabase. [연결한 프로젝트](docs/specialists.md#프로젝트-팩-연결)에서 사용 |
+| 실행 환경 | 전역 지침, 에이전트 3종, 프로필 3종, 플레이북 4종, CLI 4종, 플러그인 11종 |
+
+같은 이름의 스킬과 지침은 교체됩니다. 로그인 정보, 프로젝트 경로, 작업 기록과 개인 권한은 가져오지 않습니다. 설치 마지막에 자동 검사하며, 다시 확인하려면 저장소에서 `python3.11 -B scripts/restore.py --check`를 실행하세요.
+
+[준비 사항과 복원 검증](docs/restore.md) · [스킬별 사용법](docs/specialists.md) · [출처와 라이선스](NOTICE.md)
+
+<details>
+<summary>기본 45개만 설치하거나 분야별로 추가하기</summary>
+
+저장소에서 `./scripts/install.sh`를 실행하면 전역 34개와 프로젝트 팩 11개를 설치하고 기존 `config.toml`을 유지합니다. 같은 이름의 파일은 백업 후 갱신합니다.
 
 ```bash
 python3 scripts/install-specialists.py --apply --group backend database
 ```
 
-<details>
-<summary>모델, 스킬 그룹과 설치 옵션</summary>
-
-- `codex --profile astra`와 `codex --profile sol`은 각각 high로 시작합니다. 모델 접근은 계정에 따라 달라집니다.
-- `--group`은 `core`, `design`, `games`, `frontend`, `backend`, `database`, `analysis`를 조합할 수 있습니다. [분야별 목록과 출처](docs/specialists.md)
-- `./scripts/install.sh --with-config`는 기존 설정을 백업하고 Astra xhigh와 `workspace-write`가 설정된 [기본 파일](config/codex.config.sample.toml)로 교체합니다.
-- `--plugins`는 플러그인 10개를 설치합니다. `--exact`는 기존 개인 에이전트·스킬·팩을 옮기고 교체하므로 새 환경에만 권장합니다.
+선택 그룹은 `core`, `design`, `games`, `frontend`, `backend`, `database`, `analysis`입니다. [기본 설치 옵션](docs/architecture.md)을 확인하세요.
 
 </details>
 
 ## 검증 결과
 
-개인 설치본을 포함한 환경에서 Astra가 한국어 요청 **105/105**건의 담당을 맞혔고, **104/105**건에서 10개 판정이 모두 일치했습니다. 두 모델이 각각 10개 과제를 수행한 별도 실험에서는 **20/20**건에서 예상 스킬을 읽었습니다.
+기존 모델 실측에서 Astra가 한국어 요청 **105/105**건의 담당을 맞혔고, **104/105**건에서 10개 판정이 모두 일치했습니다. 두 모델이 각각 10개 과제를 수행한 별도 실험에서는 **20/20**건에서 예상 스킬을 읽었습니다.
 
 분류 토큰은 이전 1,649,942개에서 1,715,309개로 3.96% 늘었습니다. [측정 조건과 한계](docs/evaluations/2026-12-23-refresh.md) · [실무 결과물 10건](docs/evaluations/2026-12-22-work.md)
 

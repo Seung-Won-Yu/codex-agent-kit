@@ -1,8 +1,8 @@
 # Skill Catalog
 
-이 설정은 34개 global personal skill과 11개 project-packed specialist skill을 사용합니다. 명확한 요청은 바로 처리하고, 해석이 결과를 바꿀 때만 `intent-refiner`를 먼저 읽습니다. 이후 가장 좁은 primary 하나에서 시작하고, 실제 산출물 형식이나 독립 검증이 필요할 때만 adapter와 verifier를 추가합니다.
+전체 복원은 전역 111개와 프로젝트용 11개를 설치합니다. 전역은 기본 34개, 선택 34개, 확장 43개로 구성됩니다. 명확한 요청은 바로 처리하고, 해석이 결과를 바꿀 때만 `intent-refiner`를 먼저 읽습니다. 이후 가장 좁은 primary 하나에서 시작하고, 실제 산출물 형식이나 독립 검증이 필요할 때만 adapter와 verifier를 추가합니다.
 
-[선택 설치 34종과 별도 설치하는 Emil 스킬 23종의 사용법](specialists.md)도 확인할 수 있습니다.
+[선택 설치 34종과 전체 복원에 포함된 Emil 스킬 23종의 사용법](specialists.md)도 확인할 수 있습니다.
 
 ## Global skills
 
@@ -77,3 +77,51 @@
 - Safety: auth, 권한, 결제, webhook, production data 등 민감 경계에서 추가
 
 단순 설명·작은 수정·명확한 명령은 스킬 없이 루트가 직접 처리합니다. `routing-doctor`는 Codex 설정 자체가 작업 대상일 때만 사용합니다.
+
+## 전체 복원 추가 43종
+
+| 분야 | 스킬 | 용도 | 호출 |
+|---|---|---|---|
+| Emil · 설계 | `emil-design-eng` | 입력 반응과 전환 동작을 점검하고 사용감을 다듬습니다. | 자동 |
+| Emil · 설계 | `apple-design` | Apple 플랫폼의 내비게이션과 조작 관례에 맞춰 화면을 설계합니다. | 자동 |
+| Emil · 조사 | `ui-research` | 비슷한 제품의 인터랙션 사례를 비교합니다. | 자동 |
+| Emil · 개발 | `ask-sonner` | Sonner 알림의 API와 상태 전환 방식을 찾습니다. | 자동 |
+| Emil · 모션 | `animate` | 버튼이나 패널에 한 가지 전환 효과를 구현합니다. | 자동 |
+| Emil · 모션 | `animate-expo` | Expo 앱에 네이티브 애니메이션을 구현합니다. | 자동 |
+| Emil · 모션 | `choreograph` | 여러 요소의 등장과 퇴장 순서, 간격을 조율합니다. | 자동 |
+| Emil · 입력 | `gestures` | 손가락을 따라가는 드래그와 스와이프를 설계합니다. | 자동 |
+| Emil · 입력 | `mobile-native` | 모바일 웹의 터치, 스크롤, 키보드 문제를 다룹니다. | 자동 |
+| Emil · 개발 | `write-swift` | Swift 앱의 화면과 데이터 흐름을 구현합니다. | 자동 |
+| Emil · 성능 | `animation-performance` | 프레임이 끊기는 동작의 렌더링 비용을 추적합니다. | 자동 |
+| Emil · 검증 | `break-ui` | 긴 이름과 빈 데이터 등 극단적인 입력으로 UI를 검사합니다. | 자동 |
+| Emil · 성능 | `fix-layout-shift` | 로딩이나 상태 변경 중 요소가 밀리는 원인을 고칩니다. | 자동 |
+| Emil · 검증 | `interrupt-ui` | 전환 도중 반복 입력과 취소, 재진입을 검사합니다. | 자동 |
+| Emil · 모션 | `animation-vocabulary` | 원하는 움직임을 속도와 궤적 등 구체적인 용어로 설명합니다. | 자동 |
+| Emil · 모션 | `find-animation-opportunities` | 피드백이 필요한 화면과 동작을 찾습니다. | 자동 |
+| Emil · 모션 | `improve-animations` | 기존 애니메이션의 타이밍과 일관성을 조정합니다. | 자동 |
+| Emil · 모션 | `remove-animations` | 작업을 지연시키는 동작을 덜어냅니다. | 자동 |
+| Emil · 설계 | `prototype` | 아이디어를 직접 조작할 수 있는 시제품으로 만듭니다. | 명시 `$prototype` |
+| Emil · 검증 | `review-animations` | 기존 모션을 항목별로 엄격하게 리뷰합니다. | 명시 `$review-animations` |
+| Emil · 설계 | `ask-emil` | Emil의 디자인 엔지니어링 관점에서 조언을 구합니다. | 명시 `$ask-emil` |
+| Emil · 설계 | `learn-taste` | 승인받은 디자인 취향을 다음 작업에 반영합니다. | 명시 `$learn-taste` |
+| Emil · 설계 | `pick-ui-library` | 요구 사항에 맞는 UI 라이브러리를 비교합니다. | 명시 `$pick-ui-library` |
+| 디자인 도구 | `21st` | 컴포넌트와 화면 사례를 찾아 프로젝트에 적용합니다. | 명시 `$21st` |
+| 디자인 도구 | `21st-ai` | 21st AI로 화면 시안을 만들고 반복 수정합니다. | 명시 `$21st-ai` |
+| 디자인 도구 | `21st-design-sync` | 디자인 토큰을 21st 테마와 동기화합니다. | 명시 `$21st-design-sync` |
+| 디자인 도구 | `21st-registry` | 컴포넌트 배포와 레지스트리 구성을 다룹니다. | 명시 `$21st-registry` |
+| 디자인 도구 | `21st-video` | 21st 도구로 편집 가능한 제품 소개 영상을 만듭니다. | 명시 `$21st-video` |
+| 디자인 도구 | `astryx` | Astryx 디자인 시스템과 UI 라이브러리를 적용합니다. | 명시 `$astryx` |
+| 아트 디렉션 | `design-taste-frontend` | 주제에 어울리는 이미지와 타이포그래피를 설계합니다. | 자동 |
+| 시각화 | `diagram-design` | 문서와 발표에 들어갈 다이어그램을 그립니다. | 자동 |
+| 게임 | `evaluating-gameplay-balance` | 플레이 기록에서 난이도와 보상 균형을 분석합니다. | 자동 |
+| 게임 | `game-playtest` | 브라우저 게임의 입력, HUD, 장면 전환을 검증합니다. | 자동 |
+| 코드 분석 | `graphify-codebase` | 대규모 코드의 모듈 관계와 변경 영향을 추적합니다. | 자동 |
+| 시각화 | `hairline-adopt` | 기존 SVG를 반응형 등각 투상 선화로 재구성합니다. | 자동 |
+| 시각화 | `hairline-create` | 포인터에 반응하는 등각 투상 선화를 새로 만듭니다. | 자동 |
+| 아트 디렉션 | `hallmark` | Hallmark의 시각 언어로 웹사이트를 설계합니다. | 자동 |
+| UI 개선 | `impeccable` | 기존 화면의 간격과 색상, 위계를 정돈합니다. | 자동 |
+| 게임 | `maximizing-game-feel` | 게임의 타격감과 조작 피드백을 조정합니다. | 자동 |
+| 게임 | `refining-game-prototypes` | 게임 시제품의 핵심 재미와 개선 순서를 점검합니다. | 자동 |
+| 코드 분석 | `reverse-engineer-anything` | 배포된 앱의 구조와 실행 동작을 REA로 분석합니다. | 자동 |
+| 디자인 도구 | `ui-ux-pro-max` | 제품에 맞는 색상과 서체, UI 패턴을 검색합니다. | 자동 |
+| UI 개선 | `unslop` | 획일적인 화면에서 제품의 개성을 살릴 부분을 찾습니다. | 자동 |

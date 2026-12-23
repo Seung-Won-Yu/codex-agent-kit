@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="한국어 한 줄로 시작하는 Codex Agent Kit. 스킬 79개와 전문 에이전트 3종을 살펴보고 실제 결과물과 요청 105건의 검증 기록을 확인하세요."
+      content="한국어 한 줄로 시작하는 Codex Agent Kit. 스킬 122개와 전문 에이전트 3종을 살펴보고 실제 결과물과 요청 105건의 검증 기록을 확인하세요."
     />
     <meta id="themeColor" name="theme-color" content="#f8f8f6" />
     <meta property="og:type" content="website" />
@@ -17,12 +17,12 @@
       content="GPT-6.3 Astra, GPT-6.2 Sol과 전문 에이전트 3개를 위한 설정. 한국어 요청 105건의 스킬 선택과 실무 10건의 결과물·토큰을 검증했습니다."
     />
     <meta property="og:url" content="https://seung-won-yu.github.io/codex-agent-kit/" />
-    <meta property="og:image" content="https://seung-won-yu.github.io/codex-agent-kit/assets/cover.png?v=pad14" />
+    <meta property="og:image" content="https://seung-won-yu.github.io/codex-agent-kit/assets/cover.png?v=restore1" />
     <meta property="og:image:width" content="1280" />
     <meta property="og:image:height" content="640" />
     <meta property="og:image:alt" content="Codex Agent Kit. 요청, 스킬 선택, 제작, 검증을 담은 네 개의 키" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:image" content="https://seung-won-yu.github.io/codex-agent-kit/assets/cover.png?v=pad14" />
+    <meta name="twitter:image" content="https://seung-won-yu.github.io/codex-agent-kit/assets/cover.png?v=restore1" />
     <meta name="twitter:title" content="Codex Agent Kit | 요청부터 검증까지, 네 개의 키로 체험하세요." />
     <meta
       name="twitter:description"
@@ -30,7 +30,7 @@
     />
     <link rel="canonical" href="https://seung-won-yu.github.io/codex-agent-kit/" />
     <title>Codex Agent Kit | 에이전트 사용법과 실제 결과물 비교</title>
-    <link rel="icon" href="assets/favicon.svg?v=pad14" type="image/svg+xml" />
+    <link rel="icon" href="assets/favicon.svg?v=restore1" type="image/svg+xml" />
     <script>
       (() => {
         try {
@@ -49,13 +49,13 @@
     </noscript>
     <link rel="preload" href="assets/keypad.webp" as="image" />
     <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="assets/app.css?v=pad14" />
-    <link rel="stylesheet" href="assets/showcase.css?v=pad14" />
-    <link rel="stylesheet" href="assets/brand.css?v=pad14" />
-    <link rel="stylesheet" href="assets/flight.css?v=pad14" />
-    <link rel="stylesheet" href="assets/compare.css?v=pad14" />
-    <link rel="stylesheet" href="assets/fullstack.css?v=pad14" />
-    <link rel="stylesheet" href="assets/studio.css?v=pad14" />
+    <link rel="stylesheet" href="assets/app.css?v=restore1" />
+    <link rel="stylesheet" href="assets/showcase.css?v=restore1" />
+    <link rel="stylesheet" href="assets/brand.css?v=restore1" />
+    <link rel="stylesheet" href="assets/flight.css?v=restore1" />
+    <link rel="stylesheet" href="assets/compare.css?v=restore1" />
+    <link rel="stylesheet" href="assets/fullstack.css?v=restore1" />
+    <link rel="stylesheet" href="assets/studio.css?v=restore1" />
   </head>
   <body class="at-cover">
     <a class="skip-link" href="#main-content">본문으로 건너뛰기</a>
@@ -135,7 +135,7 @@
           />
           <button class="search-close" id="siteSearchClose" type="button" aria-label="검색 닫기">Esc</button>
         </div>
-        <p class="search-hint" id="siteSearchHint">섹션과 79개 스킬을 한 번에 찾습니다.</p>
+        <p class="search-hint" id="siteSearchHint">섹션과 122개 스킬을 한 번에 찾습니다.</p>
         <div class="search-results" id="siteSearchResults" role="region" aria-label="검색 결과" aria-live="polite"></div>
       </div>
     </dialog>
@@ -191,7 +191,7 @@
           </div>
         </div>
         <nav class="numbers" aria-label="구성과 실제 검증 결과">
-          <a href="#skills"><b>79</b><span>스킬</span></a>
+          <a href="#skills"><b>122</b><span>스킬</span></a>
           <a href="#agents"><b>3</b><span>전문 에이전트</span></a>
           <a href="#routing"><b>105<small>/105</small></b><span>담당 스킬 일치</span></a>
           <a href="#models"><b>20<small>/20</small></b><span>실제 스킬 읽기</span></a>
@@ -503,7 +503,7 @@
             <img src="assets/knot.webp" loading="lazy" width="40" height="40" alt="" /> 스킬 카드 뽑기 <span aria-hidden="true">↗</span>
           </button>
           <p class="section-note">
-            기본 34개, 프로젝트 전용 11개, 선택 설치 34개를 검색할 수 있습니다. <a href="https://github.com/Seung-Won-Yu/codex-agent-kit/blob/main/docs/specialists.md">설치 방법과 Emil 스킬 23종 안내 ↗</a>
+            전역 111개 중 100개는 요청에 따라 자동 선택하고, 11개는 이름으로 호출합니다. 프로젝트 전용 11개는 연결한 곳에서만 보여요. <a href="https://github.com/Seung-Won-Yu/codex-agent-kit/blob/main/docs/specialists.md">분야별 사용법과 호출 예시 ↗</a>
           </p>
         </div>
         <div class="catalog-body">
@@ -512,17 +512,13 @@
             <input id="skillSearch" type="search" placeholder="예: 프론트엔드, 리서치, Supabase, 검증" />
           </div>
           <div class="switches kit-scopes" role="group" aria-label="설치 범위">
-            <button data-scope="all" aria-pressed="true">전체 79</button><button data-scope="global" aria-pressed="false">기본 34</button><button data-scope="pack" aria-pressed="false">프로젝트 11</button><button data-scope="optional" aria-pressed="false">선택 34</button>
+            <button data-scope="all" aria-pressed="true">전체 122</button><button data-scope="global" aria-pressed="false">기본 34</button><button data-scope="pack" aria-pressed="false">프로젝트 11</button><button data-scope="optional" aria-pressed="false">선택 34</button><button data-scope="extra" aria-pressed="false">확장 43</button><button data-scope="manual" aria-pressed="false">명시 호출 11</button>
           </div>
-          <div class="skill-meta" id="skillMeta">79개 중 79개 표시</div>
-          <aside id="external-skills" hidden>
-            <strong></strong>
-            <a href="https://github.com/Seung-Won-Yu/codex-agent-kit/blob/main/docs/specialists.md#emil-kowalski-스킬-23종">Emil Kowalski 스킬 23종과 별도 설치 안내 ↗</a>
-          </aside>
+          <div class="skill-meta" id="skillMeta">122개 중 122개 표시</div>
           <div class="skill-cloud" id="skillCloud" aria-live="polite"></div>
           <div class="skill-toggle-wrap">
             <button class="skill-toggle" id="skillToggle" type="button" aria-expanded="false">
-              전체 79개 보기 <span aria-hidden="true">＋</span>
+              전체 122개 보기 <span aria-hidden="true">＋</span>
             </button>
           </div>
           <noscript>
@@ -533,18 +529,19 @@
       <section id="plugins" class="section-grid" aria-labelledby="plugins-title">
         <div class="section-heading">
           <p class="eyebrow">Plugins</p>
-          <h2 id="plugins-title">플러그인 10종</h2>
-          <p class="section-note">문서, 브라우저, 데스크톱과 배포 도구를 필요한 순간에만 연결합니다.</p>
+          <h2 id="plugins-title">플러그인 11종</h2>
+          <p class="section-note">문서, 브라우저, 데스크톱과 계획 도구를 필요한 순간에만 연결합니다.</p>
         </div>
         <details id="plugin-list">
-          <summary>플러그인 10종과 지원하는 작업 보기</summary>
+          <summary>플러그인 11종과 지원하는 작업 보기</summary>
           <div class="catalog-grid">
           <section><span class="plugin-mark" aria-hidden="true">DOC</span><h3>Documents</h3><p>Word·DOCX 문서를 생성, 편집, redline하고 렌더링까지 검증합니다.</p></section>
           <section><span class="plugin-mark" aria-hidden="true">XLS</span><h3>Spreadsheets</h3><p>XLSX·CSV 분석과 workbook 생성을 담당합니다.</p></section>
           <section><span class="plugin-mark" aria-hidden="true">PPT</span><h3>Presentations</h3><p>PowerPoint·Google Slides용 발표 자료를 만들고 편집합니다.</p></section>
           <section><span class="plugin-mark" aria-hidden="true">PDF</span><h3>PDF</h3><p>PDF를 읽고 생성하며 페이지 렌더링으로 레이아웃을 확인합니다.</p></section>
           <section><span class="plugin-mark" aria-hidden="true">TPL</span><h3>Template Creator</h3><p>기존 문서를 재사용 가능한 Codex artifact template로 변환합니다.</p></section>
-          <section><span class="plugin-mark" aria-hidden="true">WEB</span><h3>Sites</h3><p>웹사이트 source, version, production deployment와 access control을 관리합니다.</p></section>
+          <section><span class="plugin-mark" aria-hidden="true">APP</span><h3>Codex App Tools</h3><p>Codex 앱에서 프로젝트와 대화를 정리합니다.</p></section>
+          <section><span class="plugin-mark" aria-hidden="true">PLN</span><h3>Plan</h3><p>여러 단계의 작업에 필요한 계획과 진행 상황을 관리합니다.</p></section>
           <section><span class="plugin-mark" aria-hidden="true">BRS</span><h3>Browser</h3><p>Codex 안의 독립 브라우저로 페이지 탐색, 입력과 화면 검증을 수행합니다.</p></section>
           <section><span class="plugin-mark" aria-hidden="true">CHR</span><h3>Chrome</h3><p>로그인 상태와 기존 탭이 필요한 작업을 사용자의 Chrome에서 처리합니다.</p></section>
           <section><span class="plugin-mark" aria-hidden="true">CUA</span><h3>Unified Computer Use</h3><p>연결된 브라우저 UI를 탐색하고 조작합니다. 지원 범위는 실행 환경에 따라 달라집니다.</p></section>
@@ -653,55 +650,38 @@
       <section id="install" class="section-grid section-tint" aria-labelledby="install-title">
         <div class="section-heading">
           <p class="eyebrow">Get the kit<span>.</span></p>
-          <h2 id="install-title">내 Codex에 설치하기</h2>
-          <p class="section-note">아래 명령은 기존 스킬과 병합합니다. 같은 이름의 파일은 갱신됩니다. 기본 모델과 플러그인 설정은 <a href="https://github.com/Seung-Won-Yu/codex-agent-kit#설치">설치 옵션 ↗</a>에서 선택하세요.</p>
+          <h2 id="install-title">새 Mac에서도<br>쓰던 설정 그대로</h2>
+          <p class="section-note">인증 정보와 작업 기록은 가져오지 않습니다. 프로젝트별 연결과 서비스 로그인은 새 기기에서 설정하세요. <a href="https://github.com/Seung-Won-Yu/codex-agent-kit/blob/main/docs/restore.md">복원 가이드 ↗</a></p>
         </div>
         <div class="content-stack">
-          <div class="install-meta" aria-label="설치 흐름 특징">
-            <span><i>01</i><strong>One command</strong><em>한 번에 적용</em></span>
-            <span><i>02</i><strong>Merge</strong><em>개인 설정 유지</em></span>
-            <span><i>03</i><strong>Path aware</strong><em>프로젝트 경로 맞춤</em></span>
-            <span><i>04</i><strong>Validated</strong><em>설치 뒤 검증</em></span>
+          <div class="switches" role="group" aria-label="설치 방식">
+            <button type="button" data-install-mode="full" aria-pressed="true">전체 복원 · 122</button>
+            <button type="button" data-install-mode="base" aria-pressed="false">기본 설치 · 45</button>
+          </div>
+          <div aria-live="polite">
+            <p id="installDetail">전역 111개와 프로젝트 팩 11개, 에이전트 3종, CLI 4종, 플러그인 11종을 설정합니다.</p>
+            <p id="installRequirements">macOS · Codex 앱 초기화 및 CLI · Git · gh 로그인 · Python 3.11과 pip · Node 22.18+와 npm</p>
           </div>
           <div class="terminal">
             <div class="terminal-bar">
               <span></span><span></span><span></span>
               <button class="copy-button" type="button" data-copy-target="installCommand">복사</button>
             </div>
-            <pre><code id="installCommand">git clone https://github.com/Seung-Won-Yu/codex-agent-kit.git
-cd codex-agent-kit
-./scripts/install.sh</code></pre>
+            <pre><code id="installCommand">git clone --depth 1 https://github.com/Seung-Won-Yu/codex-agent-kit.git &amp;&amp; cd codex-agent-kit &amp;&amp; python3.11 -B scripts/restore.py</code></pre>
           </div>
-
-          <div class="principle-grid">
-            <article class="card accent-green">
-              <h3>기본 설치 구성</h3>
-              <ul>
-                <li>전역 AGENTS.md와 Astra·Sol 프로필</li>
-                <li>전문 에이전트 3종과 분야별 작업 지침 4종</li>
-                <li>기본 스킬 34개와 프로젝트별 스킬 11개</li>
-                <li>한국어 라우팅 사례 105개와 선택 플러그인 10개</li>
-              </ul>
-            </article>
-            <article class="card accent-blue">
-              <h3>기존 설정 보호</h3>
-              <ul>
-                <li><code>--exact</code>는 기존 개인 설정을 시각별로 백업</li>
-                <li>Codex 기본 <code>.system</code> 스킬 유지</li>
-                <li>프로젝트 팩은 manifest와 링크로 연결</li>
-                <li>설치 후 검증 도구로 스킬 연결 상태 확인</li>
-              </ul>
-            </article>
+          <div class="install-meta">
+            <span><i>01</i><strong>Fetch</strong><em>고정 버전 받기</em></span>
+            <span><i>02</i><strong>Check</strong><em>파일 무결성 검사</em></span>
+            <span><i>03</i><strong>Apply</strong><em>설정 적용</em></span>
+            <span><i>04</i><strong>Verify</strong><em>복원 결과 확인</em></span>
           </div>
-
-          <p><a href="#models">분야별로 선택</a>하거나, 전문 스킬 34개를 모두 추가하려면 GitHub CLI 로그인 후 저장소에서 <code>python3 scripts/install-specialists.py --apply</code>를 실행하세요. 같은 이름의 설치본은 유지합니다.</p>
+          <p>새 기기 기준입니다. 같은 이름의 스킬과 전역 지침은 교체됩니다. 설치 후 Codex를 다시 열고 아래 명령으로 점검하세요.</p>
           <div class="terminal">
             <div class="terminal-bar">
               <span></span><span></span><span></span>
               <button class="copy-button" type="button" data-copy-target="verifyCommand">복사</button>
             </div>
-            <pre><code id="verifyCommand">python3 "$HOME/.codex/scripts/validate-skills.py"
-codex --profile xhigh</code></pre>
+            <pre><code id="verifyCommand">python3.11 -B scripts/restore.py --check</code></pre>
           </div>
         </div>
       </section>
@@ -719,16 +699,16 @@ codex --profile xhigh</code></pre>
         <a href="https://github.com/Seung-Won-Yu/codex-agent-kit">Source on GitHub</a>
       </nav>
     </footer>
-    <script src="assets/skills.js?v=pad14"></script>
-    <script src="assets/app.js?v=pad14"></script>
-    <script src="assets/showcase-data.js?v=pad14"></script>
-    <script src="assets/examples/inbox.js?v=pad14"></script>
-    <script src="assets/showcase.js?v=pad14"></script>
-    <script src="assets/keypad.js?v=pad14"></script>
-    <script src="assets/compare.js?v=pad14"></script>
-    <script src="assets/flight.js?v=pad14"></script>
-    <script src="assets/drop.js?v=pad14"></script>
-    <script src="assets/knot.js?v=pad14"></script>
-    <script src="assets/fullstack.js?v=pad14"></script>
+    <script src="assets/skills.js?v=restore1"></script>
+    <script src="assets/app.js?v=restore1"></script>
+    <script src="assets/showcase-data.js?v=restore1"></script>
+    <script src="assets/examples/inbox.js?v=restore1"></script>
+    <script src="assets/showcase.js?v=restore1"></script>
+    <script src="assets/keypad.js?v=restore1"></script>
+    <script src="assets/compare.js?v=restore1"></script>
+    <script src="assets/flight.js?v=restore1"></script>
+    <script src="assets/drop.js?v=restore1"></script>
+    <script src="assets/knot.js?v=restore1"></script>
+    <script src="assets/fullstack.js?v=restore1"></script>
   </body>
 </html>

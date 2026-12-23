@@ -1,0 +1,6 @@
+interface:
+  display_name: "Hallmark"
+  short_description: "Visual direction for new brand pages"
+  default_prompt: "Use $hallmark to design a landing page."
+policy:
+  allow_implicit_invocation: true

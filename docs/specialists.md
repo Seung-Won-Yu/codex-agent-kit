@@ -72,7 +72,7 @@ Python 3와 로그인한 GitHub CLI가 필요합니다. [설치 목록](../scrip
 
 기본 설치에는 `frontend-design`, `product-frontend-engineer`, `frontend-ui-engineering`, `frontend-design-audit`가 들어 있습니다. 이전 `design-flow`의 통합 구현은 제품 담당이 이어받습니다. 병합 설치에서는 사용자가 수정한 이전 스킬을 자동 삭제하지 않습니다.
 
-아래는 별도 설치된 스킬이 있을 때의 선택 기준입니다. 개별 설치한 외부 스킬은 기본 배포 파일 및 선택 설치 34종과 구분합니다.
+[전체 복원](restore.md)은 아래 도구를 포함해 확장 스킬 43개를 설치합니다. [전체 목록과 역할](skill-catalog.md#전체-복원-추가-43종)을 확인하세요.
 
 | 작업 | 선택 기준 |
 | --- | --- |
@@ -85,7 +85,7 @@ Python 3와 로그인한 GitHub CLI가 필요합니다. [설치 목록](../scrip
 
 ### Emil Kowalski 스킬 23종
 
-[공식 저장소](https://github.com/emilkowalski/skills)의 목록을 개인 설치본과 이름 기준으로 대조했습니다. 기본 키트나 선택 설치 34종에는 포함되지 않습니다. 개인 환경에서는 아래 18개를 요청에 따라 자동 선택합니다.
+[공식 저장소](https://github.com/emilkowalski/skills)의 목록을 개인 설치본과 이름 기준으로 대조했습니다. 전체 복원에 23개가 포함됩니다. 이 중 아래 18개를 요청에 따라 자동 선택합니다.
 
 - 디자인과 조사에는 `emil-design-eng`, `apple-design`, `ui-research`, `ask-sonner`를 사용합니다.
 - 구현에는 `animate`, `animate-expo`, `choreograph`, `gestures`, `mobile-native`, `write-swift`를 사용합니다.
@@ -98,7 +98,7 @@ Python 3와 로그인한 GitHub CLI가 필요합니다. [설치 목록](../scrip
 
 `$prototype`, `$review-animations`, `$ask-emil`, `$learn-taste`, `$pick-ui-library`, `$astryx`, `$21st`, `$21st-ai`, `$21st-video`, `$21st-registry`, `$21st-design-sync`는 개인 설정에서 명시적으로 호출합니다. 도구 선택은 공개 게시, 외부 업로드 또는 유료 생성에 대한 허가를 포함하지 않습니다.
 
-같은 정책을 적용할 때는 해당 스킬의 `agents/openai.yaml`에 기존 interface 설정을 유지하고 아래 항목을 병합합니다. [Codex 스킬 설정](https://learn.chatgpt.com/docs/build-skills)에 맞춰 다른 도구의 `disable-model-invocation` 키를 대체합니다. 부가 정보인 `argument-hint`, `version`은 SKILL.md의 `metadata` 아래로 옮깁니다.
+전체 복원 시 이미 적용됩니다. 수동으로 같은 정책을 적용할 때는 해당 스킬의 `agents/openai.yaml`에 기존 interface 설정을 유지하고 아래 항목을 병합합니다. [Codex 스킬 설정](https://learn.chatgpt.com/docs/build-skills)에 맞춰 다른 도구의 `disable-model-invocation` 키를 대체합니다. 부가 정보인 `argument-hint`, `version`은 SKILL.md의 `metadata` 아래로 옮깁니다.
 
 ```yaml
 policy:

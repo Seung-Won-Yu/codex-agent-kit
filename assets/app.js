@@ -26,15 +26,6 @@ const demoStatus = document.querySelector("#demoStatus");
 const demoPhases = Array.from(document.querySelectorAll("[data-stage-phase]"));
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 const skillCatalog = Array.isArray(window.CODEX_SKILL_CATALOG) ? window.CODEX_SKILL_CATALOG : [];
-// External references stay outside the 79 installable skills and scope totals.
-const emilReferences = [
-  "emil-design-eng", "apple-design", "ui-research", "ask-sonner", "animate", "animate-expo",
-  "choreograph", "gestures", "mobile-native", "write-swift", "animation-performance", "break-ui",
-  "fix-layout-shift", "interrupt-ui", "animation-vocabulary", "find-animation-opportunities",
-  "improve-animations", "remove-animations", "prototype", "review-animations", "ask-emil",
-  "learn-taste", "pick-ui-library"
-];
-const externalNote = document.querySelector("#external-skills");
 const previewLimit = 6;
 let isSkillCatalogExpanded = false;
 
@@ -51,6 +42,7 @@ if (skillCloud) {
     card.className = "skill-card";
     card.id = `skill-${toSlug(skill.name)}`;
     card.dataset.skillName = skill.name;
+    card.dataset.manual = String(Boolean(skill.explicit));
     card.dataset.scope = skill.scope.endsWith(" pack") ? "pack" : skill.scope;
 
     const header = document.createElement("div");
@@ -61,7 +53,7 @@ if (skillCloud) {
 
     const scope = document.createElement("span");
     scope.className = "skill-scope";
-    scope.textContent = skill.scope;
+    scope.textContent = skill.explicit ? "명시 호출" : ({ extra:"확장", global:"기본", optional:"선택" }[skill.scope] || skill.scope);
 
     const category = document.createElement("span");
     category.className = "skill-category";
@@ -89,14 +81,9 @@ scopes.forEach((item) => item.addEventListener("click", () => setScope(item.data
 
 function updateSkillFilter() {
   const query = skillSearch ? skillSearch.value.trim().toLowerCase().replace(/^[$]/, "") : "";
-  const related = activeScope === "all" && query
-    ? emilReferences.filter(name => query === "emil" || name.includes(query))
-    : [];
-  externalNote.hidden = !related.length;
-  externalNote.querySelector("strong").textContent = related.join(" · ");
   const filtering = Boolean(query) || activeScope !== "all";
   const matchingCards = skillCards.filter((card) =>
-    (activeScope === "all" || card.dataset.scope === activeScope) &&
+    (activeScope === "all" || card.dataset.scope === activeScope || (activeScope === "manual" && card.dataset.manual === "true")) &&
     (!query || card.textContent.toLowerCase().includes(query))
   );
   const shownCards = filtering || isSkillCatalogExpanded ? matchingCards : matchingCards.slice(0, previewLimit);
@@ -111,7 +98,6 @@ function updateSkillFilter() {
       !filtering && !isSkillCatalogExpanded
         ? `${skillCards.length}개 중 ${shownCards.length}개 미리보기`
         : matchingCards.length ? `${skillCards.length}개 중 ${matchingCards.length}개 표시`
-        : related.length ? "키트 79개에 포함되지 않은 외부 스킬입니다."
         : "해당하는 스킬이 없습니다. 검색어나 설치 범위를 바꿔 보세요.";
   }
 
@@ -349,10 +335,6 @@ const siteSearchItems = [
   ...agentSearchItems,
   ...pluginSearchItems,
   ...skillSearchItems,
-  ...emilReferences.map(name => ({
-    type: "외부 스킬", title:name, description:"Emil Kowalski · 별도 설치 안내",
-    target:"#external-skills", skill:name
-  })),
 ];
 
 function renderSiteSearchResults() {
@@ -583,3 +565,26 @@ document.querySelectorAll("[data-copy-target]").forEach((button) => {
     }, 1600);
   });
 });
+
+
+const installModes = document.querySelectorAll("[data-install-mode]");
+const installCode = document.querySelector("#installCommand");
+const fullCommand = installCode.textContent;
+const checkCode = document.querySelector("#verifyCommand");
+const fullCheck = checkCode.textContent;
+installModes.forEach(button => button.addEventListener("click", () => {
+  const full = button.dataset.installMode === "full";
+  installModes.forEach(item => item.setAttribute("aria-pressed", String(item === button)));
+  installCode.textContent = full ? fullCommand : fullCommand.replace("python3.11 -B scripts/restore.py", "./scripts/install.sh");
+  checkCode.textContent = full ? fullCheck : 'python3 -B "$HOME/.codex/scripts/validate-skills.py" --static';
+  document.querySelector("#installDetail").textContent = full
+    ? "전역 111개와 프로젝트 팩 11개, 에이전트 3종, CLI 4종, 플러그인 11종을 설정합니다."
+    : "전역 34개와 프로젝트 팩 11개, 에이전트 3종을 설치합니다. 기존 config.toml은 유지합니다.";
+  document.querySelector("#installRequirements").textContent = full
+    ? "macOS · Codex 앱 초기화 및 CLI · Git · gh 로그인 · Python 3.11과 pip · Node 22.18+와 npm"
+    : "macOS · Codex · Git · Python 3 · 검증 시 PyYAML";
+  document.querySelectorAll("[data-copy-target]").forEach(item => {
+    item.textContent = "복사";
+    item.classList.remove("is-copied");
+  });
+}));

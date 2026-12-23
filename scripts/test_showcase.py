@@ -173,12 +173,12 @@ class ShowcaseTests(unittest.TestCase):
             for name in ("잔상","파동","모래별","윤슬","오후네시","한낮"):
                 self.assertIn(name, fest)
 
-    def test_emil_references_stay_separate(self):
+    def test_emil_references_in_full_profile(self):
         import re
-        script = (ROOT / "assets/app.js").read_text()
-        references = json.loads(script.split("const emilReferences = ", 1)[1].split(";", 1)[0])
+        catalog = (ROOT / "assets/skills.js").read_text()
+        references = re.findall(r'name: "([^"]+)",\s+scope: "extra",\s+category: "Emil', catalog)
         guide = (ROOT / "docs/specialists.md").read_text().split("### Emil Kowalski", 1)[1]
         self.assertEqual(len(set(references)), 23)
         self.assertTrue(set(references) <= set(re.findall(r"`\$?([a-z-]+)`", guide)))
         catalog = (ROOT / "assets/skills.js").read_text()
-        self.assertFalse(set(references).intersection(re.findall(r'name: "([^"]+)"', catalog)))
+        self.assertTrue(set(references).issubset(re.findall(r'name: "([^"]+)"', catalog)))

@@ -1,0 +1,6 @@
+interface:
+  display_name: 21st AI
+  short_description: Generate and iterate on UI with hosted 21st AI
+  default_prompt: Sketch a hero section for this project with 21st AI.
+policy:
+  allow_implicit_invocation: false

@@ -170,9 +170,6 @@ section[id],section.lab[id],section.benchmark[id],.skill-card { scroll-margin-to
 .catalog-body .kit-scopes { margin:0; }
 .skill-meta,.skill-cloud,.skill-toggle-wrap { grid-column:1/-1; }
 .skill-meta { color:var(--muted); font-size:14px; }
-#external-skills { grid-column:1/-1; scroll-margin-top:calc(var(--mast) + 28px); padding:20px; border-radius:14px; background:var(--surface); font-size:15px; }
-#external-skills strong { display:block; margin-bottom:10px; font:600 15px/1.6 var(--mono); overflow-wrap:anywhere; }
-#external-skills a { color:var(--accent); }
 .skill-toggle-wrap { text-align:center; padding-top:10px; }
 .skill-card.is-hidden { display:none; }
 .skill-cloud.one-result { grid-template-columns:1fr; }
@@ -271,3 +268,13 @@ section[id],section.lab[id],section.benchmark[id],.skill-card { scroll-margin-to
   html { scroll-behavior:auto; }
   *,*::before,*::after { transition:none !important; animation:none !important; }
 }
+
+#install .terminal pre { white-space:pre-wrap; overflow-wrap:anywhere; line-height:1.65; }
+#installRequirements { margin-top:.65em; font-size:14px; color:var(--muted); }
+#install .switches,.catalog-body .kit-scopes { display:flex; flex-wrap:wrap; max-width:100%; width:fit-content; }
+.catalog-body { grid-template-columns:minmax(0,1fr); }
+#install .install-meta { padding-block:16px; border-block:1px solid var(--line); }
+#install .switches { margin:0; width:100%; }
+#install .switches button { flex:1; }
+#install .section-note a { white-space:nowrap; }
+#install .switches button, #skills .kit-scopes button { min-height:42px; padding-inline:13px; }

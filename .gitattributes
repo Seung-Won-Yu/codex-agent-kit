@@ -1,0 +1,3 @@
+# Restore the exact reviewed bytes even when contributors enable autocrlf.
+_profile/** -text
+_profile/skills/** linguist-vendored whitespace=cr-at-eol

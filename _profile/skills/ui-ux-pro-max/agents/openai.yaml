@@ -1,0 +1,6 @@
+interface:
+  display_name: "UI/UX Pro Max"
+  short_description: "Search local styles, palettes, and font pairings"
+  default_prompt: "Use $ui-ux-pro-max to compare suitable styles, palettes, and font pairings for this project."
+policy:
+  allow_implicit_invocation: true

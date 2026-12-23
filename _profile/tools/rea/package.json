@@ -1,0 +1,13 @@
+{
+  "name": "kit-rea-tools",
+  "private": true,
+  "scripts": {
+    "rea": "rea"
+  },
+  "devDependencies": {
+    "rea-agents": "6.7.0"
+  },
+  "overrides": {
+    "zod": "4.6.6"
+  }
+}

@@ -2,6 +2,8 @@
 
 이 저장소는 현재 사용하는 개인 Codex 설정을 실행 책임과 프로젝트 범위에 따라 분리합니다.
 
+[전체 복원](restore.md)은 기본 34개, 선택 34개, 확장 43개, 프로젝트 팩 11개를 함께 설치합니다. 아래의 기본 설치와 구분합니다.
+
 ## 1. Global policy
 
 `AGENTS.md`가 최상위 운영 규칙입니다.
@@ -70,7 +72,7 @@
 
 - `--exact`: 기존 personal agents, global skills와 packs를 timestamp backup으로 이동
 - `--with-config`: quality-first portable `config.toml` 적용
-- `--plugins`: 현재 사용하는 10개 plugin 설치·활성화
+- `--plugins`: 현재 사용하는 11개 plugin 설치·활성화
 
 Codex가 제공하는 `skills/.system`은 유지합니다. 공개 manifest에는 개인 경로가 없고 기존 연결은 병합 설치에서 보존됩니다. [선택 스킬과 프로젝트 연결](specialists.md)을 확인하세요.
 

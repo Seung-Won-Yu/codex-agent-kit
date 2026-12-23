@@ -42,9 +42,9 @@ class KitTests(unittest.TestCase):
             self.assertTrue(locked[name]["stars"] > 0)
         self.assertEqual(set(groups.values()), specialists.GROUPS)
         names = re.findall(r'name: "([^"]+)"', (ROOT/"assets/skills.js").read_text())
-        actual = {p.parent.name for d in ("skills", "skill-packs") for p in (ROOT/d).rglob("SKILL.md")}
+        actual = {p.parent.name for d in ("skills", "skill-packs", "_profile/skills") for p in (ROOT/d).rglob("SKILL.md")}
         self.assertCountEqual(names, actual | set(locked))
-        self.assertEqual(len(names), 79)
+        self.assertEqual(len(names), 122)
         self.assertEqual(set(locked), set(groups) | {c["primary"] for c in cases[99:]} | set(specialists.FOCUS))
         self.assertFalse((ROOT / "skills/design-flow").exists())
         for spec in locked.values():

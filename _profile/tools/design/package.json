@@ -1,0 +1,6 @@
+{
+  "dependencies": {
+    "@21st-dev/cli": "1.19.12",
+    "@astryxdesign/cli": "0.7.32"
+  }
+}

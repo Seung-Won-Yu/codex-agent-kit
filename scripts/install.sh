@@ -18,7 +18,7 @@ Options:
   --exact        Archive existing personal agents, global skills, and packs first.
                  The built-in .system skill directory is preserved.
   --with-config  Back up config.toml and install this kit's portable base config.
-  --plugins      Install and enable the 10 plugins used by this setup.
+  --plugins      Install and enable the 11 plugins used by this setup.
   -h, --help     Show this help.
 
 Fresh environment only (replaces existing configuration):
@@ -148,7 +148,7 @@ if [ "$INSTALL_CONFIG" = true ]; then
   echo "- portable quality-first config.toml"
 fi
 if [ "$INSTALL_PLUGINS" = true ]; then
-  echo "- 10 Codex plugins"
+  echo "- 11 Codex plugins"
 fi
 if [ -d "$BACKUP_ROOT" ]; then
   echo "Previous files backed up to $BACKUP_ROOT"

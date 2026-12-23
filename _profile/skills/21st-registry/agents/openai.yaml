@@ -1,0 +1,6 @@
+interface:
+  display_name: 21st Publish
+  short_description: Publish and manage your components on 21st
+  default_prompt: Publish this component to my 21st library.
+policy:
+  allow_implicit_invocation: false

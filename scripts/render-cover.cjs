@@ -46,7 +46,7 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640">
     <text x="69" y="462" font-family="Apple SD Gothic Neo,sans-serif" font-size="32" letter-spacing="-1">요청부터 검증까지, 네 개의 키로 체험하세요.</text>
     <rect y="555" width="1280" height="85" fill="#173ef5"/>
     <g fill="white" font-size="26" text-anchor="middle">
-      <text x="160" y="607">79 Skills</text><text x="480" y="607">3 Agents</text>
+      <text x="160" y="607">122 Skills</text><text x="480" y="607">3 Agents</text>
       <text x="800" y="607">${total} Routes</text><text x="1120" y="607">20 Skill Reads</text>
     </g>
   </g>

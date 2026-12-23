@@ -10,6 +10,8 @@ personality = "pragmatic"
 
 [features]
 goals = true
+computer_use = false
+js_repl = false
 tool_suggest = true
 skill_mcp_dependency_install = true
 
@@ -33,7 +35,10 @@ enabled = true
 [plugins."template-creator@openai-primary-runtime"]
 enabled = true
 
-[plugins."sites@openai-bundled"]
+[plugins."codex-app-tools@openai-bundled"]
+enabled = true
+
+[plugins."plan@openai-bundled"]
 enabled = true
 
 [plugins."browser@openai-bundled"]
