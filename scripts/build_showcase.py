@@ -2,7 +2,7 @@
 import json
 from pathlib import Path
 
-from compare_routing import ARCHIVE, REFRESH, audit, read, summarize
+from compare_routing import ARCHIVE, REFRESH, RESTORED, audit, read, summarize
 
 ROOT = Path(__file__).resolve().parents[1]
 TARGET = ROOT / 'assets/showcase-data.js'
@@ -11,7 +11,11 @@ TARGET = ROOT / 'assets/showcase-data.js'
 def build():
     cases = audit.load_cases()
     refresh = read(REFRESH)
-    archive = refresh["astra"]
+    restored = read(RESTORED)
+    previous, archive = restored["before"], restored["after"]
+    if previous["run"] != archive["run"]:
+        raise ValueError("Mismatched run parameters")
+    initial, _, _ = summarize(previous, cases)
     prompts = refresh["prompts"]
     probes = {}
     for row in refresh["probes"]:
@@ -23,12 +27,20 @@ def build():
     assert all(set(t) == {"prompt", "astra", "sol"} for t in probes.values())
     predictions, _, _ = summarize(archive, cases)
     runs = read(ARCHIVE.with_name("work-2026-12-22.json"))
-    tokens = {r["id"]: r["usage"]["input_tokens"] + r["usage"]["output_tokens"] for r in archive["rows"]}
+    def usage(sample):
+        return {r["id"]: r["usage"] for r in sample["rows"]}
+    old, new = usage(previous), usage(archive)
+    def counts(row):
+        return dict(total=row["input_tokens"]+row["output_tokens"],
+                    uncached=row["input_tokens"]-row["cached_input_tokens"],
+                    output=row["output_tokens"])
     routes = []
     for case in cases:
         key = case['id']
         pred = predictions[key]
-        routes.append(dict(id=key, prompt=case["prompt"], tokens=tokens[key],
+        routes.append(dict(id=key, prompt=case["prompt"], tokens=counts(new[key])["total"],
+                           baseline=counts(old[key]), current=counts(new[key]),
+                           previousErrors={k:initial[key][k] for k in audit.FIELDS if initial[key][k] != case[k]},
                            errors=[k for k in audit.FIELDS if pred[k] != case[k]],
                            expected={k:case[k] for k in audit.FIELDS if pred[k] != case[k]}, **pred))
     tasks = []

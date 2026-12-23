@@ -61,7 +61,7 @@ class MeasurementTests(unittest.TestCase):
     def test_published_numbers_match_model_outputs(self):
         readme = (report.ROOT / "README.md").read_text()
         page = (report.ROOT / "index.html").read_text()
-        for run in (self.data["after"], report.read(report.REFRESH)["astra"]):
+        for run in report.read(report.RESTORED).values():
             predictions, usage, exact = report.summarize(run, self.cases)
             primary = sum(predictions[c["id"]]["primary"] == c["primary"] for c in self.cases)
             for count in (exact, primary):
@@ -71,6 +71,21 @@ class MeasurementTests(unittest.TestCase):
                 self.assertIn(f'{usage["gross"]:,}', text)
         self.assertIn('id="benchmark"', page)
         self.assertNotIn('class="hero-copy" data-reveal', page)
+
+    def test_previous_measurements_match_historical_report(self):
+        history = report.REFRESH.with_name("2026-12-23-refresh.md").read_text()
+        for sample in (self.data["after"], report.read(report.REFRESH)["astra"]):
+            preds, tokens, exact = report.summarize(sample, self.cases)
+            primary = sum(preds[c["id"]]["primary"] == c["primary"] for c in self.cases)
+            self.assertIn(f'| {primary}/105 | {exact}/105 | {tokens["gross"]:,} | {tokens["uncached_input"]:,} |', history)
+
+    def test_zero_token_placeholder_is_rejected(self):
+        for key in ("input_tokens","output_tokens"):
+            data = deepcopy(self.data["after"])
+            data["rows"][0]["usage"] = dict(input_tokens=42, output_tokens=42, cached_input_tokens=0)
+            data["rows"][0]["usage"][key] = 0
+            with self.assertRaises(ValueError):
+                report.validate(data, self.cases)
 
     def test_refresh_passes_unchanged_gates(self):
         data = report.read(report.REFRESH)

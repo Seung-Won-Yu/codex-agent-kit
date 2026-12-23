@@ -14,6 +14,7 @@ import audit_routing as audit
 
 ARCHIVE = ROOT / "docs/evaluations/routing-final.json"
 REFRESH = ARCHIVE.with_name("refresh-2026-12-23.json")
+RESTORED = ARCHIVE.with_name("routing-restored.json")
 TOKENS = {"input_tokens", "output_tokens", "cached_input_tokens",
           "cache_write_input_tokens", "reasoning_output_tokens"}
 
@@ -32,8 +33,12 @@ def validate(sample, cases):
     expected = hashlib.sha256(audit.CASES_FILE.read_bytes()).hexdigest()
     if info["cases_sha256"] != expected or info["count"] != len(cases):
         raise ValueError("corpus changed or partial run")
+    validate_rows(sample["rows"], cases)
+
+
+def validate_rows(rows, cases):
+    """Check live batches and archived results with the same rules."""
     ids = {case["id"] for case in cases}
-    rows = sample["rows"]
     if len(rows) != len(ids) or {r["id"] for r in rows} != ids:
         raise ValueError("missing, duplicate or unknown IDs")
     schema = read(audit.SCHEMA_FILE)["properties"]
@@ -55,6 +60,7 @@ def validate(sample, cases):
                 raise ValueError(f"{row['id']}: invalid {key}")
         if (not {"input_tokens", "output_tokens", "cached_input_tokens"} <= set(usage) <= TOKENS
                 or any(type(n) is not int or n < 0 for n in usage.values())
+                or usage["input_tokens"] == 0 or usage["output_tokens"] == 0
                 or usage["cached_input_tokens"] > usage["input_tokens"]
                 or usage.get("reasoning_output_tokens", 0) > usage["output_tokens"]):
             raise ValueError(f"{row['id']}: invalid usage")

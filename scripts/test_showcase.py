@@ -62,12 +62,20 @@ class ShowcaseTests(unittest.TestCase):
         rows = self.data["routes"]
         self.assertEqual(len({r["id"] for r in rows}), 105)
         cases = report.audit.load_cases()
-        preds, tokens, exact = report.summarize(report.read(report.REFRESH)["astra"], cases)
+        archive = report.read(report.RESTORED)
+        preds, tokens, exact = report.summarize(archive["after"], cases)
+        old, previous, _ = report.summarize(archive["before"], cases)
+        self.assertEqual(sum(r["baseline"]["total"] for r in rows), previous["gross"])
+        for name, totals in [("baseline", previous), ("current", tokens)]:
+            self.assertEqual(sum(r[name]["uncached"] for r in rows), totals["uncached_input"])
+            self.assertEqual(sum(r[name]["output"] for r in rows), totals["output_tokens"])
         self.assertEqual(sum(r["tokens"] for r in rows), tokens["gross"])
         self.assertEqual(sum(not r["errors"] for r in rows), exact)
         for row, case in zip(rows, cases):
             self.assertEqual(row["id"], case["id"])
             errors = {k:case[k] for k in report.audit.FIELDS if preds[row["id"]][k] != case[k]}
+            self.assertEqual(row["current"]["total"],row["tokens"])
+            self.assertEqual(row["previousErrors"],{k:old[row["id"]][k] for k in report.audit.FIELDS if old[row["id"]][k] != case[k]})
             self.assertEqual(row["errors"], list(errors))
             self.assertEqual(row["expected"], errors)
         by_id = {r["id"]: r for r in rows}

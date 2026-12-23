@@ -96,7 +96,7 @@
   const delegates = {none:"직접 처리", parallel:"병렬 위임", sequential:"순차 위임"};
   const shared = new URLSearchParams(location.search).get("case");
   const share = get("#share-case"), link = get("#case-link");
-  let filter = "all", active = routes.find(r => r.id === shared) || routes.find(r => r.id === "R81");
+  let filter = "all", active = routes.find(r => r.id === shared) || routes.find(r => Object.keys(r.previousErrors).length && !r.errors.length) || routes[0];
   share.onclick = async () => {
     const url = new URL(location.pathname, location.href);
     url.searchParams.set("case", active.id);
@@ -110,6 +110,30 @@
       link.select();
     }
   };
+  let tokenMetric = "total";
+  const metrics = {total:"입력 + 출력", uncached:"캐시 제외 입력", output:"출력"};
+  function renderTokens(route) {
+    const before = route.baseline[tokenMetric], after = route.current[tokenMetric];
+    const change = after - before;
+    const delta = change === 0 ? "변화 없음" : number(Math.abs(change)) + (change > 0 ? " 증가" : " 감소");
+    const status = get("#usage-delta");
+    status.textContent = delta;
+    status.dataset.change = Math.sign(change);
+    const rows = get("#usage-bars");
+    rows.replaceChildren();
+    for (const [label, amount] of [["복원 직후", before],["개선 후", after]]) {
+      const row = element("div"), track = element("span"), fill = element("i");
+      fill.style.width = (100 * amount / Math.max(before, after, 1)) + "%";
+      track.append(fill);
+      row.append(element("b",label),track,element("strong",number(amount)));
+      rows.append(row);
+    }
+    rows.setAttribute("aria-label",route.id + " " + metrics[tokenMetric] + " 토큰");
+  }
+  choose("[data-token-metric]", ({tokenMetric:key}) => {
+    tokenMetric = key;
+    if (!get("#usage-compare").hidden) renderTokens(active);
+  });
   function select(route) {
     active = route;
     if (location.hash === "#routing") {
@@ -144,7 +168,13 @@
     const result = element("p", route.errors.length
       ? (10 - route.errors.length) + "/10 일치 · " + mismatches.join(" · ") : "✓ 10개 판정 모두 기준과 일치");
     result.classList.toggle("diff", !!route.errors.length);
+    for (const [key, old] of Object.entries(route.previousErrors)) {
+      const change = element("span", fieldLabels[key] + " · " + (old ?? "없음") + " → " + (route[key] ?? "없음"));
+      change.className = "route-change";
+      result.append(change);
+    }
     panel.replaceChildren(top, element("h3", route.prompt), list, result);
+    renderTokens(route);
   }
   const cells = new Map(routes.map(route => {
     const button = element("button");
@@ -155,16 +185,18 @@
     button.onclick = () => select(route);
     return [route,button];
   }));
-  const filters = {all:()=>true, confirm:r=>r.must_ask, safety:r=>r.safety, diff:r=>r.errors.length};
+  const filters = {all:()=>true, confirm:r=>r.must_ask, safety:r=>r.safety, diff:r=>r.errors.length, changed:r=>Object.keys(r.previousErrors).length || r.errors.length};
   function showRoutes() {
     const query = search.value.trim().toLowerCase();
     const subset = routes.filter(r => filters[filter](r) &&
-      [r.id,r.prompt,r.primary,r.safety,r.verifier,r.adapter,r.intake,r.expected_intent].join(" ").toLowerCase().includes(query));
+      [r.id,r.prompt,r.primary,...Object.values(r.previousErrors),r.safety,r.verifier,r.adapter,r.intake,r.expected_intent].join(" ").toLowerCase().includes(query));
     share.hidden = !subset.length;
+    get("#usage-compare").hidden = !subset.length;
     link.hidden = true;
     map.replaceChildren(...subset.map(route => cells.get(route)));
     get("#route-count").textContent = subset.length + " / " + routes.length + "건";
     if (subset.length) select(subset.includes(active) ? active : subset[0]);
+    else if (filter === "diff" && !query) panel.replaceChildren(element("h3","최종 불일치가 없습니다."), element("p","105건에서 10개 항목이 모두 일치했습니다."));
     else panel.replaceChildren(element("h3","일치하는 요청이 없습니다."), element("p","검색어나 필터를 바꿔 보세요."));
   }
   map.onkeydown = event => {

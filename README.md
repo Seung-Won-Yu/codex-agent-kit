@@ -49,9 +49,16 @@ python3 scripts/install-specialists.py --apply --group backend database
 
 ## 검증 결과
 
-기존 모델 실측에서 Astra가 한국어 요청 **105/105**건의 담당을 맞혔고, **104/105**건에서 10개 판정이 모두 일치했습니다. 두 모델이 각각 10개 과제를 수행한 별도 실험에서는 **20/20**건에서 예상 스킬을 읽었습니다.
+공개 키트를 복원해 **GPT-6.3 Astra xhigh**로 같은 한국어 요청 105건을 개선 전후에 각각 분류했습니다. 권한·안전 판단 오류와 불필요한 질문·위임은 두 실행 모두 0건이었습니다.
 
-분류 토큰은 이전 1,649,942개에서 1,715,309개로 3.96% 늘었습니다. [측정 조건과 한계](docs/evaluations/2026-12-23-refresh.md) · [실무 결과물 10건](docs/evaluations/2026-12-22-work.md)
+| 항목 | 복원 직후 | 개선 후 |
+|---|---:|---:|
+| 담당 스킬 일치 | 104/105 | 105/105 |
+| 한 요청의 10개 판정 모두 일치 | 104/105 | 105/105 |
+| 총 토큰 | 1,651,657 | 1,647,424 |
+| 캐시 제외 입력 | 1,220,331 | 511,651 |
+
+분류 토큰은 **0.26% 감소**했습니다. 캐시 적중량에 따라 비용은 달라집니다. [요청별 전후 비교](https://seung-won-yu.github.io/codex-agent-kit/?case=R61#routing) · [재현 방법과 한계](docs/evaluations/2026-12-23-restored.md) · [이전 Astra·Sol 스킬 읽기 20건](docs/evaluations/2026-12-23-refresh.md) · [실무 과제 10건](docs/evaluations/2026-12-22-work.md)
 
 <details>
 <summary>모델 호출 없이 검사하기</summary>
@@ -61,7 +68,7 @@ Python 3와 PyYAML이 필요합니다.
 ```bash
 python3 -B scripts/validate-skills.py --root . --static
 python3 -B -m unittest discover -s scripts -p 'test_*.py'
-python3 -B scripts/compare_routing.py --refresh
+python3 -B scripts/compare_routing.py --archive docs/evaluations/routing-restored.json
 ```
 
 </details>
