@@ -12,7 +12,7 @@
   ];
   const mission = get("#mission-route");
   const deck = get(".pass-stack");
-  const cards = [...deck.querySelectorAll(".pass")];
+  const cards = [...deck.querySelectorAll(".crew-pass")];
   let swipe, dragged = false;
   deck.onpointerdown = e => {
     if (e.button !== 0 || !e.isPrimary) return;

@@ -95,6 +95,19 @@ class ShowcaseTests(unittest.TestCase):
                 self.assertGreater(sample[profile]["tokens"], 0)
                 self.assertEqual(sample[profile]["reads"], [name])
 
+    def test_all_model_requests_have_a_catalog_entry(self):
+        import re
+        page = Links()
+        page.feed((ROOT / "index.html").read_text())
+        names = re.findall(r'name: "([^"]+)"', (ROOT / "assets/skills.js").read_text())
+        self.assertEqual(len(self.data["probes"]), 10)
+        self.assertEqual(sum(name in self.data["probes"] for name in names), 10)
+        self.assertTrue(set(self.data["probes"]) <= set(names))
+        self.assertTrue({"prev-probe", "next-probe", "probe-position",
+                         "prev-slip", "next-slip", "slip-position", "swap-disk"} <= set(page.ids))
+        self.assertTrue({"assets/card-file.webp", "assets/kit-full.webp",
+                         "assets/kit-base.webp", "assets/folio.css"} <= page.assets)
+
     def test_order_index_on_synthetic_data(self):
         report = json.loads((ROOT / "docs/evaluations/refresh-2026-12-23.json").read_text())
         sql = "CREATE INDEX idx_orders_feed ON orders (customer_id, created_at DESC, id DESC);"

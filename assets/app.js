@@ -273,6 +273,7 @@ function activateDemo(key) {
     if (valueNode) valueNode.textContent = value;
     slot.classList.toggle("is-active", isActive);
   });
+  playPrint(productStage.querySelector(".stage-body"));
   runDemoTimeline();
 }
 
@@ -296,6 +297,7 @@ if (productStage && "IntersectionObserver" in window) {
   );
   demoObserver.observe(productStage);
 } else if (productStage) {
+  playPrint(productStage.querySelector(".stage-body"));
   runDemoTimeline();
 }
 
@@ -573,6 +575,16 @@ document.querySelectorAll("[data-copy-target]").forEach((button) => {
 });
 
 
+// Only the new print moves. Cancelling an interrupted feed never postpones the next action.
+function playPrint(sheet) {
+  sheet.getAnimations().forEach(animation => animation.cancel());
+  if (!reduceMotion.matches) sheet.animate([
+    {transform:"translateY(-12px)",clipPath:"inset(0 0 24%)"},
+    {transform:"translateY(0)",clipPath:"inset(0 0 0)"}
+  ], {duration:270,easing:"cubic-bezier(.2,.75,.25,1)"});
+}
+
+const disk = document.querySelector("#swap-disk");
 const installModes = document.querySelectorAll("[data-install-mode]");
 const installCode = document.querySelector("#installCommand");
 const fullCommand = installCode.textContent;
@@ -580,6 +592,8 @@ const checkCode = document.querySelector("#verifyCommand");
 const fullCheck = checkCode.textContent;
 installModes.forEach(button => button.addEventListener("click", () => {
   const full = button.dataset.installMode === "full";
+  disk.classList.toggle("basic", !full);
+  disk.setAttribute("aria-label", full ? "기본 설치 디스크로 교체" : "전체 복원 디스크로 교체");
   installModes.forEach(item => item.setAttribute("aria-pressed", String(item === button)));
   installCode.textContent = full ? fullCommand : fullCommand.replace("python3.11 -B scripts/restore.py", "./scripts/install.sh");
   checkCode.textContent = full ? fullCheck : 'python3 -B "$HOME/.codex/scripts/validate-skills.py" --static';
@@ -594,3 +608,18 @@ installModes.forEach(button => button.addEventListener("click", () => {
     item.classList.remove("is-copied");
   });
 }));
+disk.onclick = () => Array.from(installModes).find(button => button.getAttribute("aria-pressed") === "false").click();
+
+// Sections remain fully usable if scroll animation or IntersectionObserver is unavailable.
+if ("IntersectionObserver" in window) {
+  const arrivals = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      arrivals.unobserve(entry.target);
+      entry.target.classList.remove("pending");
+      entry.target.classList.add("arrived");
+    }
+  }, {threshold:.15});
+  document.querySelector(".meters").classList.add("pending");
+  for (const item of document.querySelectorAll(".verdict-mark,.pass-stack,.meters,.draw-skill,#swap-disk,.benchmark h2 em")) arrivals.observe(item);
+}

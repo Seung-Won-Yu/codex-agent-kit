@@ -1,55 +1,71 @@
-/* Profile comparison. Keep the measurements legible in either theme. */
+/* Both profiles use the same calibrated scale. */
 #models {
-  --mint:#acffda; --apricot:#ffb494; --rule:#494657;
-  background:radial-gradient(ellipse at 93% 0%,#122881,transparent 49%),#101223;
-  border-radius:32px; padding:clamp(28px,4vw,68px); color:#faf8ff; word-break:keep-all;
+  --ink:#171510; --rule:#17151065; --signal:#171510; --accent:#102c91;
+  background:#ffcf4c; color:var(--ink); word-break:keep-all;
+  box-shadow:0 0 0 100vmax #ffcf4c; clip-path:inset(0 -100vmax);
+  padding:clamp(44px,5vw,80px) 0; margin-top:0; scroll-margin-top:var(--mast);
 }
-#models .duo-label { color:#c7d5ff; font:700 13px/1.45 var(--mono); letter-spacing:.02em; margin:0 0 12px }
+#models .duo-label { font:650 14px/1.45 var(--mono); margin:0 0 12px }
 .duo-head,.duo-grid { display:grid; grid-template-columns:1.12fr 1fr; align-items:center; gap:5% }
-#model-title { font:830 clamp(48px,7vw,116px)/1 var(--display); letter-spacing:-.065em; margin:0 }
-#model-title i { font-style:normal; color:var(--mint) }
-#models .section-note { color:#ece9fc; max-width:none; margin:18px 0 0; line-height:1.65; font-size:clamp(15px,1.2vw,19px) }
-#signal-lines { width:100%; overflow:visible }
-#signal-lines path { stroke-width:1.25; opacity:.83 }
-#signal-lines path:nth-child(4n) { stroke-dasharray:9 91; stroke-width:3; animation:transfer 1.12s cubic-bezier(.22,.62,.38,1) both }
-@keyframes transfer { from {stroke-dashoffset:9} to {stroke-dashoffset:-100} }
-.duo-controls { display:grid; grid-template-columns:repeat(6,1fr); margin:clamp(24px,3vw,50px) 0 0; gap:6px }
-.duo-controls button,#models [data-copy-target] {
-  background:#283050; color:#f5f2ff; font-size:16px; line-height:1.25; font-weight:700;
-  min-height:48px; border:0; border-radius:12px; padding:10px 6px;
-  transition:background .16s,color .16s; cursor:pointer
+#model-title { font:850 clamp(48px,7.1vw,118px)/1 var(--display); letter-spacing:-.06em; margin:0 }
+#model-title i { font-style:normal; color:#203bbd }
+#models .section-note { color:inherit; max-width:31em; margin:16px 0 0; line-height:1.6; font-size:clamp(15px,1.25vw,19px) }
+.meters {
+  display:grid; grid-template-columns:1fr 1fr; gap:3%; width:min(100%,540px);
+  margin:0 auto; padding:4%; border:1px solid #171512; border-radius:14px;
+  background:#292925; box-shadow:inset 0 2px 1px #ffffff52,0 6px #111,0 13px 12px #6d400f4f;
 }
-.duo-controls button:hover { background:#424f7a }
-.duo-controls button[aria-pressed=true],#models [data-copy-target] { color:#14121e; background:var(--mint) }
-#models :focus-visible { outline:3px solid var(--apricot); outline-offset:2px }
+.gauge {
+  position:relative; aspect-ratio:1.86; container-type:inline-size; color:#231d13;
+  background:#fff7de; border-radius:5px; overflow:hidden;
+  box-shadow:inset 0 5px 8px #69381242,0 0 0 3px #0f100d,0 3px 1px 2px #ffffff40;
+}
+.gauge svg { width:100% }
+.gauge::before { content:""; position:absolute; width:1.2%; left:49.4%; height:82%; bottom:2%; background:#d0330c; transform-origin:50% 100%; transform:rotate(var(--needle)); box-shadow:1px 1px 3px #49150038 }
+.gauge::after { content:""; position:absolute; left:44%; bottom:-7%; width:12%; aspect-ratio:1; border-radius:50%; background:#151511 }
+.gauge b,.gauge span { position:absolute; left:50%; translate:-50% 0; font:820 8.5cqw/1 var(--display); top:34%; background:#fff7de; padding:0 2% }
+.gauge span { top:58%; font:650 7.2cqw/1.18 var(--mono); color:#fff7de; background:#23231f; letter-spacing:.025em }
+.gauge small { position:absolute; top:61%; left:10%; font:640 5.5cqw/1 var(--mono) }
+.gauge small:last-child { left:auto; right:8% }
+@media(prefers-reduced-motion:no-preference) {
+  .gauge::before { transition:transform .58s cubic-bezier(.24,1.45,.36,1) }
+  .meters.pending .gauge::before { transform:rotate(-60deg) }
+}
+.duo-controls { display:grid; grid-template-columns:repeat(6,1fr); margin:clamp(30px,3vw,50px) 0 0; gap:7px }
+.duo-controls button,#models [data-copy-target] {
+  background:#fffbee; color:#171510; font-size:16px; font-weight:680;
+  min-height:46px; border:1px solid #171510; border-radius:5px; padding:10px 6px;
+  box-shadow:0 4px #171510; cursor:pointer
+}
+.duo-controls button:hover { background:#ffeab1 }
+.duo-controls button[aria-pressed=true] { color:white; background:#181713; transform:translateY(3px); box-shadow:0 1px #171510 }
+#models :focus-visible { outline:3px solid #1339a4; outline-offset:4px }
+#models [data-copy-target] { background:#ffcf4c; box-shadow:none }
 .duo-grid { align-items:start; padding:36px 0 20px; grid-template-columns:minmax(0,1.12fr) minmax(0,1fr) }
 .duo-test blockquote { font-size:clamp(20px,1.72vw,30px); line-height:1.45; letter-spacing:-.035em; font-weight:690; margin:0 0 22px; min-height:4.35em; overflow-wrap:anywhere }
 #probe-result > div { display:grid; grid-template-columns:60px 1fr auto; align-items:center; gap:12px; padding:14px 0; border-top:1px solid var(--rule) }
-#probe-result b { font:750 21px/1 var(--display); color:var(--mint) }
-#probe-result div+div b { color:var(--apricot) }
+#probe-result b { font:750 21px/1 var(--display); color:var(--ink) }
+#probe-result div+div b { color:#183bbc }
 #models code,#group-list b { background:none; color:inherit; font:600 clamp(13px,1vw,16px)/1.4 var(--mono); overflow-wrap:anywhere; padding:0 }
 #probe-result span { font-size:14px; font-variant-numeric:tabular-nums }
-#models .duo-test p:last-child,#models .duo-footer { margin:12px 0 0; color:#cac7d9; font-size:14px; line-height:1.6 }
+#models .duo-test p:last-child,#models .duo-footer { margin:12px 0 0; color:#413621; font-size:14px; line-height:1.6 }
 #models a { color:inherit; text-underline-offset:3px }
 #models .duo-test a { white-space:nowrap }
-#group-list { min-height:340px }
-#group-list a { position:relative; padding:10px 28px 10px 0; display:grid; gap:3px; text-decoration:none; border-top:1px solid var(--rule) }
+#group-list { min-height:302px }
+#group-list :is(a,button) { position:relative; padding:10px 28px 10px 0; display:grid; gap:3px; text-decoration:none; border-top:1px solid var(--rule) }
 #group-list a::after { content:"↗"; position:absolute; right:4px; top:calc(50% - 12px); font-size:20px }
-#group-list a.sampled b,#group-list a:hover { color:var(--mint) }
-#group-list span { font-size:14px; line-height:1.35; color:#cbc8dd }
-.duo-install { display:flex; align-items:center; gap:18px; justify-content:space-between; padding:10px 10px 10px 22px; background:#08080f; border-radius:14px }
+#group-list :is(.sampled b,a:hover,button:hover) { color:var(--accent) }
+#group-list span { font-size:14px; line-height:1.35; color:#413621 }
+.duo-install { display:flex; align-items:center; gap:18px; justify-content:space-between; padding:10px 10px 10px 22px; background:#191816; color:white; border-radius:5px }
 #models [data-copy-target] { min-width:76px; border-radius:9px; min-height:44px; font-size:14px }
-#models [data-copy-target]:hover { background:#e1ffed }
+#models [data-copy-target]:hover { background:#fff }
 @media(max-width:960px) {
-  #models { border-radius:22px }
   .duo-grid { grid-template-columns:100%; gap:28px; padding-block:26px }
   #group-list,.duo-test blockquote { min-height:0 }
   .duo-controls { grid-template-columns:repeat(3,1fr) }
   .duo-head { grid-template-columns:1.6fr 1fr }
 }
 @media(max-width:620px) {
-  #models { padding:24px 17px; border-radius:18px }
-  #signal-lines { display:none }
   #model-title { font-size:clamp(40px,12vw,66px) }
   .duo-head { display:block }
   .duo-controls button { font-size:14px; min-height:44px; padding:8px 1px }
@@ -59,6 +75,14 @@
   #models [data-copy-target] { min-width:56px }
   #models .duo-label { font-size:12px }
 }
-@media(prefers-reduced-motion:reduce) {
-  #signal-lines path:nth-child(4n) { animation:none; stroke-dasharray:none; stroke-width:1.25 }
+
+.instrument { width:min(100%,490px); margin:auto }
+.dial-keys { display:flex; align-items:center; justify-content:center; gap:18px; margin-top:17px; font:680 14px var(--mono) }
+.dial-keys button { padding:0; min-height:36px; width:55px; border:1px solid; border-radius:5px; font-size:20px; cursor:pointer; color:var(--ink); background:transparent }
+.dial-keys button:hover { background:#ffedb9 }
+.dial-keys button:active { translate:0 2px }
+#group-list button { width:100%; color:inherit; text-align:left; cursor:pointer; background:none; border:0; border-top:1px solid var(--rule) }
+#group-list button[aria-pressed=true]::after { content:"✓"; position:absolute; right:4px; top:10px }
+@media(max-width:960px) {
+  .duo-links { border-top:1px dashed var(--rule); padding-top:20px }
 }

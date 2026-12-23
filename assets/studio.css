@@ -297,20 +297,20 @@ body { background:var(--white); font-family:PressSans,-apple-system,BlinkMacSyst
 }
 .pass-stack:active { cursor:grabbing }
 .pass-stack:focus-visible { outline:3px solid white; outline-offset:8px }
-.pass {
+.crew-pass {
   position:absolute; inset:0; background:#ffca4a; color:#161510; padding:5cqw;
   border-radius:4cqw; text-align:left; display:flex; flex-direction:column; pointer-events:none;
   box-shadow:0 .4cqw 0 #0003,0 1.2cqw 3cqw #00134b4a;
 }
-.pass:nth-child(2) { background:#ff8e79 }
-.pass:nth-child(3) { background:#b1f89f }
-.pass[data-place="0"] { z-index:3 }
-.pass[data-place="1"] { transform:rotate(8deg) translateX(6%); z-index:2 }
-.pass[data-place="2"] { transform:rotate(-10deg) translateX(-6%); z-index:1 }
-.pass:before { content:""; position:absolute; width:15%; height:3.2%; top:5.3%; left:42.5%; background:#1e2d71; box-shadow:inset 0 .8cqw 1.5cqw #080411ad; border-radius:1.5cqw }
-.pass .stub { font-size:3.5cqw }
-.pass img { display:block; width:100%; height:49cqw; object-fit:contain; filter:drop-shadow(1.3cqw 2cqw 1cqw #482a132b); margin:-.8cqw 0 }
-.pass strong { font:860 16cqw/.96 var(--display); letter-spacing:-.06em }
+.crew-pass:nth-child(2) { background:#ff8e79 }
+.crew-pass:nth-child(3) { background:#b1f89f }
+.crew-pass[data-place="0"] { z-index:3 }
+.crew-pass[data-place="1"] { transform:rotate(8deg) translateX(6%); z-index:2 }
+.crew-pass[data-place="2"] { transform:rotate(-10deg) translateX(-6%); z-index:1 }
+.crew-pass:before { content:""; position:absolute; width:15%; height:3.2%; top:5.3%; left:42.5%; background:#1e2d71; box-shadow:inset 0 .8cqw 1.5cqw #080411ad; border-radius:1.5cqw }
+.crew-pass .stub { font-size:3.5cqw }
+.crew-pass img { display:block; width:100%; height:49cqw; object-fit:contain; filter:drop-shadow(1.3cqw 2cqw 1cqw #482a132b); margin:-.8cqw 0 }
+.crew-pass strong { font:860 16cqw/.96 var(--display); letter-spacing:-.06em }
 .serial { display:flex; align-items:center; justify-content:space-between; border-top:1.5px dashed; margin-top:auto; padding-top:2.4cqw; font:680 3cqw/1.2 var(--mono); letter-spacing:.025em }
 .serial i { width:35%; height:1.3em; background:repeating-linear-gradient(90deg,currentColor 0 2px,transparent 2px 4px,currentColor 4px 5px,transparent 5px 6px,currentColor 6px 10px,transparent 10px 13px) }
 .passes > span { font-size:15px; font-weight:660 }
@@ -336,8 +336,8 @@ body { background:var(--white); font-family:PressSans,-apple-system,BlinkMacSyst
   #agents .team-file h3 { font-size:clamp(29px,8vw,38px) }
 }
 @media(prefers-reduced-motion:no-preference) {
-  .pass img { transition:transform .35s var(--ease-premium) }
-  .pass-stack:hover .pass[data-place="0"] img { transform:translateY(-3%) rotate(-6deg) }
+  .crew-pass img { transition:transform .35s var(--ease-premium) }
+  .pass-stack:hover .crew-pass[data-place="0"] img { transform:translateY(-3%) rotate(-6deg) }
 }
 #hero-title .comma { margin-left:.04em }
 .skill-print { padding:0; min-height:32px; text-align:left; font:inherit; letter-spacing:inherit; overflow-wrap:anywhere; color:inherit; background:none; border:0; cursor:pointer }

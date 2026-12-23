@@ -134,7 +134,17 @@
     tokenMetric = key;
     if (!get("#usage-compare").hidden) renderTokens(active);
   });
+  let visibleRoutes = [];
+  function turnSlip(direction) {
+    if (visibleRoutes.length < 2) return;
+    const index = visibleRoutes.indexOf(active);
+    select(visibleRoutes[(index + direction + visibleRoutes.length) % visibleRoutes.length]);
+  }
+  get("#prev-slip").onclick = () => turnSlip(-1);
+  get("#next-slip").onclick = () => turnSlip(1);
   function select(route) {
+    if (active !== route) playPrint(panel);
+    get("#slip-position").textContent = (visibleRoutes.indexOf(route)+1)+" / "+visibleRoutes.length;
     active = route;
     if (location.hash === "#routing") {
       const url = new URL(location.href);
@@ -190,6 +200,8 @@
     const query = search.value.trim().toLowerCase();
     const subset = routes.filter(r => filters[filter](r) &&
       [r.id,r.prompt,r.primary,...Object.values(r.previousErrors),r.safety,r.verifier,r.adapter,r.intake,r.expected_intent].join(" ").toLowerCase().includes(query));
+    visibleRoutes = subset;
+    get(".slip-nav").hidden = subset.length < 2;
     share.hidden = !subset.length;
     get("#usage-compare").hidden = !subset.length;
     link.hidden = true;

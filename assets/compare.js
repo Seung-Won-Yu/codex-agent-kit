@@ -166,10 +166,10 @@
   function endReplay(){
     clearTimeout(timer);
     if(replay){
+      replay=null;
       modes.forEach(b=>b.disabled=false);
       mode(bench.dataset.mode);
     }
-    replay=null;
     run.textContent="▶ 8초 동시 검증";
     pair.classList.remove("checking");
   }
@@ -258,6 +258,8 @@
     key=example;
     const item=examples[key];
     bench.dataset.test=key;
+    $("#job-code").textContent = {festival:"01",review:"01B",inbox:"02",layout:"03"}[key];
+    playPrint($(".brief"));
     tabs.forEach(b=>b.setAttribute("aria-pressed",b.dataset.example===key));
     for(const [target,property] of Object.entries({request:"title","try-it":"tip",credit:"credit",observation:"finding",tradeoff:"detail","original-request":"brief",protocol:"protocol"}))
       $("#"+target).textContent=item[property];
