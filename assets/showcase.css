@@ -8,7 +8,7 @@ main { overflow: clip; }
 .product-stage { margin-top:85px; }
 .route-art { position: relative; }
 html .orbit .route-art.rendered { background-image: none; }
-#knot { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; }
+#knot { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y pinch-zoom; cursor: grab; }
 .route-art:not(.rendered) #knot { pointer-events:none; }
 #knot:active { cursor: grabbing; }
 .route-art:not(.rendered) .orbit-controls { display: none; }

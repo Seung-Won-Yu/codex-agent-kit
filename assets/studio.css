@@ -18,7 +18,7 @@ body { background:var(--white); font-family:PressSans,-apple-system,BlinkMacSyst
 .sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap }
 .topbar .brand { font:790 23px/1 var(--display); letter-spacing:-.048em; gap:8px; white-space:nowrap }
 .topbar .brand-mark { width:31px; transform:rotate(-9deg) }
-.topbar .brand:hover .brand-mark { transform:rotate(0deg) translateY(-2px) }
+@media (hover:hover) and (pointer:fine) { .topbar .brand:hover .brand-mark { transform:rotate(0deg) translateY(-2px) } }
 .brand-mark svg { width:100% }
 .topnav a { font-weight:660 }
 .at-cover .topbar,.flight {
@@ -61,8 +61,10 @@ body { background:var(--white); font-family:PressSans,-apple-system,BlinkMacSyst
   transition:background .18s,transform .2s;
 }
 .launch svg { height:23px; width:23px; rotate:45deg; transition:translate .25s }
-.studio .launch:hover:hover { background:#1133be; transform:translateY(-2px) }
-.launch:hover svg { translate:3px 3px }
+@media (hover:hover) and (pointer:fine) {
+  .studio .launch:hover { background:#1133be; transform:translateY(-2px) }
+  .studio .launch:hover svg { translate:3px 3px }
+}
 #start-tour { display:inline-flex; align-items:center; gap:6px; min-height:44px; font-size:16px; font-weight:700; letter-spacing:-.035em }
 #start-tour span { font:600 19px var(--display) }
 #start-tour:hover,#tour-copy-button:hover { text-decoration:underline; text-underline-offset:4px }
@@ -90,7 +92,7 @@ body { background:var(--white); font-family:PressSans,-apple-system,BlinkMacSyst
   content:""; position:absolute; width:1.15cqw; height:1.15cqw; border-radius:50%; top:-3.9cqw; left:0; background:#0006;
 }
 .pad button[aria-pressed=true]:after { background:#ef3605; box-shadow:0 0 .9cqw #ff580a }
-.pad button:hover { background:#fff2 }
+@media (hover:hover) and (pointer:fine) { .pad button:hover { background:#fff2 } }
 .pad button:active { box-shadow:inset 0 1.3cqw 2cqw #110c0360; background:#0001 }
 .studio :focus-visible { outline:3px solid #10279b; outline-offset:4px }
 .feed { position:absolute; top:42.05%; left:15.8%; width:68.4%; filter:drop-shadow(.3cqw 1cqw .54cqw #4b230c33) drop-shadow(2.5cqw 4cqw 2cqw #50160347) }
@@ -127,7 +129,7 @@ body { background:var(--white); font-family:PressSans,-apple-system,BlinkMacSyst
 @media(prefers-reduced-motion:no-preference) {
   .pull-note svg { animation:invite 2.8s 2 both }
   @keyframes invite { 0%,50%,100% { translate:0 } 65% { translate:-1cqw 1cqw } }
-  .pad button:hover:after { scale:1.4 }
+  @media (hover:hover) and (pointer:fine) { .pad button:hover:after { scale:1.4 } }
 }
 .numbers { padding-inline:var(--edge); display:grid; grid-template-columns:repeat(4,1fr); background:var(--electric); color:#fff }
 .numbers a { position:relative; display:flex; justify-content:center; align-items:baseline; gap:12px; padding:31px 6px; color:white }
@@ -135,10 +137,10 @@ body { background:var(--white); font-family:PressSans,-apple-system,BlinkMacSyst
 .numbers b { font:760 clamp(34px,3.35vw,58px)/1 var(--display); letter-spacing:-.048em; transition:translate .2s }
 .numbers small { font-size:.63em; font-weight:630 }
 .numbers span { font-size:clamp(14px,1.15vw,18px); font-weight:620; letter-spacing:-.03em }
-.numbers a:hover b { translate:0 -5px }
+@media (hover:hover) and (pointer:fine) { .numbers a:hover b { translate:0 -5px } }
 .numbers a:focus-visible { outline:2px solid white; outline-offset:-5px }
 .numbers a::after { content:"↗"; font:500 16px/1 var(--display); align-self:center; transition:transform .2s }
-.numbers a:hover::after { transform:translate(3px,-3px) }
+@media (hover:hover) and (pointer:fine) { .numbers a:hover::after { transform:translate(3px,-3px) } }
 .role-brief>div { display:flex; align-items:center; justify-content:space-between }
 .section-index { display:flex; align-items:center; gap:12px; font:700 13px/1 var(--mono); letter-spacing:.06em; color:var(--accent); margin:0 0 24px }
 .section-index::after { content:""; height:1px; flex:1; background:var(--line); margin-left:6px }
@@ -311,7 +313,7 @@ body { background:var(--white); font-family:PressSans,-apple-system,BlinkMacSyst
 }
 @media(prefers-reduced-motion:no-preference) {
   .crew-pass img { transition:transform .35s var(--ease-premium) }
-  .pass-stack:hover .crew-pass[data-place="0"] img { transform:translateY(-3%) rotate(-6deg) }
+  @media (hover:hover) and (pointer:fine) { .pass-stack:hover .crew-pass[data-place="0"] img { transform:translateY(-3%) rotate(-6deg) } }
 }
 #hero-title .comma { margin-left:.04em }
 .skill-print { padding:0; min-height:32px; text-align:left; font:inherit; letter-spacing:inherit; overflow-wrap:anywhere; color:inherit; background:none; border:0; cursor:pointer }

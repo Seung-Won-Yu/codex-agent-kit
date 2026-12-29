@@ -70,7 +70,11 @@
 .pull::after,.pull i { content:""; position:absolute; left:var(--cut); transform:translateX(-50%); background:#b6ff51; pointer-events:none; }
 .pull::after { inset-block:0; width:3px; box-shadow:0 0 10px #0004; }
 .pull i { display:grid; place-items:center; top:calc(46% - 24px); z-index:1; width:50px; height:50px; border-radius:50%; font:600 24px var(--display); color:#161616; box-shadow:0 3px 18px #1010104a; }
-.pull input { position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:ew-resize; touch-action:pan-y; }
+.pull input { position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:ew-resize; touch-action:pan-y pinch-zoom; }
+@media (any-pointer:coarse) {
+  .pull { touch-action:pan-y pinch-zoom; cursor:ew-resize; -webkit-user-select:none; user-select:none }
+  .pull input { pointer-events:none }
+}
 .pull:focus-within i { outline:3px solid #111; outline-offset:-5px; }
 .bench-note:not(:empty) { text-align:center; font-size:15px; margin-top:16px; }
 .verdict { margin:32px 0; display:grid; grid-template-columns:1fr 1fr; gap:5%; }

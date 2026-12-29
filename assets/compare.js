@@ -99,7 +99,12 @@
       pair.style.setProperty("--view-height",height+"px");
       $("#px").textContent=width.value+"px";
     }
-    new ResizeObserver(scaleFrames).observe(pair);
+    // Review height depends on width. Never change the observed box during delivery.
+    let resizeFrame;
+    new ResizeObserver(() => {
+      cancelAnimationFrame(resizeFrame);
+      resizeFrame = requestAnimationFrame(scaleFrames);
+    }).observe(pair);
     width.oninput=scaleFrames;
     function position(){
       pair.style.setProperty("--cut",split.value+"%");
@@ -107,6 +112,7 @@
       split.setAttribute("aria-valuetext",a+" "+split.value+"%, "+b+" "+(100-split.value)+"%");
     }
     split.oninput=position;
+    bindWipeGesture(split, position);
     function mode(value,measure=true){
       if(phone.matches && value==="both")value="wipe";
       bench.dataset.mode=value;

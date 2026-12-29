@@ -97,3 +97,37 @@ function carryTicket(ticket, stock) {
     paperTrail.request();
   };
 }
+
+// A native range jumps on initial contact, before the browser knows this is a scroll.
+// On coarse screens the wrapper handles the gesture. The input still owns keys and AT.
+function bindWipeGesture(input, render) {
+  const surface = input.parentElement;
+  let drag;
+  function set(value) {
+    input.value = value;
+    render();
+  }
+  surface.onpointerdown = event => {
+    if (event.target === input || !event.isPrimary || event.button !== 0 || drag) return;
+    const {left, width} = surface.getBoundingClientRect();
+    if (!width) return;
+    surface.setPointerCapture(event.pointerId);
+    drag = {id:event.pointerId, x:event.clientX, y:event.clientY, left, width, initial:input.value};
+  };
+  function track(event) {
+    if (drag?.id !== event.pointerId) return;
+    const end = event.type === "pointerup";
+    const dx = Math.abs(event.clientX - drag.x), dy = Math.abs(event.clientY - drag.y);
+    if (!drag.axis && Math.max(dx,dy) >= 8) drag.axis = dx > dy ? "x" : "y";
+    if (drag.axis === "x" || (end && !drag.axis)) {
+      set(Math.round((event.clientX-drag.left)*100/drag.width));
+    }
+    if (end) drag = null;
+  }
+  surface.onpointermove = surface.onpointerup = track;
+  surface.onpointercancel = surface.onlostpointercapture = event => {
+    if (drag?.id !== event.pointerId) return;
+    if (drag.axis === "x") set(drag.initial);
+    drag = null;
+  };
+}
