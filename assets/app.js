@@ -491,7 +491,7 @@ const fullCheck = checkCode.textContent;
 installModes.forEach(button => button.addEventListener("click", () => {
   const full = button.dataset.installMode === "full";
   disk.classList.toggle("basic", !full);
-  disk.setAttribute("aria-label", full ? "기본 설치 디스크로 교체" : "전체 복원 디스크로 교체");
+  disk.setAttribute("aria-label", full ? "디스크 교체 ⇄ 기본 설치로 변경" : "디스크 교체 ⇄ 전체 복원으로 변경");
   installModes.forEach(item => item.setAttribute("aria-pressed", String(item === button)));
   installCode.textContent = full ? fullCommand : fullCommand.replace("python3.11 -B scripts/restore.py", "./scripts/install.sh");
   checkCode.textContent = full ? fullCheck : 'python3 -B "$HOME/.codex/scripts/validate-skills.py" --static';

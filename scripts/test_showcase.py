@@ -20,6 +20,7 @@ class Links(HTMLParser):
         self.classes = set()
         self.shortcuts = []
         self.frames = []
+        self.printer = {}
         self.controls = {key: [] for key in ("data-key", "data-story", "data-sample", "data-step", "data-demo", "data-domain", "data-pilot", "data-place")}
 
     def handle_starttag(self, tag, attrs):
@@ -40,6 +41,8 @@ class Links(HTMLParser):
             self.frames.append(attrs)
         if tag in ("script", "link", "img", "iframe"):
             src = attrs.get("src", attrs.get("href", ""))
+            if src == "assets/printer.webp":
+                self.printer[tag] = attrs
             if src and not src.startswith("https://"):
                 self.assets.add(src.split("?")[0])
 
@@ -138,6 +141,25 @@ class ShowcaseTests(unittest.TestCase):
         for path in page.assets:
             self.assertTrue((ROOT / path).is_file(), path)
 
+
+    def test_responsive_printer_preload_matches_hero(self):
+        page = Links()
+        page.feed((ROOT / "index.html").read_text())
+        preload, hero = page.printer["link"], page.printer["img"]
+        self.assertEqual(preload["rel"], "preload")
+        self.assertEqual(preload["as"], "image")
+        for resource in (preload, hero):
+            self.assertEqual(resource["fetchpriority"], "high")
+        self.assertEqual(preload["imagesrcset"], hero["srcset"])
+        self.assertEqual(preload["imagesizes"], hero["sizes"])
+        widths = {}
+        for candidate in hero["srcset"].split(","):
+            path, width = candidate.split()
+            self.assertRegex(width, r"^\d+w$")
+            widths[int(width[:-1])] = (ROOT / path).stat().st_size
+        self.assertIn(1720, widths)
+        self.assertLessEqual(min(widths), 640)
+        self.assertLess(widths[min(widths)], widths[1720] / 3)
 
     def test_printer_tasks_and_passes(self):
         page = Links()

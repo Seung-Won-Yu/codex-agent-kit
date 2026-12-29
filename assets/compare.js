@@ -91,11 +91,11 @@
       if(!available)return;
       const size=key==="review" ? 360 : layout ? +width.value : Math.max(320,available);
       const scale=Math.min(1,available/size);
-      pair.style.setProperty("--view-width",size+"px");
-      pair.style.setProperty("--scale",scale);
-      pair.style.setProperty("--review-height",480*scale+"px");
       const shown=frames.find(f=>f.parentElement.clientHeight);
       const height=key==="review" ? 480 : Math.ceil((shown?.parentElement.clientHeight || 480)/scale);
+      pair.style.setProperty("--view-width",size+"px");
+      pair.style.setProperty("--scale",scale);
+      if(key==="review")pair.style.setProperty("--review-height",480*scale+"px");
       pair.style.setProperty("--view-height",height+"px");
       $("#px").textContent=width.value+"px";
     }
@@ -121,6 +121,14 @@
     }
     modes.forEach(b=>b.onclick=()=>mode(b.dataset.mode));
     phone.addEventListener("change",()=>mode(phone.matches?"wipe":"both"));
+    const files = frames.map((frame,i)=>{
+      const side=i?"after":"before";
+      const variant=key==="review" ? (i?"festival-after":"festival-draft") : key+"-"+side;
+      const file="assets/cases/"+variant+".html";
+      frame.title=examples[key].labels[i]+" · "+titles[key];
+      $("#source-"+side).href="https://github.com/Seung-Won-Yu/codex-agent-kit/blob/main/"+file;
+      return file;
+    });
     function reset(){
       endReplay();
       log.hidden=true;
@@ -130,13 +138,8 @@
       add.setAttribute("aria-pressed","false");
       add.textContent="+ 열린 문의 추가";
       frames.forEach((frame,i)=>{
-        const side=i?"after":"before";
-        const variant=key==="review" ? (i?"festival-after":"festival-draft") : key+"-"+side;
-        const file="assets/cases/"+variant+".html";
-        frame.src=file;
+        frame.src=files[i];
         frame.removeAttribute("srcdoc");
-        frame.title=examples[key].labels[i]+" · "+titles[key];
-        $("#source-"+side).href="https://github.com/Seung-Won-Yu/codex-agent-kit/blob/main/"+file;
       });
       mode(bench.dataset.mode);
     }
@@ -302,16 +305,22 @@
     });
     // Reserve the full comparison height immediately, but only prepare nearby documents.
     if (!("IntersectionObserver" in window)) return reset();
-    const near = new IntersectionObserver(entries => {
-      if (entries.some(entry => entry.isIntersecting)) load();
-    }, {rootMargin:"600px 0px"});
-    function load() {
-      near.disconnect();
-      if (!generation) reset();
+    // Give the two independent documents different lead distances on a normal scroll.
+    // A direct jump or keyboard interaction still loads both immediately.
+    function prepare(i) {
+      if (!generation && !frames[i].hasAttribute("src")) frames[i].src=files[i];
     }
-    near.observe(bench);
-    bench.addEventListener("focusin", load, {once:true});
-    bench.addEventListener("pointerdown", load, {once:true});
+    [930, 590].forEach((lead,i)=>{
+      const near = new IntersectionObserver(entries=>{
+        if (!entries.some(entry=>entry.isIntersecting)) return;
+        near.disconnect();
+        prepare(i);
+      },{rootMargin:lead+"px 0px"});
+      near.observe(bench);
+    });
+    const prepareBoth = () => { prepare(0); prepare(1); };
+    bench.addEventListener("focusin",prepareBoth,{once:true});
+    bench.addEventListener("pointerdown",prepareBoth,{once:true});
     mode(bench.dataset.mode,false); // ResizeObserver measures after the four sheets are installed.
   }
   // Keep all sandboxed pages mounted. Reorder the reading flow without resetting any exercise.

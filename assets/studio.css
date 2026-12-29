@@ -268,8 +268,9 @@ body { background:var(--white); font-family:PressSans,-apple-system,BlinkMacSyst
   width:min(76%,446px); aspect-ratio:1.16; position:relative; container-type:inline-size;
   background:none; padding:0; border:none; touch-action:pan-y pinch-zoom; cursor:grab; user-select:none;
 }
-.pass-stack:active { cursor:grabbing }
-.pass-stack:focus-visible { outline:3px solid white; outline-offset:8px }
+.pass-action { position:absolute; inset:0; z-index:4; border:0; background:transparent; border-radius:4cqw; cursor:grab; touch-action:pan-y pinch-zoom }
+.pass-action:active { cursor:grabbing }
+.pass-action:focus-visible { outline:3px solid white; outline-offset:8px }
 .crew-pass {
   position:absolute; inset:0; background:#ffca4a; color:#161510; padding:5cqw;
   border-radius:4cqw; text-align:left; display:flex; flex-direction:column; pointer-events:none;

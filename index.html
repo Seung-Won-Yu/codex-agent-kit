@@ -17,12 +17,12 @@
       content="GPT-6.3 Astra, GPT-6.2 Sol과 전문 에이전트 3개를 위한 설정. 한국어 요청 105건의 스킬 선택과 실무 10건의 결과물·토큰을 검증했습니다."
     />
     <meta property="og:url" content="https://seung-won-yu.github.io/codex-agent-kit/" />
-    <meta property="og:image" content="https://seung-won-yu.github.io/codex-agent-kit/assets/cover.png?v=roll4" />
+    <meta property="og:image" content="https://seung-won-yu.github.io/codex-agent-kit/assets/cover.png?v=perf2" />
     <meta property="og:image:width" content="1280" />
     <meta property="og:image:height" content="640" />
     <meta property="og:image:alt" content="Codex Agent Kit. 세 가지 작업의 결과를 비교하는 티켓 프린터" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:image" content="https://seung-won-yu.github.io/codex-agent-kit/assets/cover.png?v=roll4" />
+    <meta name="twitter:image" content="https://seung-won-yu.github.io/codex-agent-kit/assets/cover.png?v=perf2" />
     <meta name="twitter:title" content="Codex Agent Kit | 한 줄 넣고, 결과 뽑기." />
     <meta
       name="twitter:description"
@@ -30,7 +30,7 @@
     />
     <link rel="canonical" href="https://seung-won-yu.github.io/codex-agent-kit/" />
     <title>Codex Agent Kit | 에이전트 사용법과 실제 결과물 비교</title>
-    <link rel="icon" href="assets/favicon.svg?v=roll4" type="image/svg+xml" />
+    <link rel="icon" href="assets/favicon.svg?v=perf2" type="image/svg+xml" />
     <script>
       (() => {
         try {
@@ -47,18 +47,20 @@
         #walkthrough .journey, .duo-controls, .duo-grid, .duo-install, .draw-skill, .showcase, .kit-scopes, a[href="#routing"], #mission-route, .brief, #bench, .verdict, .compare-tabs, .intro-actions, .pad-caption, .team-picker, .catalog-body > :not(noscript), .stage-presets, .stage-chrome, .top-actions button, #nav-toggle, .copy-button { display:none !important; }
       </style>
     </noscript>
-    <link rel="preload" href="assets/printer.webp" as="image" />
+    <link rel="preload" href="assets/printer.webp" as="image" fetchpriority="high"
+      imagesrcset="assets/printer-640.webp 640w, assets/printer-960.webp 960w, assets/printer-1280.webp 1280w, assets/printer.webp 1720w"
+      imagesizes="(max-width: 760px) min(79vw, 410px), (max-width: 1150px) 41vw, min(43vw, 66svh, 835px)" />
     <link rel="preload" href="assets/fonts/press-sans.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="assets/app.css?v=roll4" />
-    <link rel="stylesheet" href="assets/showcase.css?v=roll4" />
-    <link rel="stylesheet" href="assets/brand.css?v=roll4" />
-    <link rel="stylesheet" href="assets/flight.css?v=roll4" />
-    <link rel="stylesheet" href="assets/compare.css?v=roll4" />
-    <link rel="stylesheet" href="assets/fullstack.css?v=roll4" />
-    <link rel="stylesheet" href="assets/studio.css?v=roll4" />
-    <link rel="stylesheet" href="assets/folio.css?v=roll4" />
-    <link rel="stylesheet" href="assets/scroll.css?v=roll4" />
+    <link rel="stylesheet" href="assets/app.css?v=perf2" />
+    <link rel="stylesheet" href="assets/showcase.css?v=perf2" />
+    <link rel="stylesheet" href="assets/brand.css?v=perf2" />
+    <link rel="stylesheet" href="assets/flight.css?v=perf2" />
+    <link rel="stylesheet" href="assets/compare.css?v=perf2" />
+    <link rel="stylesheet" href="assets/fullstack.css?v=perf2" />
+    <link rel="stylesheet" href="assets/studio.css?v=perf2" />
+    <link rel="stylesheet" href="assets/folio.css?v=perf2" />
+    <link rel="stylesheet" href="assets/scroll.css?v=perf2" />
   </head>
   <body class="at-cover">
     <a class="skip-link" href="#main-content">본문으로 건너뛰기</a>
@@ -161,7 +163,9 @@
           <div class="instrument">
             <div class="machine">
               <div class="pad" role="group" aria-label="버튼을 눌러 작업 티켓 바꾸기">
-                <img src="assets/printer.webp" alt="" width="1720" height="1032" draggable="false" fetchpriority="high">
+                <img src="assets/printer.webp" alt=""
+                  srcset="assets/printer-640.webp 640w, assets/printer-960.webp 960w, assets/printer-1280.webp 1280w, assets/printer.webp 1720w"
+                  sizes="(max-width: 760px) min(79vw, 410px), (max-width: 1150px) 41vw, min(43vw, 66svh, 835px)" width="1720" height="1032" draggable="false" fetchpriority="high">
                 <span class="readout" aria-hidden="true"><i></i><b>01 / 03</b></span>
                 <button data-key="festival" aria-label="공연 시간표 출력" aria-pressed="true"></button>
                 <button data-key="inbox" aria-label="문의함 출력" aria-pressed="false"></button>
@@ -363,7 +367,7 @@
         </div>
         <div class="team-stage">
           <div class="passes">
-            <button class="pass-stack" type="button" aria-label="다음 에이전트 작업증 보기">
+            <div class="pass-stack">
               <span class="crew-pass" data-place="0" aria-hidden="true">
                 <span class="stub">CAK / CREW <span>01 — 03</span></span>
                 <img src="assets/explore.webp" alt="" width="960" height="576" loading="lazy" draggable="false">
@@ -379,7 +383,8 @@
                 <img src="assets/verify.webp" alt="" width="960" height="576" loading="lazy" draggable="false">
                 <strong>Verify</strong><span class="serial">CODEX AGENT KIT<i></i></span>
               </span>
-            </button>
+              <button class="pass-action" type="button" aria-label="다음 에이전트 작업증 보기"></button>
+            </div>
             <span>아래로 내려 다음 작업증 보기 ↓</span>
           </div>
           <div class="team-file">
@@ -650,7 +655,7 @@
       <section id="install" class="section-grid section-tint" aria-labelledby="install-title">
         <div class="section-heading">
           <h2 id="install-title">새 Mac에 <br>키트 옮기기</h2>
-          <button id="swap-disk" type="button" aria-label="기본 설치 디스크로 교체" aria-controls="installCommand verifyCommand">
+          <button id="swap-disk" type="button" aria-label="디스크 교체 ⇄ 기본 설치로 변경" aria-controls="installCommand verifyCommand">
             <img src="assets/kit-full.webp" alt="전체 복원 · 스킬 122개" width="1080" height="1080" loading="lazy">
             <img src="assets/kit-base.webp" alt="기본 설치 · 스킬 45개" width="1080" height="1080" loading="lazy">
             <span>디스크 교체 ⇄</span>
@@ -703,17 +708,17 @@
         <a href="https://github.com/Seung-Won-Yu/codex-agent-kit">Source on GitHub</a>
       </nav>
     </footer>
-    <script defer src="assets/skills.js?v=roll4"></script>
-    <script defer src="assets/app.js?v=roll4"></script>
-    <script defer src="assets/showcase-data.js?v=roll4"></script>
-    <script defer src="assets/examples/inbox.js?v=roll4"></script>
-    <script defer src="assets/showcase.js?v=roll4"></script>
-    <script defer src="assets/scroll.js?v=roll4"></script>
-    <script defer src="assets/printer.js?v=roll4"></script>
-    <script defer src="assets/compare.js?v=roll4"></script>
-    <script defer src="assets/flight.js?v=roll4"></script>
-    <script defer src="assets/drop.js?v=roll4"></script>
-    <script defer src="assets/knot.js?v=roll4"></script>
-    <script defer src="assets/fullstack.js?v=roll4"></script>
+    <script defer src="assets/skills.js?v=perf2"></script>
+    <script defer src="assets/app.js?v=perf2"></script>
+    <script defer src="assets/showcase-data.js?v=perf2"></script>
+    <script defer src="assets/examples/inbox.js?v=perf2"></script>
+    <script defer src="assets/showcase.js?v=perf2"></script>
+    <script defer src="assets/scroll.js?v=perf2"></script>
+    <script defer src="assets/printer.js?v=perf2"></script>
+    <script defer src="assets/compare.js?v=perf2"></script>
+    <script defer src="assets/flight.js?v=perf2"></script>
+    <script defer src="assets/drop.js?v=perf2"></script>
+    <script defer src="assets/knot.js?v=perf2"></script>
+    <script defer src="assets/fullstack.js?v=perf2"></script>
   </body>
 </html>

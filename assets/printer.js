@@ -31,9 +31,11 @@ function setupPrinter(examples, display) {
     inbox: ["열린 문의함", "목록에 한 건을 더하면 숫자도 바뀔까?", "product-frontend-engineer"],
     layout: ["390px의 여백", "모바일에서 잘리던 업무 목록 고치기", "frontend-ui-engineering"]
   };
+  const motions = new WeakMap();
   const motion = (el, frames, duration, easing = "cubic-bezier(.22,.8,.23,1)") => {
-    el.getAnimations().forEach(a => a.cancel());
-    if (!reduceMotion.matches) return el.animate(frames,{duration,easing});
+    // Querying all animations after replacing the ticket would force a style flush.
+    motions.get(el)?.cancel();
+    if (!reduceMotion.matches) motions.set(el,el.animate(frames,{duration,easing}));
   };
   const stock = get(".stock"), machine = get(".machine");
   const mirror = carryTicket(ticket, stock);
@@ -61,11 +63,11 @@ function setupPrinter(examples, display) {
     const [title, desc, route] = labels[job];
     keys.forEach((k,i) => k.setAttribute("aria-pressed", i === index));
     ticket.dataset.job = job;
-    ticket.setAttribute("aria-label",title+" 결과물 비교하기");
     get("#print-name").textContent = title;
     get("#print-sub").textContent = desc;
     get("#print-route").textContent = route;
     get("#serial").textContent = "Nº 00"+(index+1);
+    ticket.setAttribute("aria-label",stock.textContent.trim().replace(/\s+/g," ")+" 결과물 비교하기");
     get(".readout b").textContent = "0"+(index+1)+" / 03";
     get("#job-status").textContent = title+" · "+route+". 티켓을 누르면 두 결과물을 볼 수 있습니다.";
     printSteps(index,title);
@@ -92,7 +94,7 @@ function setupPrinter(examples, display) {
     ticket.setPointerCapture(e.pointerId);
     drag = {y:e.clientY, id:e.pointerId, distance:0};
     moved = false;
-    stock.getAnimations().forEach(a=>a.cancel());
+    motions.get(stock)?.cancel();
   };
   ticket.onpointermove = e => {
     if (drag?.id !== e.pointerId) return;

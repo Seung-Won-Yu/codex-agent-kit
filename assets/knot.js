@@ -106,7 +106,9 @@ function mountKnot() {
   gl.linkProgram(program);
   if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return fallback();
   gl.useProgram(program);
-  const mesh = [], sides = 56, steps = 16;
+  // The mobile canvas spans fewer pixels. Preserve all request IDs and the picking pass.
+  const compact = matchMedia("(max-width:760px)").matches;
+  const mesh = [], sides = compact ? 36 : 56, steps = compact ? 10 : 16;
   for (let j=0; j<steps; j++) {
     const b = j / steps - .5;
     if (j) mesh.push(1,b,0,b);
@@ -150,7 +152,7 @@ function mountKnot() {
   }
   function wake(){ if (!id) id = requestAnimationFrame(frame); }
   function resize(){
-    const size = Math.min(1152,Math.round(canvas.clientWidth * Math.min(devicePixelRatio,2)));
+    const size = Math.min(1152,Math.round(canvas.clientWidth * Math.min(devicePixelRatio,compact ? 1.5 : 2)));
     if (size && canvas.width !== size) {
       canvas.width = canvas.height = size;
       gl.viewport(0,0,size,size);

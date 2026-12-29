@@ -46,10 +46,10 @@
     const row = element("button");
     row.className = "bar-row";
     const label = element("span",names[i]), tracks = element("span"), delta = element("b");
-    label.prepend(element("small", task.id));
+    label.prepend(element("small", task.id), " ");
     tracks.className = "tracks";
     tracks.append(element("i"), element("i"));
-    row.append(label,tracks,delta);
+    row.append(label,tracks," ",delta);
     row.onclick = () => { selected = i; updateDetail(); };
     get("#task-bars").append(row);
     return {row, tracks, delta};
@@ -70,7 +70,7 @@
       delta.textContent = diff ? (diff > 0 ? "+" : "−") + Math.abs(diff / values[0] * 100).toFixed(1) + "%" : "동일";
       row.classList.toggle("increase", diff > 0);
       row.title = values.map(number).join(" → ");
-      row.setAttribute("aria-label", [tasks[i].id,names[i],"변경 전",number(values[0]),"변경 후",number(values[1]),delta.textContent].join(" "));
+      row.setAttribute("aria-label", [row.textContent,"변경 전",number(values[0]),"변경 후",number(values[1])].join(" "));
     });
     updateDetail();
   }

@@ -29,8 +29,8 @@
     };
     member.append(example);
   });
-  const deck = get(".pass-stack");
-  const cards = [...deck.querySelectorAll(".crew-pass")];
+  const deck = get(".pass-action");
+  const cards = [...document.querySelectorAll(".pass-stack .crew-pass")];
   let swipe, dragged = false;
   deck.onpointerdown = e => {
     if (e.button !== 0 || !e.isPrimary) return;
@@ -62,7 +62,7 @@
     e.preventDefault();
     jump(active+(e.key==="ArrowRight" ? 1 : -1));
   };
-  let active = 0;
+  let active = 0, incoming, outgoing;
   function jump(index) {
     const member = members[(index+members.length)%members.length];
     member.scrollIntoView({block:"center",behavior:reduceMotion.matches ? "instant" : "smooth"});
@@ -74,13 +74,14 @@
     cards.forEach((card,i) => {card.dataset.place = (i-active+cards.length)%cards.length;});
     deck.setAttribute("aria-label",roles[active]+" · 다음 에이전트 작업증 보기");
     if (previous !== active && !reduceMotion.matches) {
-      cards.forEach(c=>c.getAnimations().forEach(a=>a.cancel()));
+      incoming?.cancel();
+      outgoing?.cancel();
       const dir = active===(previous+1)%cards.length ? -1:1;
-      cards[active].animate([
+      incoming = cards[active].animate([
         {transform:"translateX("+(-dir*18)+"%) rotate("+(-dir*11)+"deg)",opacity:.6},
         {transform:"none",opacity:1}
       ],{duration:340,easing:"cubic-bezier(.2,.8,.2,1)"});
-      cards[previous].animate([{transform:"none"},{transform:"translateX("+(dir*48)+"%) rotate("+(dir*17)+"deg)",offset:.48},{}],{duration:390,easing:"ease-in-out"});
+      outgoing = cards[previous].animate([{transform:"none"},{transform:"translateX("+(dir*48)+"%) rotate("+(dir*17)+"deg)",offset:.48},{}],{duration:390,easing:"ease-in-out"});
     }
   }
   choose(0);
