@@ -78,7 +78,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible { outline:3px solid v
 #nav-toggle { display:none; }
 #top { scroll-margin-top:var(--mast); }
 
-.button:active,.repo-link:active,.draw-skill:active,.skill-toggle:active,.samples button:active,.switches button:active { transform:scale(.968); }
+.button:active,.repo-link:active,.draw-skill:active,.skill-toggle:active,.switches button:active { transform:scale(.968); }
 
 /* Moving focus to an anchor should highlight its title, not the whole section. */
 main:focus,section[tabindex="-1"]:focus { outline:none; }
@@ -96,8 +96,6 @@ section[id],section.lab[id],section.benchmark[id],.skill-card { scroll-margin-to
 .section-heading { display:grid; grid-template-columns:1fr minmax(280px,25em); gap:0 24px; align-items:end; margin-bottom:34px; }
 .section-heading .eyebrow { grid-column:1/-1; }
 .section-heading .section-note { grid-column:2; grid-row:2; }
-.samples button { border-radius:14px; }
-.samples button[aria-pressed=true] { border-color:var(--accent); }
 .sample-window,.chart,#route-info { border-radius:18px; }
 #artifact { background:var(--surface); }
 .guide-panel p { margin-block:14px; }

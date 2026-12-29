@@ -44,15 +44,7 @@
 .next-stop svg { width:1.2em; height:1.2em; }
 .footer { margin-top:0; }
 .footer .signoff strong { font-style:italic; font-size:27px; }
-#showroom .showcase { padding:clamp(18px,2.7vw,40px); background:#1c1c23; align-items:center; gap:3%; }
 #showroom .sample-window { background:var(--white); border-radius:12px; }
-#showroom .samples { gap:0; }
-#showroom .samples button { border:0; border-top:1px solid #ffffff70; color:white; border-radius:0; }
-#showroom .samples :is(small,span) { color:#f7f8ff; }
-#showroom .samples button:hover { background:#ffffff1a; }
-#showroom .samples button[aria-pressed=true] { background:var(--sun); color:var(--navy); }
-#showroom .samples button[aria-pressed=true] :is(small,span) { color:#152557; }
-#showroom .samples b { font-weight:760; font-size:clamp(19px,1.75vw,28px); }
 #artifact { height:clamp(380px,52svh,530px); }
 #work-results .eyebrow,#benchmark .eyebrow { font-size:clamp(34px,4.5vw,68px); margin-bottom:24px; }
 #work-results h2,#benchmark h2 { font-size:clamp(26px,3vw,43px); }
@@ -95,9 +87,6 @@
   .team-picker button { flex:1; }
   .team-file .layer-item { padding-block:14px; }
   .in-file { display:inline-block; padding:6px 0; }
-  #showroom .showcase { padding:10px; gap:12px; margin-inline:-10px; }
-  #showroom .samples button { border:0; background:none; min-height:44px; }
-  #showroom .samples b { font-size:clamp(12px,3.4vw,16px); }
   .skill-cloud .skill-card:not(.is-hidden) { grid-template-columns:1fr; gap:8px; padding-inline:0; }
   .skill-category { justify-self:start; }
   #work-results .eyebrow,#benchmark .eyebrow { margin-bottom:15px; }

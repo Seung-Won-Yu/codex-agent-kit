@@ -17,7 +17,7 @@
 .chapter :is(.switches,.compare-tabs,.team-picker,.modes) button[aria-pressed=true] { background:var(--ink); color:var(--white); border-color:transparent }
 .chapter :is(.switches,.compare-tabs,.team-picker,.modes) button:hover:not([aria-pressed=true]) { border-color:currentColor }
 .chapter :is(.switches,.compare-tabs,.team-picker,.modes,.stage-presets,.duo-controls) button:active { translate:0 2px }
-#showroom .compare-tabs button[aria-pressed=true],#test-both { color:var(--type); background:var(--orange) }
+#showroom .compare-tabs button[aria-pressed=true],:is(#test-both,.control-test-both) { color:var(--type); background:var(--orange) }
 #showroom .brief,.stage-body,#route-info,#install .content-stack {
   --ink:var(--type); --muted:#524e46; --accent:var(--stamp); --white:var(--paper);
   --line:#19171233; --hero-line:#19171255; --green:#006441;
@@ -31,21 +31,22 @@
 .job-stub { border-right:var(--perforation); align-self:stretch; display:grid; align-content:center; gap:7px; padding-right:22px; text-align:center }
 .job-stub b { font:820 34px/1 var(--display); letter-spacing:-.035em }
 .job-stub i { height:11px; width:60px }
-#bench { border:0; padding:0; background:transparent }
-#bench .version,#bench .pair { border-radius:4px }
-#bench .version,.wipe-labels { outline:1px solid var(--line); outline-offset:-1px }
-#bench .cap,#bench .wipe-labels { background:var(--surface); padding-block:11px }
+:is(#bench,.control-bench) { border:0; padding:0; background:transparent }
+:is(#bench,.control-bench) .version,:is(#bench,.control-bench) .pair { border-radius:4px }
+:is(#bench,.control-bench) .version,.wipe-labels { outline:1px solid var(--line); outline-offset:-1px }
+:is(#bench,.control-bench) .cap,:is(#bench,.control-bench) .wipe-labels { background:var(--surface); padding-block:11px }
 .after .cap strong::before,.pull i,.pull::after { background:var(--orange) }
-#test-both { box-shadow:0 3px #983415 }
-#test-both:hover { background:#ff805e }
-#test-both:active { transform:translateY(2px); box-shadow:0 1px #983415 }
+:is(#test-both,.control-test-both) { box-shadow:0 3px #983415 }
+:is(#test-both,.control-test-both):hover { background:#ff805e }
+:is(#test-both,.control-test-both):active { transform:translateY(2px); box-shadow:0 1px #983415 }
 #showroom .verdict { background:#ffda74; grid-template-columns:auto .86fr 1.14fr; align-items:center; gap:3%; padding:28px; margin:22px 0; border-block:1px dashed #533c1e }
 .verdict-mark { border:3px double; padding:12px 9px; rotate:-9deg; color:#9a2812; font-size:16px; font-weight:810; white-space:nowrap }
 #showroom .verdict h3 { margin:6px 0 0 }
-#credit { overflow-wrap:anywhere }
+:is(#credit,.control-credit) { overflow-wrap:anywhere }
 #agents .team-picker button[aria-pressed=true] { background:#ffcf4c; color:#171610 }
 #agents .team-stage { border-top:1px dashed #ffffff88 }
 #agents .role-brief { background:var(--paper); color:var(--type); border-radius:3px; border-left:5px solid #ffcf4c }
+#agents .role-brief p { color:inherit }
 #agents .role-brief b { color:var(--stamp) }
 #agents .role-brief button { background:var(--type); color:white }
 #agents .in-file { color:#ffec9b }
@@ -185,11 +186,11 @@
   #showroom .verdict { grid-template-columns:1fr; gap:13px; padding:20px; margin-block:18px }
   #showroom .compare-tabs { gap:3px; margin-top:17px }
   #showroom .compare-tabs button { font-size:clamp(12px,3.32vw,15px); padding-inline:2px }
-  #bench { margin-inline:0 }
-  #bench .modes { width:100%; gap:3px }
-  #bench .modes button { white-space:normal; font-size:13px; padding-inline:4px }
-  #bench .bench-actions { width:100% }
-  #bench #test-both,#bench #add-row { flex:1 }
+  :is(#bench,.control-bench) { margin-inline:0 }
+  :is(#bench,.control-bench) .modes { width:100%; gap:3px }
+  :is(#bench,.control-bench) .modes button { white-space:normal; font-size:13px; padding-inline:4px }
+  :is(#bench,.control-bench) .bench-actions { width:100% }
+  :is(#bench,.control-bench) :is(#test-both,.control-test-both),:is(#bench,.control-bench) :is(#add-row,.control-add-row) { flex:1 }
   .bench-controls { flex-direction:column; align-items:stretch }
   #agents .team-picker { display:grid; grid-template-columns:repeat(3,1fr) }
   #agents .team-picker button { min-width:0 }

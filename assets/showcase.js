@@ -16,19 +16,6 @@
   }
 
   const artifact = get("#artifact"), compact = get("#compact");
-  const samples = {
-    inbox: [get("#inbox"), get("#artifact-name").textContent, get("#artifact-note").textContent],
-    motion: [get(".press-panel"), "E08 · animate", "실습 CSS 재현 · 160ms 동안 97%로 축소 · 모션 감소 시 효과 없음 · 실제 저장 없이 동작합니다."],
-    guide: [get(".guide-panel"), "E10 · technical-writer", "후속 실습 · 가상의 메일 도구에 대한 안내서입니다. 이 페이지에서는 명령을 실행하지 않습니다."]
-  };
-  choose("[data-sample]", ({sample}) => {
-    const [panel, title, note] = samples[sample];
-    for (const child of artifact.children) child.hidden = child !== panel;
-    compact.hidden = sample !== "inbox";
-    get("#artifact-name").textContent = title;
-    get("#artifact-note").textContent = note;
-    artifact.scrollTop = 0;
-  });
   compact.onclick = () => {
     const small = artifact.classList.toggle("compact");
     press(compact, small);

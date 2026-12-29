@@ -1,7 +1,5 @@
 // All seven source files are static, local fixtures. They run without same-origin privileges.
 (() => {
-  const $ = selector => document.querySelector(selector);
-  const all = selector => [...document.querySelectorAll(selector)];
   const reports = "https://github.com/Seung-Won-Yu/codex-agent-kit/blob/main/docs/evaluations/";
   const examples = {
     festival:{
@@ -51,223 +49,250 @@
     report:examples.festival.report
   };
 
-  const bench=$("#bench"), pair=$(".pair"), frames=all(".screen iframe");
-  const tabs=all("[data-example]"), modes=all(".modes button");
-  const split=$(".pull input"), width=$("#panel-width"), add=$("#add-row");
-  const phone=matchMedia("(max-width: 760px)");
-  let key="festival", extra=false, generation=0;
-  function scaleFrames(){
-    const layout=key==="layout";
-    const available=frames[0].parentElement.clientWidth || frames[1].parentElement.clientWidth;
-    if(!available)return;
-    const size=key==="review" ? 360 : layout ? +width.value : Math.max(320,available);
-    const scale=Math.min(1,available/size);
-    pair.style.setProperty("--view-width",size+"px");
-    pair.style.setProperty("--scale",scale);
-    pair.style.setProperty("--review-height",480*scale+"px");
-    const shown=frames.find(f=>f.parentElement.clientHeight);
-    const height=key==="review" ? 480 : Math.ceil((shown?.parentElement.clientHeight || 480)/scale);
-    pair.style.setProperty("--view-height",height+"px");
-    $("#px").textContent=width.value+"px";
-  }
-  new ResizeObserver(scaleFrames).observe(pair);
-  width.oninput=scaleFrames;
-  function position(){
-    pair.style.setProperty("--cut",split.value+"%");
-    const [a,b]=examples[key].labels;
-    split.setAttribute("aria-valuetext",a+" "+split.value+"%, "+b+" "+(100-split.value)+"%");
-  }
-  split.oninput=position;
-  function mode(value){
-    if(phone.matches && value==="both")value="wipe";
-    bench.dataset.mode=value;
-    modes.forEach(b=>b.setAttribute("aria-pressed",b.dataset.mode===value));
-    frames.forEach((frame,i)=>{
-      const inactive=value==="wipe"||value===(i?"before":"after");
-      frame.inert=inactive || !!replay;
+  const titles = {festival:"공연 시간표",review:"검토 전후",inbox:"문의함",layout:"모바일 화면"};
+  const dialog = document.querySelector("#test-brief");
+  const series = document.querySelector(".print-run");
+  const first = series.querySelector(".comparison");
+  const template = first.cloneNode(true);
+  const comparisons = Object.keys(titles).map((key,i) => {
+    const sheet = i ? template.cloneNode(true) : first;
+    sheet.id = "compare-"+key;
+    sheet.dataset.example = key;
+    sheet.setAttribute("aria-label",titles[key]);
+    sheet.setAttribute("aria-keyshortcuts",i+1);
+    const refs = {};
+    sheet.querySelectorAll("[id]").forEach(node => {
+      refs[node.id] = node;
+      node.classList.add("control-"+node.id);
+      if (i) node.id = key+"-"+node.id;
     });
-    if(value==="wipe"){split.value=50;position();}
-    scaleFrames();
-    $(".bench-note").textContent=value==="wipe"?"경계선을 드래그해 비교하세요. 한쪽을 선택하면 직접 조작할 수 있습니다.":"";
-  }
-  modes.forEach(b=>b.onclick=()=>mode(b.dataset.mode));
-  phone.addEventListener("change",()=>mode(phone.matches?"wipe":"both"));
-  function reset(){
-    endReplay();
-    log.hidden=true;
-    generation++;
-    extra=false;
-    width.value=390;
-    add.setAttribute("aria-pressed","false");
-    add.textContent="+ 열린 문의 추가";
-    frames.forEach((frame,i)=>{
-      const side=i?"after":"before";
-      const variant=key==="review" ? (i?"festival-after":"festival-draft") : key+"-"+side;
-      const file="assets/cases/"+variant+".html";
-      frame.src=file;
-      frame.removeAttribute("srcdoc");
-      frame.title=examples[key].labels[i]+" · "+tabs.find(b=>b.dataset.example===key).textContent;
-      $("#source-"+side).href="https://github.com/Seung-Won-Yu/codex-agent-kit/blob/main/"+file;
-    });
-    mode(bench.dataset.mode);
-  }
-  $("#again").onclick=reset;
-  // Re-run the two archived scripts with the same extra open ticket at startup.
-  add.onclick=async()=>{
-    if(extra){reset();return;}
-    const request=++generation;
-    try{
-      const files=await Promise.all(frames.map(async f=>{
-        const r=await fetch(f.src);
-        if(!r.ok)throw Error("fixture");
-        return r.text();
-      }));
-      if(request!==generation)return;
-      const newTicket='<li data-status="open"><span class="avatar violet">김</span><div><h2>초대 링크가 만료됐어요</h2><p class="meta">테스트로 추가한 문의</p></div><span class="status">열림</span></li>';
-      frames.forEach((f,i)=>f.srcdoc=files[i].replace("</ul>",newTicket+"</ul>"));
-      extra=true;
-      add.setAttribute("aria-pressed","true");
-      add.textContent="추가한 문의 빼기";
-      $(".bench-note").textContent="실제 목록은 전체 4건, 열림 3건입니다. 필터 숫자를 비교하세요.";
-    }catch{
-      if(request===generation)$(".bench-note").textContent="원본을 불러오지 못했습니다. 다시 시도하세요.";
+    sheet.querySelector("output").htmlFor.value = refs["panel-width"].id;
+    if (i) series.append(sheet);
+    const $ = selector => selector.startsWith("#") ? refs[selector.slice(1)] : sheet.querySelector(selector);
+    const all = selector => [...sheet.querySelectorAll(selector)];
+    $("#read-brief").onclick = () => {
+      dialog.querySelector("#original-request").textContent = examples[key].brief;
+      dialog.querySelector("#protocol").textContent = examples[key].protocol;
+      dialog.showModal();
+    };
+    $("#again").setAttribute("aria-label",titles[key]+" 결과물 초기화");
+    wireComparison(key,$,all);
+    return sheet;
+  });
+  function wireComparison(key,$,all) {
+    const bench=$("#bench"), pair=$(".pair"), frames=all(".screen iframe");
+    const modes=all(".modes button");
+    const split=$(".pull input"), width=$("#panel-width"), add=$("#add-row");
+    const phone=matchMedia("(max-width: 760px)");
+    let extra=false, generation=0;
+    function scaleFrames(){
+      const layout=key==="layout";
+      const available=frames[0].parentElement.clientWidth || frames[1].parentElement.clientWidth;
+      if(!available)return;
+      const size=key==="review" ? 360 : layout ? +width.value : Math.max(320,available);
+      const scale=Math.min(1,available/size);
+      pair.style.setProperty("--view-width",size+"px");
+      pair.style.setProperty("--scale",scale);
+      pair.style.setProperty("--review-height",480*scale+"px");
+      const shown=frames.find(f=>f.parentElement.clientHeight);
+      const height=key==="review" ? 480 : Math.ceil((shown?.parentElement.clientHeight || 480)/scale);
+      pair.style.setProperty("--view-height",height+"px");
+      $("#px").textContent=width.value+"px";
     }
-  };
-  // This adapter runs only in a sandboxed copy on explicit replay. It drives the
-  // original UI via clicks, then reports the pressed buttons, never a predicted score.
-  function exercise(id){
-    const shows=()=>[...document.querySelectorAll("button.show")];
-    function report(action) {
-      const active=shows().filter(b=>b.getAttribute("aria-pressed")==="true")
-        .map(b=>b.querySelector(".name,.artist").textContent.trim()).sort();
-      const alert=document.querySelector('[role="alert"]').textContent;
-      parent.postMessage({id, action, active, alert, kind:"schedule-check"},"*");
+    new ResizeObserver(scaleFrames).observe(pair);
+    width.oninput=scaleFrames;
+    function position(){
+      pair.style.setProperty("--cut",split.value+"%");
+      const [a,b]=examples[key].labels;
+      split.setAttribute("aria-valuetext",a+" "+split.value+"%, "+b+" "+(100-split.value)+"%");
     }
-    addEventListener("message",event=>{
-      if(event.source!==parent || event.data?.id!==id)return;
-      if(event.data.name==="check"){ report("check"); return; }
-      const button=shows().find(b=>b.textContent.includes(event.data.name));
-      if(!button)return;
-      scrollTo(0,scrollY+button.getBoundingClientRect().top-innerHeight*.42);
-      button.click();
-      report(event.data.name);
-    });
-    report("ready");
-  }
-
-  const run=$("#test-both"), log=$("#replay-log");
-  const steps=[
-    ["오후네시","오후네시","19:00 오후네시 담기"],
-    ["한낮","오후네시,한낮","19:40 한낮 이어 담기"],
-    ["파동","오후네시,한낮","파동과 두 팀의 충돌 확인"],
-    ["check","오후네시,한낮","5초 뒤 경고 비교"]
-  ];
-  let replay=null, timer;
-  function endReplay(){
-    clearTimeout(timer);
-    if(replay){
-      replay=null;
-      modes.forEach(b=>b.disabled=false);
+    split.oninput=position;
+    function mode(value,measure=true){
+      if(phone.matches && value==="both")value="wipe";
+      bench.dataset.mode=value;
+      modes.forEach(b=>b.setAttribute("aria-pressed",b.dataset.mode===value));
+      frames.forEach((frame,i)=>{
+        const inactive=value==="wipe"||value===(i?"before":"after");
+        frame.inert=inactive || !!replay;
+      });
+      if(value==="wipe"){split.value=50;position();}
+      if (measure) scaleFrames();
+      $(".bench-note").textContent=value==="wipe"?"경계선을 드래그해 비교하세요. 한쪽을 선택하면 직접 조작할 수 있습니다.":"";
+    }
+    modes.forEach(b=>b.onclick=()=>mode(b.dataset.mode));
+    phone.addEventListener("change",()=>mode(phone.matches?"wipe":"both"));
+    function reset(){
+      endReplay();
+      log.hidden=true;
+      generation++;
+      extra=false;
+      width.value=390;
+      add.setAttribute("aria-pressed","false");
+      add.textContent="+ 열린 문의 추가";
+      frames.forEach((frame,i)=>{
+        const side=i?"after":"before";
+        const variant=key==="review" ? (i?"festival-after":"festival-draft") : key+"-"+side;
+        const file="assets/cases/"+variant+".html";
+        frame.src=file;
+        frame.removeAttribute("srcdoc");
+        frame.title=examples[key].labels[i]+" · "+titles[key];
+        $("#source-"+side).href="https://github.com/Seung-Won-Yu/codex-agent-kit/blob/main/"+file;
+      });
       mode(bench.dataset.mode);
     }
-    run.textContent="▶ 8초 동시 검증";
-    pair.classList.remove("checking");
-  }
-  function deadline(){
-    clearTimeout(timer);
-    timer=setTimeout(()=>{
-      endReplay();
-      log.textContent="검증 응답이 지연됐습니다. 초기화한 뒤 다시 시도하세요.";
-    },9000);
-  }
-  function advance(){
-    if(!replay)return;
-    const [name,,instruction]=steps[replay.index];
-    const current=log.children[replay.index];
-    current.className="current";
-    current.textContent=instruction;
-    replay.seen.clear();
-    deadline();
-    for(const frame of frames) frame.contentWindow.postMessage({id:replay.id,name},"*");
-  }
-  window.addEventListener("message",e=>{
-    if(!replay || e.data?.kind!=="schedule-check" || e.data.id!==replay.id ||
-       !Array.isArray(e.data.active) || typeof e.data.alert!=="string")return;
-    const side=frames.findIndex(f=>f.contentWindow===e.source);
-    if(side<0||replay.seen.has(side))return;
-    const index=replay.index;
-    if(e.data.action!==(index<0?"ready":steps[index][0]))return;
-    replay.seen.set(side,e.data);
-    if(replay.seen.size<2)return;
-    clearTimeout(timer);
-    if(index>=0){
-      const [,expected,label]=steps[index];
-      const result=[0,1].map(i=>replay.seen.get(i));
-      const warnings=result.map(r=>expected.split(",").every(name=>r.alert.includes(name)));
-      const ok=result.every(r=>r.active.join(",")===expected) && (index!==2||warnings.every(Boolean));
-      const li=log.children[index];
-      li.className=ok?"pass":"fail";
-      li.textContent=(ok?"✓ ":"! ")+label;
-      const line=document.createElement("small");
-      const values=index===3 ? warnings.map(shown=>shown?"유지":"사라짐") : result.map(r=>r.active.length+"팀");
-      line.textContent="단독 "+values[0]+" · 키트 "+values[1];
-      li.append(line);
-    }
-    if(++replay.index===steps.length){endReplay();return;}
-    if(index===2)log.children[3].className="waiting";
-    timer=setTimeout(advance,index===2?5050:index<0||reduceMotion.matches?0:1250);
-  });
-  run.onclick=async()=>{
-    if(replay){reset();return;}
-    mode(phone.matches?"wipe":"both");
-    modes.forEach(b=>b.disabled=true);
-    frames.forEach(f=>{f.inert=true;f.loading="eager";});
-    const id=++generation;
-    replay={id,index:-1,seen:new Map()};
-    pair.classList.add("checking");
-    run.textContent="■ 검증 중지";
-    log.replaceChildren(...steps.map(([, ,label])=>{
-      const li=document.createElement("li");
-      li.textContent=label;
-      return li;
-    }));
-    log.hidden=false;
-    scaleFrames();
-    bench.scrollIntoView({block:"start",behavior:reduceMotion.matches?"instant":"smooth"});
-    deadline();
-    try{
-      const docs=await Promise.all(frames.map(async f=>{
-        const response=await fetch(f.src);
-        if(!response.ok)throw Error("fixture");
-        return response.text();
-      }));
-      if(replay?.id!==id)return;
-      frames.forEach((f,i)=>{
-        f.srcdoc=docs[i]+"<script>addEventListener('load',()=>("+exercise.toString()+")("+id+"))<"+"/script>";
+    $("#again").onclick=reset;
+    // Re-run the two archived scripts with the same extra open ticket at startup.
+    add.onclick=async()=>{
+      if(extra){reset();return;}
+      const request=++generation;
+      try{
+        const files=await Promise.all(frames.map(async f=>{
+          const r=await fetch(f.src);
+          if(!r.ok)throw Error("fixture");
+          return r.text();
+        }));
+        if(request!==generation)return;
+        const newTicket='<li data-status="open"><span class="avatar violet">김</span><div><h2>초대 링크가 만료됐어요</h2><p class="meta">테스트로 추가한 문의</p></div><span class="status">열림</span></li>';
+        frames.forEach((f,i)=>f.srcdoc=files[i].replace("</ul>",newTicket+"</ul>"));
+        extra=true;
+        add.setAttribute("aria-pressed","true");
+        add.textContent="추가한 문의 빼기";
+        $(".bench-note").textContent="실제 목록은 전체 4건, 열림 3건입니다. 필터 숫자를 비교하세요.";
+      }catch{
+        if(request===generation)$(".bench-note").textContent="원본을 불러오지 못했습니다. 다시 시도하세요.";
+      }
+    };
+    // This adapter runs only in a sandboxed copy on explicit replay. It drives the
+    // original UI via clicks, then reports the pressed buttons, never a predicted score.
+    function exercise(id){
+      const shows=()=>[...document.querySelectorAll("button.show")];
+      function report(action) {
+        const active=shows().filter(b=>b.getAttribute("aria-pressed")==="true")
+          .map(b=>b.querySelector(".name,.artist").textContent.trim()).sort();
+        const alert=document.querySelector('[role="alert"]').textContent;
+        parent.postMessage({id, action, active, alert, kind:"schedule-check"},"*");
+      }
+      addEventListener("message",event=>{
+        if(event.source!==parent || event.data?.id!==id)return;
+        if(event.data.name==="check"){ report("check"); return; }
+        const button=shows().find(b=>b.textContent.includes(event.data.name));
+        if(!button)return;
+        scrollTo(0,scrollY+button.getBoundingClientRect().top-innerHeight*.42);
+        button.click();
+        report(event.data.name);
       });
-    }catch{
-      if(replay?.id!==id)return;
-      endReplay();
-      log.textContent="결과물을 불러오지 못했습니다. 다시 시도하세요.";
+      report("ready");
     }
-  };
 
-  const dialog=$("#test-brief");
-  $("#read-brief").onclick=()=>dialog.showModal();
-  function display(example){
-    key=example;
+    const run=$("#test-both"), log=$("#replay-log");
+    const steps=[
+      ["오후네시","오후네시","19:00 오후네시 담기"],
+      ["한낮","오후네시,한낮","19:40 한낮 이어 담기"],
+      ["파동","오후네시,한낮","파동과 두 팀의 충돌 확인"],
+      ["check","오후네시,한낮","5초 뒤 경고 비교"]
+    ];
+    let replay=null, timer;
+    function endReplay(){
+      clearTimeout(timer);
+      if(replay){
+        replay=null;
+        modes.forEach(b=>b.disabled=false);
+        mode(bench.dataset.mode);
+      }
+      run.textContent="▶ 8초 동시 검증";
+      pair.classList.remove("checking");
+    }
+    function deadline(){
+      clearTimeout(timer);
+      timer=setTimeout(()=>{
+        endReplay();
+        log.textContent="검증 응답이 지연됐습니다. 초기화한 뒤 다시 시도하세요.";
+      },9000);
+    }
+    function advance(){
+      if(!replay)return;
+      const [name,,instruction]=steps[replay.index];
+      const current=log.children[replay.index];
+      current.className="current";
+      current.textContent=instruction;
+      replay.seen.clear();
+      deadline();
+      for(const frame of frames) frame.contentWindow.postMessage({id:replay.id,name},"*");
+    }
+    if (key==="festival") window.addEventListener("message",e=>{
+      if(!replay || e.data?.kind!=="schedule-check" || e.data.id!==replay.id ||
+         !Array.isArray(e.data.active) || typeof e.data.alert!=="string")return;
+      const side=frames.findIndex(f=>f.contentWindow===e.source);
+      if(side<0||replay.seen.has(side))return;
+      const index=replay.index;
+      if(e.data.action!==(index<0?"ready":steps[index][0]))return;
+      replay.seen.set(side,e.data);
+      if(replay.seen.size<2)return;
+      clearTimeout(timer);
+      if(index>=0){
+        const [,expected,label]=steps[index];
+        const result=[0,1].map(i=>replay.seen.get(i));
+        const warnings=result.map(r=>expected.split(",").every(name=>r.alert.includes(name)));
+        const ok=result.every(r=>r.active.join(",")===expected) && (index!==2||warnings.every(Boolean));
+        const li=log.children[index];
+        li.className=ok?"pass":"fail";
+        li.textContent=(ok?"✓ ":"! ")+label;
+        const line=document.createElement("small");
+        const values=index===3 ? warnings.map(shown=>shown?"유지":"사라짐") : result.map(r=>r.active.length+"팀");
+        line.textContent="단독 "+values[0]+" · 키트 "+values[1];
+        li.append(line);
+      }
+      if(++replay.index===steps.length){endReplay();return;}
+      if(index===2)log.children[3].className="waiting";
+      timer=setTimeout(advance,index===2?5050:index<0||reduceMotion.matches?0:1250);
+    });
+    run.onclick=async()=>{
+      if(replay){reset();return;}
+      mode(phone.matches?"wipe":"both");
+      modes.forEach(b=>b.disabled=true);
+      frames.forEach(f=>{f.inert=true;f.loading="eager";});
+      const id=++generation;
+      replay={id,index:-1,seen:new Map()};
+      pair.classList.add("checking");
+      run.textContent="■ 검증 중지";
+      log.replaceChildren(...steps.map(([, ,label])=>{
+        const li=document.createElement("li");
+        li.textContent=label;
+        return li;
+      }));
+      log.hidden=false;
+      scaleFrames();
+      bench.scrollIntoView({block:"start",behavior:reduceMotion.matches?"instant":"smooth"});
+      deadline();
+      try{
+        const docs=await Promise.all(frames.map(async f=>{
+          const response=await fetch(f.src);
+          if(!response.ok)throw Error("fixture");
+          return response.text();
+        }));
+        if(replay?.id!==id)return;
+        frames.forEach((f,i)=>{
+          f.srcdoc=docs[i]+"<script>addEventListener('load',()=>("+exercise.toString()+")("+id+"))<"+"/script>";
+        });
+      }catch{
+        if(replay?.id!==id)return;
+        endReplay();
+        log.textContent="결과물을 불러오지 못했습니다. 다시 시도하세요.";
+      }
+    };
+
     const item=examples[key];
     bench.dataset.test=key;
     $("#job-code").textContent = {festival:"01",review:"01B",inbox:"02",layout:"03"}[key];
-    playPrint($(".brief"));
-    tabs.forEach(b=>b.setAttribute("aria-pressed",b.dataset.example===key));
-    for(const [target,property] of Object.entries({request:"title","try-it":"tip",credit:"credit",observation:"finding",tradeoff:"detail","original-request":"brief",protocol:"protocol"}))
+
+
+    for(const [target,property] of Object.entries({request:"title","try-it":"tip",credit:"credit",observation:"finding",tradeoff:"detail"}))
       $("#"+target).textContent=item[property];
     $("#method").href=reports+item.report;
     add.hidden=key!=="inbox";
     run.hidden=key!=="festival";
-    $("#review-diff").hidden=run.hidden;
-    $("#trial-cost").hidden=run.hidden;
+
+    if (run.hidden) $("#trial-cost").remove();
     $("#device-size").hidden=key!=="review";
     $("#resize-layout").hidden=key!=="layout";
     all(".cap strong").forEach((label,i)=>{
@@ -275,22 +300,36 @@
       all(".wipe-labels span")[i].textContent=item.labels[i];
       modes[i+2].textContent=item.labels[i];
     });
-    reset();
-    if(!reduceMotion.matches){
-      pair.getAnimations().forEach(a=>a.cancel());
-      pair.animate([{opacity:.5,transform:"translateY(7px)"},{opacity:1,transform:"none"}],{duration:230,easing:"ease-out"});
+    // Reserve the full comparison height immediately, but only prepare nearby documents.
+    if (!("IntersectionObserver" in window)) return reset();
+    const near = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) load();
+    }, {rootMargin:"600px 0px"});
+    function load() {
+      near.disconnect();
+      if (!generation) reset();
     }
+    near.observe(bench);
+    bench.addEventListener("focusin", load, {once:true});
+    bench.addEventListener("pointerdown", load, {once:true});
+    mode(bench.dataset.mode,false); // ResizeObserver measures after the four sheets are installed.
   }
-  tabs.forEach(b=>b.onclick=()=>{if(key!==b.dataset.example) display(b.dataset.example);});
+  // Keep all sandboxed pages mounted. Reorder the reading flow without resetting any exercise.
+  function prioritize(job) {
+    const first = comparisons.findIndex(sheet => sheet.dataset.example === job);
+    comparisons.forEach((sheet,i) => {
+      sheet.style.order = (i - first + comparisons.length) % comparisons.length;
+    });
+  }
   document.addEventListener("keydown",e=>{
-    if(e.defaultPrevented||e.isComposing||e.altKey||e.metaKey||e.ctrlKey||e.target.closest("dialog,input,textarea,select,[contenteditable]")||$("dialog[open],.topnav.expanded"))return;
-    if($(".flight").getBoundingClientRect().bottom>innerHeight*.5 && e.key==="Enter" && !e.target.closest("a,button,summary")){
+    if(e.defaultPrevented||e.isComposing||e.altKey||e.metaKey||e.ctrlKey||e.target.closest("dialog,input,textarea,select,[contenteditable]")||document.querySelector("dialog[open],.topnav.expanded"))return;
+    if(document.querySelector(".flight").getBoundingClientRect().bottom>innerHeight*.5 && e.key==="Enter" && !e.target.closest("a,button,summary")){
       e.preventDefault();
-      if (!e.repeat) ($("#walkthrough").hidden ? $(".launch") : $("#tour-next")).click();
-    }else if(/^[1234]$/.test(e.key)&&$("#showroom").getBoundingClientRect().top<innerHeight && bench.getBoundingClientRect().bottom>0){
-      tabs[+e.key-1].click();
+      if (!e.repeat) document.querySelector(".launch").click();
+    } else if (/^[1234]$/.test(e.key)) {
+      const rect = series.getBoundingClientRect();
+      if (rect.top < innerHeight && rect.bottom > 0) visit(comparisons[Number(e.key)-1]);
     }
   });
-  display(key);
-  setupPrinter(examples, display);
+  setupPrinter(examples,prioritize);
 })();

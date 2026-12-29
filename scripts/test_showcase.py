@@ -2,6 +2,7 @@
 from hashlib import sha256
 from html.parser import HTMLParser
 import json
+import re
 import sqlite3
 
 import compare_routing as report
@@ -16,18 +17,17 @@ class Links(HTMLParser):
         self.ids = []
         self.targets = set()
         self.assets = set()
-        self.samples = []
+        self.classes = set()
         self.shortcuts = []
         self.frames = []
-        self.controls = {key: [] for key in ("data-key", "data-story", "data-example", "data-place")}
+        self.controls = {key: [] for key in ("data-key", "data-story", "data-sample", "data-step", "data-demo", "data-domain", "data-pilot", "data-place")}
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
         for key in self.controls:
             if key in attrs:
                 self.controls[key].append(attrs[key])
-        if "data-sample" in attrs:
-            self.samples.append((attrs["data-sample"], attrs["aria-pressed"]))
+        self.classes.update(attrs.get("class", "").split())
         if "aria-keyshortcuts" in attrs:
             self.shortcuts.append((attrs["aria-keyshortcuts"], attrs.get("aria-pressed")))
         if "id" in attrs:
@@ -144,8 +144,13 @@ class ShowcaseTests(unittest.TestCase):
         page.feed((ROOT / "index.html").read_text())
         jobs = page.controls["data-key"]
         self.assertEqual(jobs, ["festival", "inbox", "layout"])
-        self.assertEqual(jobs, page.controls["data-story"])
-        self.assertTrue(set(jobs) <= set(page.controls["data-example"]))
+        script = (ROOT / "assets/compare.js").read_text()
+        titles = script.split("const titles = {", 1)[1].split("}", 1)[0]
+        cases = re.findall(r'([a-z]+):"', titles)
+        self.assertCountEqual(cases, jobs + ["review"])
+        self.assertTrue({"ticket-bed", "ticket-sheet", "print-steps", "probe-roll", "print-run"} <= page.classes)
+        self.assertTrue({"crew-0", "crew-1", "crew-2"} <= set(page.ids))
+        self.assertTrue({"assets/scroll.css", "assets/scroll.js"} <= page.assets)
         self.assertEqual(page.controls["data-place"], ["0", "1", "2"])
         self.assertTrue({"draw-call", "draw-name", "ticket", "job-status"} <= set(page.ids))
         self.assertTrue({"assets/bamseom.svg", "assets/explore.webp", "assets/review.webp", "assets/verify.webp"} <= page.assets)
@@ -153,8 +158,12 @@ class ShowcaseTests(unittest.TestCase):
     def test_comparison_and_playground_shortcuts(self):
         page = Links()
         page.feed((ROOT / "index.html").read_text())
-        self.assertEqual(page.samples, [("inbox", "true"), ("motion", "false"), ("guide", "false")])
-        self.assertCountEqual(page.shortcuts, [("1", "true"), ("2", "false"), ("3", "false"), ("4", "false"), ("Enter", None)])
+        for tab in ("data-story", "data-sample", "data-step", "data-demo", "data-domain", "data-pilot"):
+            self.assertEqual(page.controls[tab], [], tab)
+        self.assertTrue({"inbox", "press-demo", "samples"} <= set(page.ids))
+        self.assertIn("guide-panel", page.classes)
+        self.assertEqual(page.shortcuts, [("Enter", None)])
+        self.assertIn('sheet.setAttribute("aria-keyshortcuts",i+1)', (ROOT / "assets/compare.js").read_text())
         self.assertIn("assets/flight.js", page.assets)
         self.assertIn("assets/flight.css", page.assets)
 
@@ -173,9 +182,10 @@ class ShowcaseTests(unittest.TestCase):
         self.assertTrue({"bench", "again", "ticket", "start-tour", "test-both", "replay-log", "device-size", "add-row", "panel-width", "test-brief"} <= set(page.ids))
         self.assertEqual(len(page.frames), 2)
         self.assertTrue({"assets/printer.webp", "assets/studio.css", "assets/printer.js"} <= page.assets)
-        self.assertTrue({"walkthrough","tour-next","tour-close","role-example"} <= set(page.ids))
+        self.assertTrue({"walkthrough","tour-title","tour-copy-button","role-example"} <= set(page.ids))
         for frame in page.frames:
             self.assertEqual(frame["sandbox"], "allow-scripts")
+            self.assertEqual(frame["loading"], "lazy")
             self.assertTrue(frame["title"])
         for name in ("festival", "inbox", "layout"):
             for side in (("before", "draft", "after") if name == "festival" else ("before", "after")):

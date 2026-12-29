@@ -1,5 +1,6 @@
 // One machined segment per archived request, swept along a trefoil.
-(() => {
+// Compile shaders only when the routing archive is within the next screen.
+function mountKnot() {
   const canvas = document.querySelector("#knot");
   const toggle = document.querySelector("#spin");
   const reset = document.querySelector("#recenter");
@@ -234,4 +235,13 @@
   playback(running);
   draw();
   canvas.parentElement.classList.add("rendered");
-})();
+}
+
+if ("IntersectionObserver" in window) {
+  const knotObserver = new IntersectionObserver(entries => {
+    if (!entries.some(entry => entry.isIntersecting)) return;
+    knotObserver.disconnect();
+    mountKnot();
+  }, {rootMargin:"640px 0px"});
+  knotObserver.observe(document.querySelector("#routing"));
+}

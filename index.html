@@ -17,12 +17,12 @@
       content="GPT-6.3 Astra, GPT-6.2 Sol과 전문 에이전트 3개를 위한 설정. 한국어 요청 105건의 스킬 선택과 실무 10건의 결과물·토큰을 검증했습니다."
     />
     <meta property="og:url" content="https://seung-won-yu.github.io/codex-agent-kit/" />
-    <meta property="og:image" content="https://seung-won-yu.github.io/codex-agent-kit/assets/cover.png?v=folio2" />
+    <meta property="og:image" content="https://seung-won-yu.github.io/codex-agent-kit/assets/cover.png?v=roll4" />
     <meta property="og:image:width" content="1280" />
     <meta property="og:image:height" content="640" />
     <meta property="og:image:alt" content="Codex Agent Kit. 세 가지 작업의 결과를 비교하는 티켓 프린터" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:image" content="https://seung-won-yu.github.io/codex-agent-kit/assets/cover.png?v=folio2" />
+    <meta name="twitter:image" content="https://seung-won-yu.github.io/codex-agent-kit/assets/cover.png?v=roll4" />
     <meta name="twitter:title" content="Codex Agent Kit | 한 줄 넣고, 결과 뽑기." />
     <meta
       name="twitter:description"
@@ -30,7 +30,7 @@
     />
     <link rel="canonical" href="https://seung-won-yu.github.io/codex-agent-kit/" />
     <title>Codex Agent Kit | 에이전트 사용법과 실제 결과물 비교</title>
-    <link rel="icon" href="assets/favicon.svg?v=folio2" type="image/svg+xml" />
+    <link rel="icon" href="assets/favicon.svg?v=roll4" type="image/svg+xml" />
     <script>
       (() => {
         try {
@@ -44,20 +44,21 @@
     </script>
     <noscript>
       <style>
-        .duo-controls, .duo-grid, .duo-install, .draw-skill, .showcase, .kit-scopes, a[href="#routing"], #mission-route, .brief, #bench, .verdict, .compare-tabs, .intro-actions, .pad-caption, .team-picker, .catalog-body > :not(noscript), .stage-presets, .stage-chrome, .top-actions button, #nav-toggle, .copy-button { display:none !important; }
+        #walkthrough .journey, .duo-controls, .duo-grid, .duo-install, .draw-skill, .showcase, .kit-scopes, a[href="#routing"], #mission-route, .brief, #bench, .verdict, .compare-tabs, .intro-actions, .pad-caption, .team-picker, .catalog-body > :not(noscript), .stage-presets, .stage-chrome, .top-actions button, #nav-toggle, .copy-button { display:none !important; }
       </style>
     </noscript>
     <link rel="preload" href="assets/printer.webp" as="image" />
     <link rel="preload" href="assets/fonts/press-sans.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="assets/app.css?v=folio2" />
-    <link rel="stylesheet" href="assets/showcase.css?v=folio2" />
-    <link rel="stylesheet" href="assets/brand.css?v=folio2" />
-    <link rel="stylesheet" href="assets/flight.css?v=folio2" />
-    <link rel="stylesheet" href="assets/compare.css?v=folio2" />
-    <link rel="stylesheet" href="assets/fullstack.css?v=folio2" />
-    <link rel="stylesheet" href="assets/studio.css?v=folio2" />
-    <link rel="stylesheet" href="assets/folio.css?v=folio2" />
+    <link rel="stylesheet" href="assets/app.css?v=roll4" />
+    <link rel="stylesheet" href="assets/showcase.css?v=roll4" />
+    <link rel="stylesheet" href="assets/brand.css?v=roll4" />
+    <link rel="stylesheet" href="assets/flight.css?v=roll4" />
+    <link rel="stylesheet" href="assets/compare.css?v=roll4" />
+    <link rel="stylesheet" href="assets/fullstack.css?v=roll4" />
+    <link rel="stylesheet" href="assets/studio.css?v=roll4" />
+    <link rel="stylesheet" href="assets/folio.css?v=roll4" />
+    <link rel="stylesheet" href="assets/scroll.css?v=roll4" />
   </head>
   <body class="at-cover">
     <a class="skip-link" href="#main-content">본문으로 건너뛰기</a>
@@ -153,32 +154,8 @@
               <p class="lead">Codex에 스킬 122개와 에이전트 3명을 더했습니다.<br>같은 요청으로 만든 두 결과를 직접 써보세요.</p>
               <div class="intro-actions">
                 <button class="launch" aria-keyshortcuts="Enter" aria-controls="showroom">결과물 비교하기 <svg aria-hidden="true"><use href="#arrow"/></svg></button>
-                <button id="start-tour" aria-controls="walkthrough">어떻게 만들었나요? <span>↗</span></button>
+                <button id="start-tour" aria-controls="walkthrough">티켓 따라가기 <span>↓</span></button>
               </div>
-            </div>
-            <div id="walkthrough" hidden>
-              <div class="tour-bar">
-                <div role="group" aria-label="체험할 작업">
-                  <button data-story="festival" aria-pressed="true">공연 시간표</button>
-                  <button data-story="inbox" aria-pressed="false">문의함</button>
-                  <button data-story="layout" aria-pressed="false">모바일</button>
-                </div>
-                <button id="tour-close" aria-label="사용법 체험 닫기">×</button>
-              </div>
-              <div class="tour-steps" role="group" aria-label="작업 단계">
-                <button data-step="0">01 요청</button><button data-step="1">02 선택</button>
-                <button data-step="2">03 제작</button><button data-step="3">04 검증</button>
-              </div>
-              <div id="tour-story" aria-live="polite" aria-atomic="true">
-                <h2 id="tour-title"></h2>
-                <p id="tour-copy"></p>
-                <span id="tour-result"></span>
-              </div>
-              <div class="tour-actions">
-                <button id="tour-next"></button>
-                <button id="tour-copy-button">요청 복사</button>
-              </div>
-              <textarea id="tour-select" aria-label="복사할 요청 원문" readonly hidden></textarea>
             </div>
           </div>
           <div class="instrument">
@@ -212,9 +189,29 @@
                   </span>
                 </button>
               </div>
-              <span class="pull-note" aria-hidden="true">당겨 보세요<svg viewBox="0 0 85 44"><path d="M81 2C82 24 63 35 9 29M22 22L7 29L19 39"/></svg></span>
+              <span class="pull-note" aria-hidden="true">아래로 쭉<svg viewBox="0 0 85 44"><path d="M81 2C82 24 63 35 9 29M22 22L7 29L19 39"/></svg></span>
             </div>
             <span class="sr-only" id="job-status" role="status"></span>
+          </div>
+        </div>
+      </section>
+      <section id="walkthrough" aria-labelledby="tour-title">
+        <div class="journey">
+          <div class="landing" aria-hidden="true">
+            <div class="ticket-bed"><div class="ticket-sheet"></div></div>
+            <div class="proof-seal"><svg viewBox="0 0 100 100">
+              <defs><path id="seal-circle" d="M50 50m-37 0a37 37 0 1 1 74 0a37 37 0 1 1 -74 0"/></defs>
+              <circle cx="50" cy="50" r="48"/><circle cx="50" cy="50" r="31"/>
+              <text><textPath href="#seal-circle" textLength="230">CODEX AGENT KIT  •  VERIFIED  •  </textPath></text>
+              <path d="M34 50l11 12 23-24" stroke-width="8"/>
+            </svg></div>
+          </div>
+          <div class="run-sheet">
+            <p class="work-no"></p>
+            <h2 id="tour-title"></h2>
+            <ol class="print-steps"></ol>
+            <button id="tour-copy-button">요청 원문 복사</button>
+            <textarea id="tour-select" aria-label="복사할 요청 원문" readonly hidden></textarea>
           </div>
         </div>
         <nav class="numbers" aria-label="구성과 실제 검증 결과">
@@ -224,6 +221,7 @@
           <a href="#models"><b>20<small>/20</small></b><span>실제 스킬 읽기</span></a>
         </nav>
       </section>
+
       <dialog id="skill-draw" aria-labelledby="draw-name">
         <button type="button" id="draw-close" aria-label="스킬 티켓 닫기">×</button>
         <div class="collectible" aria-live="polite">
@@ -249,13 +247,10 @@
         <div class="section-index"><span>01</span> 결과물 비교</div>
         <div class="compare-intro">
           <h2 id="showroom-title">같은 요청, 두 결과</h2>
-          <div class="compare-tabs" role="group" aria-label="비교할 과제">
-            <button data-example="festival" aria-keyshortcuts="1" aria-pressed="true">공연 시간표</button>
-            <button data-example="review" aria-keyshortcuts="2" aria-pressed="false">검토 전후</button>
-            <button data-example="inbox" aria-keyshortcuts="3" aria-pressed="false">문의함</button>
-            <button data-example="layout" aria-keyshortcuts="4" aria-pressed="false">화면 폭</button>
-          </div>
+          <p class="section-note">위에서 뽑은 작업부터 시작합니다. 아래로 이어지는 네 가지 비교에서 결과물을 직접 조작해 보세요.</p>
         </div>
+        <div class="print-run">
+          <article class="comparison">
         <div class="brief">
           <div class="job-stub" aria-hidden="true"><b id="job-code">01</b><i></i></div>
           <div><h3 id="request"></h3><p id="try-it" class="section-note"></p></div>
@@ -298,10 +293,7 @@
           <div><p id="tradeoff"></p><a id="method" href="docs/evaluations/2026-12-22-festival.md">측정 조건과 근거 ↗</a></div>
         </div>
         <p id="trial-cost">12월 22일 시간표 실험(Terra 검증)의 상위 세션 토큰은 단독 <b>1,154,362</b>개, 키트 <b>1,475,988</b>개였습니다. 기존 실무 10건과 별도로 측정했습니다.</p>
-        <div id="review-diff">
-          <h3>제출 전에 잡은 오류</h3>
-          <div><b>단독 작업 · 자체 검토</b><p>시간표에서 빠진 18시 40분을 복원해 다음 공연이 옆 칸으로 밀리지 않도록 했습니다.</p></div>
-          <div><b>키트 적용 · verifier 검토</b><p>검증 에이전트가 작은 화면에서 사라지는 축제 설명과 내 시간표 고정 문제를 찾아냈습니다.</p></div>
+          </article>
         </div>
         <dialog id="test-brief" aria-labelledby="brief-title">
           <form method="dialog"><button aria-label="닫기">×</button></form>
@@ -310,20 +302,23 @@
           <p id="protocol"></p>
         </dialog>
         <noscript><a href="assets/cases/festival-before.html">단독 작업</a> · <a href="assets/cases/festival-after.html">키트 적용</a></noscript>
-        <details id="samples">
-          <summary>실무 검증 예시 3개 <span>문의함 · 버튼 모션 · 안내서</span></summary>
-        <noscript><a href="https://github.com/Seung-Won-Yu/codex-agent-kit/blob/main/docs/evaluations/2026-12-22-work.md">실습 결과 보고서 읽기 ↗</a></noscript>
-        <div class="showcase">
-          <div class="samples" role="group" aria-label="실습 결과물 선택">
-            <button data-sample="inbox" aria-pressed="true"><small>E04 / PRODUCT</small><b>고객지원 문의함</b><span>열린 문의만 골라보고 전체 목록으로 돌아오세요.</span></button>
-            <button data-sample="motion" aria-pressed="false"><small>E08 / MOTION</small><b>버튼 모션</b><span>저장 버튼을 연속으로 눌러 반응과 복귀를 확인하세요.</span></button>
-            <button data-sample="guide" aria-pressed="false"><small>E10 / WRITING</small><b>신입 안내서</b><span>전송 사고를 막는 모의 실행 절차와 복구 방법입니다.</span></button>
-          </div>
+        <section id="samples" aria-labelledby="sample-title">
+          <h3 id="sample-title">실무 검증 예시 3개</h3>
+          <noscript><a href="https://github.com/Seung-Won-Yu/codex-agent-kit/blob/main/docs/evaluations/2026-12-22-work.md">실습 결과 보고서 읽기 ↗</a></noscript>
+          <div class="showcase">
+            <header><small>E04 / PRODUCT</small><h4>고객지원 문의함</h4><p>열린 문의만 골라보고 전체 목록으로 돌아오세요.</p></header>
           <div class="sample-window">
             <div class="sample-chrome"><i></i><span id="artifact-name">E04 · product-frontend-engineer</span>
               <button id="compact" type="button" aria-pressed="false">모바일 보기</button></div>
             <div id="artifact" aria-live="polite">
-              <div class="press-panel" hidden>
+              <div id="inbox" role="region" aria-label="실습용 고객지원 문의함"></div>
+            </div>
+            <p id="artifact-note">후속 실습 · 전체 3건, 열림 2건 · 키보드와 320·390·1,280px에서 확인</p>
+          </div>
+        </div>
+          <div class="showcase">
+            <header><small>E08 / animate</small><h4>버튼 모션</h4><p>저장 버튼을 연속으로 눌러 반응과 복귀를 확인하세요.</p><p>실습 CSS 재현 · 160ms 동안 97%로 축소 · 모션 감소 시 효과 없음 · 실제 저장 없이 동작합니다.</p></header>
+              <div class="press-panel">
                 <div class="motion-meter" aria-hidden="true">
                   <div><span>PRESS CURVE</span><b>160 ms</b></div>
                   <svg viewBox="0 0 320 126" fill="none">
@@ -337,7 +332,10 @@
                 <button type="button" id="press-demo">저장</button>
                 <p role="status" id="press-status">길게 눌러 변화를 확인하세요</p>
               </div>
-              <article class="guide-panel" hidden>
+          </div>
+          <div class="showcase">
+            <header><small>E10 / technical-writer</small><h4>신입 안내서</h4><p>가상의 메일 도구에 대한 안내서입니다. 이 페이지에서는 명령을 실행하지 않습니다.</p></header>
+              <article class="guide-panel">
                 <h3>메일 전송 없이 첫 실행하기</h3>
                 <p><strong>실제 전송 금지</strong> — <code>--dry-run</code>을 빼면 실제 메일이 발송됩니다. 반드시 이 옵션을 포함하세요.</p>
                 <b>첫 실행</b>
@@ -351,12 +349,8 @@
                   <li>위의 <code>--dry-run</code> 명령을 다시 실행하고 <code>READY 3</code>이 표시되는지 확인하세요.</li>
                 </ol>
               </article>
-              <div id="inbox" role="region" aria-label="실습용 고객지원 문의함"></div>
-            </div>
-            <p id="artifact-note">후속 실습 · 전체 3건, 열림 2건 · 키보드와 320·390·1,280px에서 확인</p>
           </div>
-        </div>
-        </details>
+        </section>
       </section>
         <a class="next-stop" href="#agents">에이전트 사용법 보기 <svg aria-hidden="true"><use href="#arrow"/></svg></a>
       </div>
@@ -386,16 +380,11 @@
                 <strong>Verify</strong><span class="serial">CODEX AGENT KIT<i></i></span>
               </span>
             </button>
-            <span>← &nbsp; 작업증을 넘겨 보세요 &nbsp; →</span>
+            <span>아래로 내려 다음 작업증 보기 ↓</span>
           </div>
           <div class="team-file">
-            <div class="team-picker" role="group" aria-label="담당 선택">
-              <button type="button" data-pilot="0" aria-pressed="true">탐색</button>
-              <button type="button" data-pilot="1" aria-pressed="false">리뷰</button>
-              <button type="button" data-pilot="2" aria-pressed="false">검증</button>
-            </div>
             <div class="layer-list">
-          <article class="layer-item">
+          <article class="layer-item" id="crew-0">
             <span class="layer-index">01</span>
             <div>
               <h3>explorer-fast</h3>
@@ -408,7 +397,7 @@
               </dl>
             </div>
           </article>
-          <article class="layer-item">
+          <article class="layer-item" id="crew-1">
             <span class="layer-index">02</span>
             <div>
               <h3>reviewer-deep</h3>
@@ -421,7 +410,7 @@
               </dl>
             </div>
           </article>
-          <article class="layer-item">
+          <article class="layer-item" id="crew-2">
             <span class="layer-index">03</span>
             <div>
               <h3>verifier</h3>
@@ -435,14 +424,15 @@
             </div>
           </article>
         </div>
+            <template id="role-template">
             <div class="role-brief">
               <div><b>이렇게 요청해 보세요</b><button type="button" data-copy-target="role-example" aria-label="에이전트 요청 복사">복사</button></div>
               <p id="role-example" aria-live="polite"></p>
             </div>
             <div class="mission">
               <a href="?case=R11#routing" id="mission-route">병렬 조사 사례 <span>R11 ↗</span></a>
-              <a class="in-file" href="#setup">작업 범위 비교 ↓</a>
             </div>
+            </template>
           </div>
         </div>
       </section>
@@ -451,7 +441,7 @@
           <div>
             <p class="duo-label">모델 비교 &nbsp; / &nbsp; 6개 분야 · 25개 스킬</p>
             <h2 id="model-title">Astra <i>×</i> Sol</h2>
-            <p class="section-note">한국어 요청 10개를 두 모델에 각각 맡겼습니다. 20번 모두 예상한 스킬을 읽었습니다. 화살표로 요청을 넘겨 각 모델이 읽은 스킬과 토큰 사용량을 비교해 보세요.</p>
+            <p class="section-note">한국어 요청 10개를 두 모델에 각각 맡겼습니다. 20번 모두 예상한 스킬을 읽었습니다. 아래로 내리면 계기판이 각 요청의 토큰 사용량을 따라갑니다.</p>
           </div>
           <div class="instrument">
             <div class="meters" aria-hidden="true">
@@ -465,84 +455,23 @@
             </div>
           </div>
         </div>
-        <div class="duo-controls" role="group" aria-label="비교할 개발 분야">
-          <button data-domain="design" aria-pressed="false">디자인</button>
-          <button data-domain="games" aria-pressed="false">게임</button>
-          <button data-domain="frontend" aria-pressed="false">프런트엔드</button>
-          <button data-domain="backend" aria-pressed="false">백엔드</button>
-          <button data-domain="database" aria-pressed="true">데이터베이스</button>
-          <button data-domain="analysis" aria-pressed="false">분석</button>
+        <div class="probe-roll"></div>
+        <div class="source-roll">
+          <p>각 프로필 high · 캐시를 포함한 입력과 출력의 합계 · 요청에서 공통 실행 조건은 생략했습니다. <a href="https://github.com/Seung-Won-Yu/codex-agent-kit/blob/main/docs/evaluations/2026-12-23-refresh.md">측정 기록 ↗</a></p>
+          <details>
+            <summary>분야별 스킬 25개와 설치 명령</summary>
+            <p>GitHub CLI 로그인 후 <a href="#install">키트 저장소</a>에서 실행하세요. 기존 동명 스킬은 유지합니다.</p>
+            <div class="source-list"></div>
+          </details>
         </div>
-        <div class="duo-grid" aria-live="polite" aria-atomic="true">
-          <div class="duo-test">
-            <p class="duo-label">실제 요청에서 공통 실행 조건만 뺐습니다</p>
-            <blockquote id="probe-prompt"></blockquote>
-            <div id="probe-result"></div>
-            <p>각 프로필 high · 입력과 출력 합계, 캐시 포함 · <a href="https://github.com/Seung-Won-Yu/codex-agent-kit/blob/main/docs/evaluations/2026-12-23-refresh.md">측정 기록 ↗</a></p>
-          </div>
-          <div class="duo-links">
-            <p class="duo-label" id="group-label"></p>
-            <div id="group-list"></div>
-          </div>
-        </div>
-        <div class="duo-install">
-          <code id="group-command"></code>
-          <button type="button" data-copy-target="group-command">복사</button>
-        </div>
-        <p class="duo-footer">GitHub CLI 로그인 후 <a href="#install">키트 저장소</a>에서 실행하세요. 기존 동명 스킬은 유지합니다.</p>
         <noscript><a href="https://github.com/Seung-Won-Yu/codex-agent-kit/blob/main/docs/specialists.md">분야별 설치와 출처 보기</a></noscript>
       </section>
       <section class="lab product-stage" id="setup" aria-labelledby="story-title">
         <div class="lab-head">
           <div><h2 id="story-title">어디까지 맡길까?</h2></div>
-          <p class="section-note">요청을 바꾸면 수정 권한과 담당 스킬이 어떻게 달라지는지 보여주는 시연입니다. 모델은 호출하지 않습니다.</p>
+          <p class="section-note">수정 권한과 담당 스킬은 한마디로도 달라집니다. 아래 네 가지는 모델을 호출하지 않는 예시입니다.</p>
         </div>
-        <div class="stage-chrome">
-          <button id="demoRun" type="button" aria-label="현재 요청 처리 흐름 다시 실행">↻ 다시 실행</button>
-        </div>
-        <div class="stage-presets" role="group" aria-label="데모 요청 선택">
-          <button type="button" data-demo="direct" aria-pressed="false">바로 처리</button>
-          <button type="button" data-demo="build" aria-pressed="true">보정 후 작업</button>
-          <button type="button" data-demo="inspect" aria-pressed="false">원인만 보기</button>
-          <button type="button" data-demo="secure" aria-pressed="false">민감 작업</button>
-        </div>
-        <ol class="stage-progress" aria-label="현재 요청 처리 단계">
-          <li data-stage-phase="interpret"><span>01</span><b>Interpret</b><em>의도 정리</em></li>
-          <li data-stage-phase="permission"><span>02</span><b>Permission</b><em>권한 확인</em></li>
-          <li data-stage-phase="route"><span>03</span><b>Route</b><em>스킬 선택</em></li>
-          <li data-stage-phase="verify"><span>04</span><b>Verify</b><em>결과 검증</em></li>
-        </ol>
-        <p class="visually-hidden" id="demoStatus" aria-live="polite">요청 처리 준비됨</p>
-        <div class="stage-body">
-          <div class="stage-prompt">
-            <span class="stage-label">접수한 요청</span>
-            <p id="demoPrompt">“이 메모로 신입이 혼자 실습할 수 있게 안내문을 만들어줘”</p>
-            <span class="stage-permission" id="demoPermission">workspace-write</span>
-          </div>
-          <div class="stage-arrow" aria-hidden="true">
-            <span></span>
-          </div>
-          <div class="stage-result" id="demoResult" aria-live="polite">
-            <span class="stage-label" id="demoIntake">보정 사용 · intent-refiner</span>
-            <h2 id="demoTitle">혼자 따라 할 수 있는 안내서 작성</h2>
-            <p id="demoSummary">대상과 사용 목적을 기준으로 준비·실습 순서·성공 확인을 보완하고, 확인된 명령은 보존합니다.</p>
-            <p class="stage-check" id="demoCheck">완료 기준: 초보자가 안내문만 보고 실습을 끝내고 성공 여부를 알 수 있음</p>
-          </div>
-          <div class="stage-slots" aria-label="스킬 조합 슬롯">
-            <span data-slot="primary" class="is-active">
-              <small>담당 스킬</small><em>technical-writer</em>
-            </span>
-            <span data-slot="adapter">
-              <small>결과 형식</small><em>필요 없음</em>
-            </span>
-            <span data-slot="verifier">
-              <small>검증</small><em>필요 없음</em>
-            </span>
-            <span data-slot="safety">
-              <small>안전 검토</small><em>필요 없음</em>
-            </span>
-          </div>
-        </div>
+        <div class="work-orders"></div>
       </section>
         <a class="next-stop" href="#skills">스킬 도감 열기 <svg aria-hidden="true"><use href="#arrow"/></svg></a>
       </div>
@@ -774,16 +703,17 @@
         <a href="https://github.com/Seung-Won-Yu/codex-agent-kit">Source on GitHub</a>
       </nav>
     </footer>
-    <script src="assets/skills.js?v=folio2"></script>
-    <script src="assets/app.js?v=folio2"></script>
-    <script src="assets/showcase-data.js?v=folio2"></script>
-    <script src="assets/examples/inbox.js?v=folio2"></script>
-    <script src="assets/showcase.js?v=folio2"></script>
-    <script src="assets/printer.js?v=folio2"></script>
-    <script src="assets/compare.js?v=folio2"></script>
-    <script src="assets/flight.js?v=folio2"></script>
-    <script src="assets/drop.js?v=folio2"></script>
-    <script src="assets/knot.js?v=folio2"></script>
-    <script src="assets/fullstack.js?v=folio2"></script>
+    <script defer src="assets/skills.js?v=roll4"></script>
+    <script defer src="assets/app.js?v=roll4"></script>
+    <script defer src="assets/showcase-data.js?v=roll4"></script>
+    <script defer src="assets/examples/inbox.js?v=roll4"></script>
+    <script defer src="assets/showcase.js?v=roll4"></script>
+    <script defer src="assets/scroll.js?v=roll4"></script>
+    <script defer src="assets/printer.js?v=roll4"></script>
+    <script defer src="assets/compare.js?v=roll4"></script>
+    <script defer src="assets/flight.js?v=roll4"></script>
+    <script defer src="assets/drop.js?v=roll4"></script>
+    <script defer src="assets/knot.js?v=roll4"></script>
+    <script defer src="assets/fullstack.js?v=roll4"></script>
   </body>
 </html>

@@ -40,7 +40,7 @@ body { background:var(--white); font-family:PressSans,-apple-system,BlinkMacSyst
 }
 .studio {
   position:relative; display:grid; grid-template-columns:51% 49%; align-items:center;
-  min-height:clamp(540px,calc(100svh - var(--mast) - 86px),1050px); width:var(--rail); margin:auto;
+  min-height:clamp(540px,calc(100svh - var(--mast) - 22px),1050px); width:var(--rail); margin:auto;
   padding-block:clamp(16px,3.5svh,46px) clamp(32px,5svh,72px);
 }
 .console-copy { position:relative; z-index:1; word-break:keep-all }
@@ -53,17 +53,17 @@ body { background:var(--white); font-family:PressSans,-apple-system,BlinkMacSyst
 }
 #hero-title i { font:900 1.05em/.6 var(--display); color:var(--stock); margin-left:.03em }
 .lead { font-size:clamp(17px,1.54vw,25px); font-weight:610; line-height:1.55; letter-spacing:-.034em }
-.intro-actions,.tour-actions { display:flex; align-items:center; gap:26px; margin-top:clamp(22px,3.8svh,44px) }
+.intro-actions { display:flex; align-items:center; gap:26px; margin-top:clamp(22px,3.8svh,44px) }
 .studio button,.role-brief button { border:0; background:transparent; padding:0; font:inherit; cursor:pointer; color:inherit }
-.studio .launch,#tour-next {
+.studio .launch {
   display:inline-flex; align-items:center; gap:27px; background:var(--ink); color:white; border-radius:9px;
   min-height:58px; padding:0 23px; font-size:18px; letter-spacing:-.03em; font-weight:730;
   transition:background .18s,transform .2s;
 }
 .launch svg { height:23px; width:23px; rotate:45deg; transition:translate .25s }
-.studio .launch:hover,#tour-next:hover { background:#1133be; transform:translateY(-2px) }
+.studio .launch:hover:hover { background:#1133be; transform:translateY(-2px) }
 .launch:hover svg { translate:3px 3px }
-#start-tour,#tour-copy-button { display:inline-flex; align-items:center; gap:6px; min-height:44px; font-size:16px; font-weight:700; letter-spacing:-.035em }
+#start-tour { display:inline-flex; align-items:center; gap:6px; min-height:44px; font-size:16px; font-weight:700; letter-spacing:-.035em }
 #start-tour span { font:600 19px var(--display) }
 #start-tour:hover,#tour-copy-button:hover { text-decoration:underline; text-underline-offset:4px }
 .instrument { position:relative; display:grid; place-items:center; isolation:isolate; width:100%; min-width:0 }
@@ -95,7 +95,7 @@ body { background:var(--white); font-family:PressSans,-apple-system,BlinkMacSyst
 .studio :focus-visible { outline:3px solid #10279b; outline-offset:4px }
 .feed { position:absolute; top:42.05%; left:15.8%; width:68.4%; filter:drop-shadow(.3cqw 1cqw .54cqw #4b230c33) drop-shadow(2.5cqw 4cqw 2cqw #50160347) }
 .studio #ticket {
-  display:block; position:relative; width:100%; cursor:grab; touch-action:pan-x pinch-zoom; user-select:none; -webkit-user-select:none;
+  display:block; position:relative; width:100%; cursor:grab; touch-action:pan-y pinch-zoom; user-select:none; -webkit-user-select:none;
   clip-path:inset(0 -30% -50%); text-align:center; --ticket-ink:#1236a4; --paper:#fffaea;
 }
 #ticket:active { cursor:grabbing }
@@ -114,11 +114,11 @@ body { background:var(--white); font-family:PressSans,-apple-system,BlinkMacSyst
 .stub { padding-bottom:1.65cqw; border-bottom:.46cqw solid }
 .ticket-art { height:22cqw; display:grid; place-items:center; margin:1.3cqw 0 .6cqw }
 .ticket-art > * { height:22cqw; width:100%; display:none; object-fit:contain }
-#ticket[data-job=festival] img,#ticket[data-job=inbox] .mail-art,#ticket[data-job=layout] .mobile-art { display:block }
-#ticket[data-job=inbox] { --ticket-ink:#0a483a; --paper:#d7f6bf }
-#ticket[data-job=layout] { --ticket-ink:#272253; --paper:#e6dfff }
-#print-name { display:block; font:900 6.55cqw/1.04 var(--display); letter-spacing:-.064em }
-#print-sub { display:block; font-size:2.72cqw; font-weight:690; letter-spacing:-.04em; margin-top:.9cqw }
+:is(#ticket,.ticket-sheet)[data-job=festival] img,:is(#ticket,.ticket-sheet)[data-job=inbox] .mail-art,:is(#ticket,.ticket-sheet)[data-job=layout] .mobile-art { display:block }
+:is(#ticket,.ticket-sheet)[data-job=inbox] { --ticket-ink:#0a483a; --paper:#d7f6bf }
+:is(#ticket,.ticket-sheet)[data-job=layout] { --ticket-ink:#272253; --paper:#e6dfff }
+:is(#print-name,.print-name) { display:block; font:900 6.55cqw/1.04 var(--display); letter-spacing:-.064em }
+:is(#print-sub,.print-sub) { display:block; font-size:2.72cqw; font-weight:690; letter-spacing:-.04em; margin-top:.9cqw }
 .tear { margin:2.3cqw -4cqw 0; border-top:.32cqw dashed; padding:1.5cqw 4cqw }
 .tear i { font:800 3.8cqw/.85 var(--display) }
 .barcode { display:block; height:3.9cqw; background:repeating-linear-gradient(90deg,currentColor 0 .27cqw,transparent .27cqw .6cqw,currentColor .6cqw .84cqw,transparent .84cqw 1cqw,currentColor 1cqw 2cqw,transparent 2cqw 2.5cqw,currentColor 2.5cqw 3cqw,transparent 3cqw 3.75cqw,currentColor 3.75cqw 4.4cqw,transparent 4.4cqw 4.75cqw) }
@@ -139,21 +139,7 @@ body { background:var(--white); font-family:PressSans,-apple-system,BlinkMacSyst
 .numbers a:focus-visible { outline:2px solid white; outline-offset:-5px }
 .numbers a::after { content:"↗"; font:500 16px/1 var(--display); align-self:center; transition:transform .2s }
 .numbers a:hover::after { transform:translate(3px,-3px) }
-#walkthrough { max-width:600px; width:93%; overflow-wrap:anywhere }
-.tour-bar,.tour-bar>div,.tour-steps,.role-brief>div { display:flex; align-items:center; justify-content:space-between }
-.tour-bar>div { gap:4px; padding:4px; background:var(--surface); border-radius:28px }
-.tour-bar button { padding:10px 16px; font-size:15px; font-weight:650; border-radius:22px }
-.tour-bar [aria-pressed=true] { color:var(--white); background:var(--ink) }
-#tour-close { font:400 29px/1 var(--display); padding:4px; width:42px; height:42px; border:1px solid var(--line) }
-.tour-steps { gap:6px; margin:32px 0 26px }
-.tour-steps button { flex:1; text-align:left; padding:12px 0; font:650 15px/1.4 var(--mono); border-top:3px solid var(--surface-strong); color:var(--muted) }
-.tour-steps button[aria-pressed=true] { color:var(--accent); border-color:currentColor }
-.tour-steps button:hover,.tour-bar button:not([aria-pressed=true]):hover { color:var(--accent) }
-#tour-story { min-height:210px }
-#tour-title { font:780 clamp(30px,3.2vw,52px)/1.17 var(--display); letter-spacing:-.055em }
-#tour-copy { margin:18px 0 22px; font-size:clamp(17px,1.4vw,23px); letter-spacing:-.03em; line-height:1.6 }
-#tour-result { display:block; font:630 clamp(13px,1vw,17px)/1.5 var(--mono); color:var(--accent) }
-#tour-select { width:100%; height:85px; margin-top:12px; color:inherit; background:var(--surface) }
+.role-brief>div { display:flex; align-items:center; justify-content:space-between }
 .section-index { display:flex; align-items:center; gap:12px; font:700 13px/1 var(--mono); letter-spacing:.06em; color:var(--accent); margin:0 0 24px }
 .section-index::after { content:""; height:1px; flex:1; background:var(--line); margin-left:6px }
 .section-index span { background:var(--electric); color:#fff; padding:5px 8px; border-radius:5px }
@@ -168,17 +154,15 @@ body { background:var(--white); font-family:PressSans,-apple-system,BlinkMacSyst
 @media(min-width:1081px) and (max-height:760px) {
   .studio { padding-block:20px 46px }
   .numbers a { padding-block:27px }
-  .tour-steps { margin:20px 0 }
 }
 @media(max-width:1080px) {
   .studio { min-height:clamp(530px,74svh,720px) }
-  .studio .launch,#tour-next { min-height:48px; gap:14px; padding:0 17px; font-size:15px }
-  #start-tour,#tour-copy-button { font-size:14px }
-  .intro-actions,.tour-actions { gap:17px }
+  .studio .launch { min-height:48px; gap:14px; padding:0 17px; font-size:15px }
+  #start-tour { font-size:14px }
+  .intro-actions { gap:17px }
   .numbers a { flex-direction:column; align-items:center; gap:6px; padding:20px 0 }
   .numbers a::after { display:none }
   #hero-title { font-size:10.65vw }
-  .tour-bar button { font-size:14px; padding:9px 10px }
 }
 @media(max-width:760px) {
   :root { --rail:90vw; --edge:5vw }
@@ -189,28 +173,18 @@ body { background:var(--white); font-family:PressSans,-apple-system,BlinkMacSyst
   #hero-title { margin:16px 0; font-size:12vw; line-height:1; letter-spacing:-.045em }
   #hero-title br { display:none }
   .lead { font-size:clamp(17px,4.7vw,21px); line-height:1.37 }
-  .intro-actions,.tour-actions { justify-content:center; gap:18px; margin-top:19px }
+  .intro-actions { justify-content:center; gap:18px; margin-top:19px }
 
 
   .numbers { padding:0 2vw; grid-template-columns:.8fr 1.1fr 1.15fr 1.15fr }
   .numbers b { font-size:clamp(23px,6.4vw,34px) }
   .numbers span { font-size:clamp(11px,2.9vw,14px); white-space:nowrap }
-  #walkthrough { width:100%; max-width:490px; text-align:left; margin:auto }
-  .tour-steps { margin:14px 0 12px }
-  .tour-steps button { font-size:13px }
-  #tour-story { min-height:144px }
-  #tour-title { font-size:26px }
-  #tour-copy { font-size:16px; line-height:1.45; margin:11px 0 10px }
-  #tour-result { font-size:12px }
-  .tour-actions { margin-top:14px }
-  .tour-bar button { padding:10px 12px }
   .section-index { margin-bottom:15px }
 }
 @media(max-width:370px) {
   .intro-actions { gap:12px }
   .studio .launch { font-size:14px; padding:0 13px; gap:8px }
   #start-tour { font-size:13px }
-  .tour-bar button { font-size:13px; padding:10px 9px }
   #hero-title { font-size:12vw }
 }
 @media(prefers-reduced-motion:reduce) {
@@ -230,7 +204,7 @@ body { background:var(--white); font-family:PressSans,-apple-system,BlinkMacSyst
 }
 @media(max-width:940px) {
   .topbar .brand .brand-extra { display:none }
-  .studio .launch,#tour-next { font-size:14px; padding:0 13px; gap:8px }
+  .studio .launch { font-size:14px; padding:0 13px; gap:8px }
   .intro-actions { gap:12px }
   #start-tour { font-size:13px }
 }
@@ -248,7 +222,6 @@ body { background:var(--white); font-family:PressSans,-apple-system,BlinkMacSyst
   .pull-note { font-size:3.75cqw; left:85% }
   .numbers b { font-size:clamp(22px,6vw,34px) }
   .numbers span { font-size:clamp(10px,2.8vw,14px) }
-  .tour-actions { gap:10px }
 }
 @media(max-width:380px) {
   .intro-actions { gap:9px }
@@ -264,9 +237,9 @@ body { background:var(--white); font-family:PressSans,-apple-system,BlinkMacSyst
 .section-index span { background:var(--ink); color:var(--white); border-radius:2px }
 .chapter .eyebrow { font-weight:865; letter-spacing:-.058em }
 .chapter .section-heading h2,.lab .lab-head h2,.compare-intro h2 { letter-spacing:-.042em; word-spacing:.045em }
-.chapter .switches button[aria-pressed=true],#test-both,.role-brief button { background:var(--ink); color:var(--white) }
-.chapter :is(.switches,.switches button,.compare-tabs,.compare-tabs button,.modes,.modes button,.team-picker button,#test-both,.role-brief,.role-brief button,#add-row,#read-brief,#bench) { border-radius:7px }
-#test-both:hover,.role-brief button:hover { background:var(--orange); color:#141310 }
+.chapter .switches button[aria-pressed=true],:is(#test-both,.control-test-both),.role-brief button { background:var(--ink); color:var(--white) }
+.chapter :is(.switches,.switches button,.compare-tabs,.compare-tabs button,.modes,.modes button,.team-picker button,:is(#test-both,.control-test-both),.role-brief,.role-brief button,:is(#add-row,.control-add-row),:is(#read-brief,.control-read-brief),:is(#bench,.control-bench)) { border-radius:7px }
+:is(#test-both,.control-test-both):hover,.role-brief button:hover { background:var(--orange); color:#141310 }
 #showroom { --tab-color:#ffa886 }
 #showroom:has([data-test=inbox]) { --tab-color:#b8ef9b }
 #showroom:has([data-test=layout]) { --tab-color:#d1c3ff }

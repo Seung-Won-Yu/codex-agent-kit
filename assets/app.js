@@ -13,17 +13,6 @@ const siteSearchHint = document.querySelector("#siteSearchHint");
 const siteSearchResults = document.querySelector("#siteSearchResults");
 const themeColor = document.querySelector("#themeColor");
 const productStage = document.querySelector(".product-stage");
-const demoButtons = Array.from(document.querySelectorAll("[data-demo]"));
-const demoPrompt = document.querySelector("#demoPrompt");
-const demoPermission = document.querySelector("#demoPermission");
-const demoTitle = document.querySelector("#demoTitle");
-const demoSummary = document.querySelector("#demoSummary");
-const demoIntake = document.querySelector("#demoIntake");
-const demoCheck = document.querySelector("#demoCheck");
-const demoSlots = Array.from(document.querySelectorAll("[data-slot]"));
-const demoRun = document.querySelector("#demoRun");
-const demoStatus = document.querySelector("#demoStatus");
-const demoPhases = Array.from(document.querySelectorAll("[data-stage-phase]"));
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 const skillCatalog = Array.isArray(window.CODEX_SKILL_CATALOG) ? window.CODEX_SKILL_CATALOG : [];
 const previewLimit = 6;
@@ -188,120 +177,28 @@ const demoScenarios = {
   },
 };
 
-const demoPhaseLabels = {
-  interpret: "의도를 정리했습니다.",
-  permission: "허용된 작업 범위를 확인했습니다.",
-  route: "필요한 책임과 스킬을 선택했습니다.",
-  verify: "결과 검증을 완료했습니다.",
-};
-
-let demoPhaseTimers = [];
-
-function clearDemoTimeline() {
-  demoPhaseTimers.forEach((timer) => window.clearTimeout(timer));
-  demoPhaseTimers = [];
+// Keep the four scopes readable in the document, including without animation.
+const orderNames = {direct:"바로 처리", build:"목적에 맞게 보완", inspect:"원인만 진단", secure:"민감한 작업"};
+for (const [key, example] of Object.entries(demoScenarios)) {
+  const order = document.createElement("article");
+  order.className = "work-order";
+  const add = (tag, text) => {
+    const line = document.createElement(tag);
+    line.textContent = text;
+    order.append(line);
+  };
+  add("small", orderNames[key]);
+  add("h3", example.prompt);
+  add("code", example.permission);
+  add("p", example.summary);
+  add("p", example.check);
+  const tools = Object.values(example.slots).filter(([,used]) => used).map(([name]) => name);
+  if (example.intake.includes("intent-refiner")) tools.unshift("intent-refiner");
+  add("strong", tools.join("  /  ") || "직접 실행");
+  productStage.querySelector(".work-orders").append(order);
 }
 
-function runDemoTimeline() {
-  if (!productStage || !demoPhases.length) return;
-  clearDemoTimeline();
-  productStage.classList.add("is-running");
-
-  demoPhases.forEach((phase) => {
-    phase.classList.remove("is-active", "is-complete");
-  });
-
-  if (reduceMotion.matches) {
-    demoPhases.forEach((phase) => phase.classList.add("is-complete"));
-    productStage.classList.remove("is-running");
-
-    if (demoStatus) demoStatus.textContent = "요청 처리와 검증이 완료되었습니다.";
-    return;
-  }
-
-  demoPhases.forEach((phase, index) => {
-    demoPhaseTimers.push(
-      window.setTimeout(() => {
-        demoPhases.forEach((item, itemIndex) => {
-          item.classList.toggle("is-complete", itemIndex < index);
-          item.classList.toggle("is-active", itemIndex === index);
-        });
-        const phaseName = phase.dataset.stagePhase;
-        if (demoStatus) demoStatus.textContent = demoPhaseLabels[phaseName];
-      }, index * 430),
-    );
-  });
-
-  demoPhaseTimers.push(
-    window.setTimeout(() => {
-      demoPhases.forEach((phase) => {
-        phase.classList.remove("is-active");
-        phase.classList.add("is-complete");
-      });
-      productStage.classList.remove("is-running");
-
-      if (demoStatus) demoStatus.textContent = "요청 처리와 검증이 완료되었습니다.";
-    }, demoPhases.length * 430 + 180),
-  );
-}
-
-function setDemoTitle(lines) {
-  if (!demoTitle) return;
-  demoTitle.replaceChildren();
-  lines.forEach((line, index) => {
-    if (index) demoTitle.append(document.createElement("br"));
-    demoTitle.append(document.createTextNode(line));
-  });
-}
-
-function activateDemo(key) {
-  const scenario = demoScenarios[key];
-  if (!scenario || !productStage) return;
-  demoButtons.forEach((button) => {
-    button.setAttribute("aria-pressed", String(button.dataset.demo === key));
-  });
-
-  if (demoPrompt) demoPrompt.textContent = scenario.prompt;
-  if (demoPermission) demoPermission.textContent = scenario.permission;
-  setDemoTitle(scenario.title);
-  if (demoSummary) demoSummary.textContent = scenario.summary;
-  if (demoIntake) demoIntake.textContent = scenario.intake;
-  if (demoCheck) demoCheck.textContent = scenario.check;
-  demoSlots.forEach((slot) => {
-    const [value, isActive] = scenario.slots[slot.dataset.slot];
-    const valueNode = slot.querySelector("em");
-    if (valueNode) valueNode.textContent = value;
-    slot.classList.toggle("is-active", isActive);
-  });
-  playPrint(productStage.querySelector(".stage-body"));
-  runDemoTimeline();
-}
-
-demoButtons.forEach((button) => {
-  button.addEventListener("click", () => activateDemo(button.dataset.demo));
-});
-
-demoRun?.addEventListener("click", runDemoTimeline);
-reduceMotion.addEventListener("change", () => {
-  if (reduceMotion.matches && productStage?.classList.contains("is-running")) runDemoTimeline();
-});
-
-if (productStage && "IntersectionObserver" in window) {
-  const demoObserver = new IntersectionObserver(
-    (entries) => {
-      if (!entries.some((entry) => entry.isIntersecting)) return;
-      runDemoTimeline();
-      demoObserver.disconnect();
-    },
-    { threshold: 0.34 },
-  );
-  demoObserver.observe(productStage);
-} else if (productStage) {
-  playPrint(productStage.querySelector(".stage-body"));
-  runDemoTimeline();
-}
-
-const sectionSearchItems = Array.from(document.querySelectorAll("section[id]")).map((section) => {
+const sectionSearchItems = Array.from(document.querySelectorAll("section[id]:not(#walkthrough)")).map((section) => {
   const heading = section.querySelector("h2");
   const summary = section.querySelector(".section-note");
   return {
@@ -312,12 +209,11 @@ const sectionSearchItems = Array.from(document.querySelectorAll("section[id]")).
   };
 });
 
-const agentSearchItems = Array.from(document.querySelectorAll(".layer-item")).map((item, pilot) => ({
-  pilot,
+const agentSearchItems = Array.from(document.querySelectorAll(".layer-item")).map(item => ({
   type: "에이전트",
   title: item.querySelector("h3")?.textContent.trim() || "Agent",
   description: item.querySelector("dd")?.textContent.trim() || "전문 에이전트 역할",
-  target: "#agents",
+  target: "#" + item.id,
 }));
 
 document.querySelectorAll(".catalog-grid > section").forEach(item => {
@@ -405,7 +301,6 @@ function renderSiteSearchResults() {
       searchDialog?.close();
       const target = document.querySelector(item.target);
       if (target) {
-        if (item.pilot != null) document.querySelectorAll("[data-pilot]")[item.pilot].click();
         const section = target.closest("section[id]:not(.catalog-grid section)");
         if (section) rememberPage("#" + section.id);
         visit(target);
@@ -505,7 +400,6 @@ function rememberPage(hash, caseId) {
   if (url.href !== location.href) history.pushState(null, "", url);
 }
 function visit(target, instant = false) {
-  if (target.id === "samples") target.open = true;
   if (target.id === "routing") {
     const id = new URLSearchParams(location.search).get("case");
     if (id) target.dispatchEvent(new CustomEvent("route-request", {detail:id}));
@@ -513,34 +407,38 @@ function visit(target, instant = false) {
   target.tabIndex = -1;
   target.focus({preventScroll:true});
   target.scrollIntoView({behavior:instant || reduceMotion.matches ? "instant" : "smooth", block:"start"});
-  updateReadingProgress();
+  paperTrail.request();
 }
 function fromLocation() {
   const target = document.getElementById(location.hash.slice(1)) || document.getElementById("top");
   if (location.hash || window.scrollY) visit(target,true);
 }
-function trackSection() {
-  const onCover = window.scrollY < 12;
-  document.body.classList.toggle("at-cover",onCover);
-  const current = !onCover && navTargets.filter(section => section.getClientRects().length &&
-    section.getBoundingClientRect().top <= Math.max(120,window.innerHeight*.34)).at(-1);
-  for (const link of navLinks) {
-    if (current && link.hash === "#" + current.id) link.setAttribute("aria-current", "location");
-    else link.removeAttribute("aria-current");
-  }
-}
-
-function updateReadingProgress() {
-  trackSection();
-  const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-  const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
-  readingProgress.style.transform = "scaleX("+ratio+")";
+const coverStage = document.querySelector(".studio");
+const mast = document.querySelector(".topbar");
+let lastSection;
+function readProgress() {
+  const onCover = coverStage.getBoundingClientRect().bottom > mast.offsetHeight;
+  const line = Math.max(120, innerHeight * .34);
+  const current = !onCover && navTargets.findLast(section => {
+    const box = section.getBoundingClientRect();
+    return box.height && box.top <= line;
+  });
+  const distance = document.documentElement.scrollHeight - innerHeight;
+  const ratio = distance > 0 ? Math.min(1, Math.max(0, scrollY / distance)) : 0;
+  return () => {
+    document.body.classList.toggle("at-cover", onCover);
+    if (lastSection !== current) {
+      lastSection = current;
+      for (const link of navLinks) {
+        if (current && link.hash === "#" + current.id) link.setAttribute("aria-current", "location");
+        else link.removeAttribute("aria-current");
+      }
+    }
+    readingProgress.style.transform = "scaleX("+ratio+")";
+  };
 }
 window.addEventListener("DOMContentLoaded",fromLocation);
 window.addEventListener("popstate",fromLocation);
-window.addEventListener("scroll",updateReadingProgress,{passive:true});
-window.addEventListener("resize",updateReadingProgress);
-new ResizeObserver(updateReadingProgress).observe(document.body);
 document.querySelectorAll('a[href^="#"], #mission-route, .case-ref').forEach(anchor => {
   anchor.addEventListener("click", event => {
     if (anchor.origin !== location.origin || anchor.pathname !== location.pathname) return;
@@ -552,28 +450,28 @@ document.querySelectorAll('a[href^="#"], #mission-route, .case-ref').forEach(anc
   });
 });
 
-document.querySelectorAll("[data-copy-target]").forEach((button) => {
-  let resetLabel;
-  button.addEventListener("click", async () => {
-    const target = document.getElementById(button.dataset.copyTarget);
-    if (!target) return;
-
-    try {
-      await navigator.clipboard.writeText(target.textContent.trim());
-      button.textContent = "복사됨";
-      button.classList.add("is-copied");
-    } catch {
-      button.textContent = "복사 실패";
-    }
-
-    clearTimeout(resetLabel);
-    resetLabel = window.setTimeout(() => {
-      button.textContent = "복사";
-      button.classList.remove("is-copied");
-    }, 1600);
-  });
+// Printed agent examples and install commands are rendered after this script.
+const copyTimers = new WeakMap();
+document.addEventListener("click", async event => {
+  const button = event.target.closest("[data-copy-target]");
+  if (!button) return;
+  const target = document.getElementById(button.dataset.copyTarget);
+  if (!target) return;
+  const text = target.textContent.trim();
+  try {
+    await navigator.clipboard.writeText(text);
+    if (text !== target.textContent.trim()) return;
+    button.textContent = "복사됨";
+    button.classList.add("is-copied");
+  } catch {
+    button.textContent = "복사 실패";
+  }
+  clearTimeout(copyTimers.get(button));
+  copyTimers.set(button, setTimeout(() => {
+    button.textContent = "복사";
+    button.classList.remove("is-copied");
+  },1600));
 });
-
 
 // Only the new print moves. Cancelling an interrupted feed never postpones the next action.
 function playPrint(sheet) {
@@ -621,5 +519,7 @@ if ("IntersectionObserver" in window) {
     }
   }, {threshold:.15});
   document.querySelector(".meters").classList.add("pending");
-  for (const item of document.querySelectorAll(".verdict-mark,.pass-stack,.meters,.draw-skill,#swap-disk,.benchmark h2 em")) arrivals.observe(item);
+  document.addEventListener("DOMContentLoaded", () => {
+    for (const item of document.querySelectorAll(".verdict-mark,.pass-stack,.meters,.draw-skill,#swap-disk,.benchmark h2 em,.work-order")) arrivals.observe(item);
+  });
 }

@@ -1,7 +1,6 @@
 // Agent details and search results share one selection.
 (() => {
   const get = s => document.querySelector(s);
-  const tabs = [...document.querySelectorAll("[data-pilot]")];
   const members = [...document.querySelectorAll(".layer-item")];
   const roles = ["Explore", "Review", "Verify"];
   const missions = [["병렬 조사 사례","R11"],["결제 오류 사례","R26"],["브라우저 검증 사례","R25"]];
@@ -10,7 +9,26 @@
     "이 변경을 reviewer-deep으로 검토해줘. 중복 결제나 권한 누락이 생길 수 있는 경로를 재현 조건과 함께 우선순위순으로 정리해줘.",
     "방금 수정한 가입 화면을 verifier로 확인해줘. 작은 화면과 키보드만 쓰는 경우를 테스트하고 실패한 단계와 재현 방법을 알려줘."
   ];
-  const mission = get("#mission-route");
+  members.forEach((member,i) => {
+    const example = get("#role-template").content.cloneNode(true);
+    const prompt = example.querySelector("p");
+    prompt.id = "role-example-" + i;
+    prompt.textContent = requests[i];
+    example.querySelector("button").dataset.copyTarget = prompt.id;
+    const [label,id] = missions[i];
+    const link = example.querySelector("a");
+    link.removeAttribute("id");
+    link.href = "?case=" + id + "#routing";
+    link.firstChild.textContent = label+" ";
+    link.querySelector("span").textContent = id+" ↗";
+    link.onclick = event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      rememberPage("#routing",id);
+      visit(get("#routing"));
+    };
+    member.append(example);
+  });
   const deck = get(".pass-stack");
   const cards = [...deck.querySelectorAll(".crew-pass")];
   let swipe, dragged = false;
@@ -35,32 +53,26 @@
     swipe=null;
     cards[active].style.translate="";
     cards[active].style.rotate="";
-    if (e.type==="pointerup" && Math.abs(dx)>34) choose(active+(dx<0 ? 1:-1));
+    if (e.type==="pointerup" && Math.abs(dx)>34) jump(active+(dx<0 ? 1:-1));
   }
   deck.onpointerup=deck.onpointercancel=deck.onlostpointercapture=end;
-  deck.onclick = e => { if (!dragged || !e.detail) choose(active+1); dragged=false; };
+  deck.onclick = e => { if (!dragged || !e.detail) jump(active+1); dragged=false; };
   deck.onkeydown = e => {
     if (!["ArrowLeft","ArrowRight"].includes(e.key)) return;
     e.preventDefault();
-    choose(active+(e.key==="ArrowRight" ? 1 : -1));
+    jump(active+(e.key==="ArrowRight" ? 1 : -1));
   };
   let active = 0;
+  function jump(index) {
+    const member = members[(index+members.length)%members.length];
+    member.scrollIntoView({block:"center",behavior:reduceMotion.matches ? "instant" : "smooth"});
+  }
   function choose(index) {
     const previous = active;
-    active = (index + tabs.length) % tabs.length;
+    active = index;
     get(".team-stage").dataset.crew = active;
-    tabs.forEach((control,i) => {
-      control.setAttribute("aria-pressed",i === active);
-      members[i].hidden = i !== active;
-    });
     cards.forEach((card,i) => {card.dataset.place = (i-active+cards.length)%cards.length;});
     deck.setAttribute("aria-label",roles[active]+" · 다음 에이전트 작업증 보기");
-    get("#role-example").textContent = requests[active];
-    const [label, id] = missions[active];
-    const tag = document.createElement("span");
-    tag.textContent = id+" ↗";
-    mission.href = "?case=" + id + "#routing";
-    mission.replaceChildren(label+" ",tag);
     if (previous !== active && !reduceMotion.matches) {
       cards.forEach(c=>c.getAnimations().forEach(a=>a.cancel()));
       const dir = active===(previous+1)%cards.length ? -1:1;
@@ -72,13 +84,5 @@
     }
   }
   choose(0);
-  tabs.forEach((control,i) => {
-    control.onclick = () => choose(i);
-    control.onkeydown = e => {
-      if (!["ArrowLeft","ArrowRight"].includes(e.key)) return;
-      e.preventDefault();
-      choose(i+(e.key==="ArrowLeft"?-1:1));
-      tabs[active].focus({preventScroll:true});
-    };
-  });
+  paperTrail.follow(get(".team-stage"),members,choose,() => innerHeight*.52);
 })();
